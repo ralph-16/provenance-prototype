@@ -332,7 +332,7 @@ Borders are 1px and thin. Decorative edges use `#E5E7EB`; anything the person mu
 
 Focus is a two-tone ring that always shows an ink edge on a light surface (`0 0 0 2px #ffffff, 0 0 0 4px #171717`, 17.9:1) and an amber edge on a dark surface (`0 0 0 2px #171717, 0 0 0 4px #f5ab29`, 9.2:1). Amber is never the ring on white.
 
-The logo is the Provenance mark: a crimson left half and an amber right top quarter on a white square. Icons are one line family on a 24px grid, 1.5 to 1.7 stroke, rounded ends, always SVG and never emoji. Decorative icons sit beside visible text and are hidden from assistive technology. Icon-only buttons always have an accessible name.
+The logo is the Provenance mark: a crimson left half and an amber right top quarter, with no background. Icons are one line family on a 24px grid, 1.5 to 1.7 stroke, rounded ends, always SVG and never emoji. Decorative icons sit beside visible text and are hidden from assistive technology. Icon-only buttons always have an accessible name.
 
 ## Components
 
