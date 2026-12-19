@@ -47,7 +47,7 @@ function codingPage(withBack) {
   '</aside>';
   const editor = '<section class="lab-center">' +
     '<div class="lab-editor">' +
-      '<div class="lab-editor-head"><div><p class="small" style="color:var(--color-text-on-dark-muted)">' + esc(p.name) + ' / ' + esc(f.name) + '</p><p class="small lab-editor-note">' + icon('lock', 'icon-sm') + 'Read-only project file</p></div>' +
+      '<div class="lab-editor-head"><div><p class="small" style="color:var(--color-panel-muted)">' + esc(p.name) + ' / ' + esc(f.name) + '</p><p class="small lab-editor-note">' + icon('lock', 'icon-sm') + 'Read-only project file</p></div>' +
         '<button type="button" class="btn btn-secondary btn-sm" data-action="lab-run">' + icon('play', 'icon-sm') + 'Run project</button></div>' +
       codeViewHTML(f.code, 'lab-code-view') +
       '<p class="small lab-editor-note" style="padding:12px 16px">The editor scrolls inside its own box.</p>' +

@@ -13,6 +13,7 @@ function signInHTML() {
   const demoAccounts = demoIds.map(getUser).filter(u => u && u.active);
   const roleIcon = { Administrator: 'shield', Instructor: 'book-open', Student: 'user' };
   return '<div class="signin-view">' +
+    '<button type="button" class="icon-btn signin-theme-toggle" id="signin-theme-toggle" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">' + icon('moon') + '</button>' +
     '<section class="signin-brand" aria-label="About Provenance">' +
       '<a class="brand" href="#/" data-nav aria-label="Provenance"><span>' + logoMark() + '</span><span class="brand-word">Provenance</span></a>' +
       '<div><p class="signin-statement">Advisory signals. Human decisions.</p>' +

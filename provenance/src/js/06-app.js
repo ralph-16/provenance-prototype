@@ -4,6 +4,36 @@
 const ALL_ROLES = ['Administrator', 'Instructor', 'Student'];
 let routeSeq = 0;
 
+/* ============================================================
+   Theme — light (default, all-white) and dark, kept in page memory
+   ============================================================ */
+let theme = 'light';
+function applyTheme() {
+  const root = document.documentElement;
+  if (theme === 'dark') root.setAttribute('data-theme', 'dark');
+  else root.removeAttribute('data-theme');
+  root.style.colorScheme = theme;
+}
+function updateThemeButtons() {
+  const dark = theme === 'dark';
+  const label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+  ['#theme-toggle', '#signin-theme-toggle'].forEach(sel => {
+    const btn = $(sel);
+    if (!btn) return;
+    btn.innerHTML = icon(dark ? 'sun' : 'moon');
+    btn.setAttribute('aria-label', label);
+    btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    btn.setAttribute('title', label);
+  });
+}
+function setTheme(next) {
+  theme = next === 'dark' ? 'dark' : 'light';
+  applyTheme();
+  updateThemeButtons();
+  showToast(theme === 'dark' ? 'Dark mode on.' : 'Light mode on.', { tone: 'info' });
+}
+function toggleTheme() { setTheme(theme === 'dark' ? 'light' : 'dark'); }
+
 function getRoutePath() {
   let raw = location.hash.replace(/^#/, '') || '/';
   if (!raw.startsWith('/')) raw = '/' + raw;
@@ -206,6 +236,9 @@ function renderSignIn() {
   const skip = $('#skip-link'); if (skip) skip.setAttribute('href', '#signin-main');
   document.title = 'Sign in — Provenance';
   setupSignIn();
+  const themeBtn = $('#signin-theme-toggle');
+  if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
+  updateThemeButtons();
   writingRuntime = null;
 }
 
@@ -340,6 +373,8 @@ function setupShellEvents() {
   if (close) close.addEventListener('click', () => closeDrawer());
   if (scrim) scrim.addEventListener('click', () => closeDrawer());
   if (toggle) toggle.addEventListener('click', toggleSidebarCollapsed);
+  const themeBtn = $('#theme-toggle');
+  if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
   const bell = $('#bell-btn');
   if (bell) bell.addEventListener('click', () => openPopover('notifications', bell));
   ['#sidebar-account', '#topbar-account'].forEach(sel => {
@@ -391,7 +426,9 @@ function setupShellEvents() {
 }
 
 function boot() {
+  applyTheme();
   hydrateStaticIcons();
+  updateThemeButtons();
   state = initState();
   setupShellEvents();
   syncSidebarMode();
