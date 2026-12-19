@@ -412,7 +412,7 @@ table { border-collapse: collapse; width: 100%; }
 .sidebar-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
 .brand { display: inline-flex; align-items: center; gap: var(--space-3); min-height: var(--control-height-phone); border-radius: var(--radius-button); }
 .brand-word { font-family: var(--font-heading); font-size: var(--type-section-heading-size); font-weight: 700; line-height: var(--type-section-heading-line); color: var(--color-panel-text); }
-.logo-mark { width: 36px; height: 36px; flex: none; }
+.logo-mark { width: 36px; height: 36px; flex: none; display: block; background: transparent; }
 .sidebar-close { display: none; color: var(--color-panel-text); }
 .sidebar-close:hover { background: var(--color-panel-hover); }
 .sidebar-toggle { color: var(--color-panel-text); }
