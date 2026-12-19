@@ -183,7 +183,7 @@ Amber is not a focus ring on white. It is about 2:1 there, below the 3:1 minimum
 
 ### 4.6 Logo, icons and imagery
 
-- **Logo:** an ink tile with a white serif "P" and an amber check.
+- **Logo:** the Provenance mark on a white square. It has a crimson left half and an amber right top quarter.
 - **Icons:** one consistent line family (24px grid, 1.5 to 1.7 stroke, rounded ends). Use SVG, never emoji. Decorative icons beside visible text are hidden from assistive technology. Icon-only buttons always have an accessible name.
 - **Imagery:** none. The product has no photographs or illustrations.
 - **Charts:** ink as the main series, amber as the second, and crimson only for elevated or problem values.
