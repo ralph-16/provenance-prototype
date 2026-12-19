@@ -152,16 +152,6 @@ function renderChrome(route, activeKey) {
       (item.count ? '<span class="nav-count">' + item.count + '<span class="sr-only"> open ' + plural(item.count, 'case') + '</span></span>' : '') + '</a>';
   }).join('');
   const titleEl = $('#topbar-title'); if (titleEl) titleEl.textContent = route.title;
-  const ctx = $('#sidebar-course');
-  if (ctx) {
-    const mine = coursesForCurrentUser();
-    if (role === 'Administrator') {
-      ctx.innerHTML = '<p class="label">Institution</p><p class="course-context-title">' + state.courses.length + ' ' + plural(state.courses.length, 'course') + '</p><p class="small course-context-sub">' + state.users.filter(x => x.active).length + ' active accounts</p>';
-    } else {
-      const c = mine[0];
-      ctx.innerHTML = '<p class="label">Course context</p><p class="course-context-title">' + (c ? esc(c.code + ' · ' + c.title) : 'No course yet') + '</p><p class="small course-context-sub">' + (role === 'Instructor' ? (c ? esc(courseSection(c)) + ' · ' + (c.roster || []).length + ' ' + plural((c.roster || []).length, 'student') + ' · ' + esc(c.term) : 'Create a course to begin') : (mine.length + ' ' + plural(mine.length, 'course') + ' this term')) + '</p>';
-    }
-  }
   const sideAcc = $('#sidebar-account'), topAcc = $('#topbar-account');
   const accInner = '<span class="avatar" aria-hidden="true">' + esc(initials(u.name)) + '</span><span class="account-trigger-text"><span class="account-trigger-name">' + esc(u.name) + '</span><span class="small account-trigger-role">' + esc(u.role) + '</span></span>';
   if (sideAcc) { sideAcc.innerHTML = accInner; sideAcc.setAttribute('aria-label', 'Open account menu for ' + u.name + ', ' + u.role); sideAcc.setAttribute('aria-expanded', 'false'); }

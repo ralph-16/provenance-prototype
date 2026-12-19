@@ -435,7 +435,6 @@ table { border-collapse: collapse; width: 100%; }
 .sidebar.is-collapsed .sidebar-head { flex-direction: column; gap: var(--space-2); }
 .sidebar.is-collapsed .brand-word,
 .sidebar.is-collapsed .demo-badge,
-.sidebar.is-collapsed .course-context,
 .sidebar.is-collapsed .account-trigger-text { display: none; }
 .sidebar.is-collapsed .nav-links { width: 100%; align-items: center; }
 .sidebar.is-collapsed .nav-link {
@@ -481,10 +480,6 @@ table { border-collapse: collapse; width: 100%; }
 }
 :root { --ink-count-height: 20px; }
 .sidebar-foot { display: flex; flex-direction: column; gap: var(--space-3); padding-top: var(--space-4); border-top: var(--border-width) solid var(--color-panel-border); }
-.course-context { padding: 0 var(--space-1); }
-.course-context .label { color: var(--color-panel-muted); }
-.course-context-title { margin-top: var(--space-1); color: var(--color-panel-text); font-weight: 600; }
-.course-context-sub { color: var(--color-panel-muted); }
 .account-trigger {
   display: flex; align-items: center; gap: var(--space-3); width: 100%;
   min-height: var(--control-height-phone); padding: var(--space-2) var(--space-3);
@@ -493,7 +488,7 @@ table { border-collapse: collapse; width: 100%; }
   transition: background-color var(--duration-hover) var(--ease-out), border-color var(--duration-hover) var(--ease-out);
 }
 .account-trigger:hover { background: var(--color-surface-muted); }
-.sidebar .account-trigger { color: var(--color-panel-text); padding: var(--space-2); }
+.sidebar .account-trigger { color: var(--color-panel-text); padding: var(--space-2); border-color: transparent; }
 .sidebar .account-trigger:hover { background: var(--color-panel-hover); }
 .account-trigger-text { min-width: 0; display: flex; flex-direction: column; }
 .account-trigger-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1455,7 +1450,6 @@ a   ============================================================ */
     </div>
     <nav id="nav-links" class="nav-links" aria-label="Primary navigation"></nav>
     <div class="sidebar-foot">
-      <div id="sidebar-course" class="course-context"></div>
       <button type="button" class="account-trigger sidebar-account" id="sidebar-account" aria-haspopup="dialog" aria-expanded="false" aria-controls="account-popover"></button>
     </div>
   </aside>
@@ -6155,16 +6149,6 @@ function renderChrome(route, activeKey) {
       (item.count ? '<span class="nav-count">' + item.count + '<span class="sr-only"> open ' + plural(item.count, 'case') + '</span></span>' : '') + '</a>';
   }).join('');
   const titleEl = $('#topbar-title'); if (titleEl) titleEl.textContent = route.title;
-  const ctx = $('#sidebar-course');
-  if (ctx) {
-    const mine = coursesForCurrentUser();
-    if (role === 'Administrator') {
-      ctx.innerHTML = '<p class="label">Institution</p><p class="course-context-title">' + state.courses.length + ' ' + plural(state.courses.length, 'course') + '</p><p class="small course-context-sub">' + state.users.filter(x => x.active).length + ' active accounts</p>';
-    } else {
-      const c = mine[0];
-      ctx.innerHTML = '<p class="label">Course context</p><p class="course-context-title">' + (c ? esc(c.code + ' · ' + c.title) : 'No course yet') + '</p><p class="small course-context-sub">' + (role === 'Instructor' ? (c ? esc(courseSection(c)) + ' · ' + (c.roster || []).length + ' ' + plural((c.roster || []).length, 'student') + ' · ' + esc(c.term) : 'Create a course to begin') : (mine.length + ' ' + plural(mine.length, 'course') + ' this term')) + '</p>';
-    }
-  }
   const sideAcc = $('#sidebar-account'), topAcc = $('#topbar-account');
   const accInner = '<span class="avatar" aria-hidden="true">' + esc(initials(u.name)) + '</span><span class="account-trigger-text"><span class="account-trigger-name">' + esc(u.name) + '</span><span class="small account-trigger-role">' + esc(u.role) + '</span></span>';
   if (sideAcc) { sideAcc.innerHTML = accInner; sideAcc.setAttribute('aria-label', 'Open account menu for ' + u.name + ', ' + u.role); sideAcc.setAttribute('aria-expanded', 'false'); }

@@ -425,7 +425,6 @@ table { border-collapse: collapse; width: 100%; }
 .sidebar.is-collapsed .sidebar-head { flex-direction: column; gap: var(--space-2); }
 .sidebar.is-collapsed .brand-word,
 .sidebar.is-collapsed .demo-badge,
-.sidebar.is-collapsed .course-context,
 .sidebar.is-collapsed .account-trigger-text { display: none; }
 .sidebar.is-collapsed .nav-links { width: 100%; align-items: center; }
 .sidebar.is-collapsed .nav-link {
@@ -471,10 +470,6 @@ table { border-collapse: collapse; width: 100%; }
 }
 :root { --ink-count-height: 20px; }
 .sidebar-foot { display: flex; flex-direction: column; gap: var(--space-3); padding-top: var(--space-4); border-top: var(--border-width) solid var(--color-panel-border); }
-.course-context { padding: 0 var(--space-1); }
-.course-context .label { color: var(--color-panel-muted); }
-.course-context-title { margin-top: var(--space-1); color: var(--color-panel-text); font-weight: 600; }
-.course-context-sub { color: var(--color-panel-muted); }
 .account-trigger {
   display: flex; align-items: center; gap: var(--space-3); width: 100%;
   min-height: var(--control-height-phone); padding: var(--space-2) var(--space-3);
@@ -483,7 +478,7 @@ table { border-collapse: collapse; width: 100%; }
   transition: background-color var(--duration-hover) var(--ease-out), border-color var(--duration-hover) var(--ease-out);
 }
 .account-trigger:hover { background: var(--color-surface-muted); }
-.sidebar .account-trigger { color: var(--color-panel-text); padding: var(--space-2); }
+.sidebar .account-trigger { color: var(--color-panel-text); padding: var(--space-2); border-color: transparent; }
 .sidebar .account-trigger:hover { background: var(--color-panel-hover); }
 .account-trigger-text { min-width: 0; display: flex; flex-direction: column; }
 .account-trigger-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

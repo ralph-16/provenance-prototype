@@ -235,7 +235,6 @@ Amber is not a focus ring on white. It is about 2:1 there, below the 3:1 minimum
 | Navigation      |  Page heading and actions                     |
 | (role-specific) |  KPIs / toolbar / content                     |
 |                 |                                               |
-| Course context  |                                               |
 | User button     |                                               |
 +-----------------+-----------------------------------------------+
 ```
