@@ -55,7 +55,7 @@ Each role sees only its own navigation and data. Access is checked in the interf
 
 | Name | Hex | Role | Text use |
 |---|---|---|---|
-| Ink | `#030712` | Primary text, dark surfaces (sidebar, code editor, terminal, replay player, sign-in brand panel) | Text on white and amber |
+| Ink | `#171717` | Primary text, dark surfaces (sidebar, code editor, terminal, replay player, sign-in brand panel) | Text on white and amber |
 | Amber | `#f5ab29` | Primary action fill, active navigation marker, warning chips | Never as text on white. Fill only, with ink text |
 | White | `#ffffff` | Cards, dialogs, inputs, text on ink and crimson | Body text on light surfaces |
 | Crimson | `#a60212` | Errors, destructive actions, elevated signal, follow-up required | Text on white and tints. Never on ink |
@@ -104,7 +104,7 @@ Components use these names, not raw hex values.
 
 | Token | Value | Maps to |
 |---|---|---|
-| `--color-text` | `#030712` | Ink |
+| `--color-text` | `#171717` | Ink |
 | `--color-text-secondary` | `#4B5563` | Ink soft |
 | `--color-text-muted` | `#6B7280` | Muted (white and canvas only) |
 | `--color-text-on-dark` | `#ffffff` | White |
@@ -112,17 +112,17 @@ Components use these names, not raw hex values.
 | `--color-surface` | `#ffffff` | White |
 | `--color-canvas` | `#F9FAFB` | Canvas |
 | `--color-surface-muted` | `#F3F4F6` | Surface muted |
-| `--color-dark` | `#030712` | Ink |
+| `--color-dark` | `#171717` | Ink |
 | `--color-action` | `#f5ab29` | Amber |
 | `--color-action-hover` | `#E0991F` | Accent hover |
-| `--color-action-text` | `#030712` | Ink on amber |
+| `--color-action-text` | `#171717` | Ink on amber |
 | `--color-accent-tint` | `#FEF3DC` | Amber tint |
 | `--color-danger` | `#a60212` | Crimson |
 | `--color-danger-tint` | `#FBEAEA` | Crimson tint |
 | `--color-danger-text` | `#ffffff` | White on crimson |
 | `--color-border` | `#E5E7EB` | Decorative line |
 | `--color-border-control` | `#6B7280` | Control outline |
-| `--color-focus-light` | `#030712` | Ink focus edge on light surfaces |
+| `--color-focus-light` | `#171717` | Ink focus edge on light surfaces |
 | `--color-focus-dark` | `#f5ab29` | Amber focus edge on dark surfaces |
 
 ### 4.3 Typography
@@ -174,10 +174,10 @@ Use a 4px base with steps at 4, 8, 12, 16, 24, 32 and 48. Component gaps use 8 o
 | Radius: login card | 16px |
 | Radius: dialogs | 16px (top corners only on phone sheets) |
 | Radius: chips | Pill |
-| Card edge | White card on canvas, with a soft ink-tinted shadow `0 1px 2px rgba(3,7,18,0.06)` |
-| Overlay shadow | `0 12px 32px rgba(3,7,18,0.18)` for dialogs, popovers and the open drawer |
-| Focus on light surfaces | `0 0 0 2px #ffffff, 0 0 0 4px #030712` |
-| Focus on dark surfaces | `0 0 0 2px #030712, 0 0 0 4px #f5ab29` |
+| Card edge | White card on canvas, with a soft ink-tinted shadow `0 1px 2px rgba(23,23,23,0.06)` |
+| Overlay shadow | `0 12px 32px rgba(23,23,23,0.18)` for dialogs, popovers and the open drawer |
+| Focus on light surfaces | `0 0 0 2px #ffffff, 0 0 0 4px #171717` |
+| Focus on dark surfaces | `0 0 0 2px #171717, 0 0 0 4px #f5ab29` |
 
 Amber is not a focus ring on white. It is about 2:1 there, below the 3:1 minimum for non-text indicators. The ink ring on white is 20:1.
 
@@ -240,9 +240,9 @@ Amber is not a focus ring on white. It is about 2:1 there, below the 3:1 minimum
 +-----------------+-----------------------------------------------+
 ```
 
-- The sidebar is sticky, 258px wide, and visible by default. It has an ink background, white text and an amber active marker.
+- The sidebar is sticky, 258px wide, and visible by default. It has a white background with ink text in the light theme, and an ink background with white text in the dark theme. The active item uses the amber tint.
 - A toggle in the sidebar header collapses it to a 72px icon-only rail. Icons stay clickable, labels remain available to screen readers, and hover and focus titles show each page name. The toggle expands the rail again. The state stays in page memory.
-- The top bar is sticky, white, with a thin border and the current page name, search, notifications and the account menu.
+- The top bar is sticky, white in the light theme and ink in the dark theme, with a thin border and the current page name, search, the theme button, notifications and the account menu. The theme button switches between light and dark, and the sign-in page has the same button in its top-right corner. The choice stays in page memory.
 - Page content fills the main column beside the sidebar. It does not use a 1280px cap. Desktop padding is 24px and phone padding is 16px.
 
 **Phone and tablet (940px and narrower)**
@@ -551,7 +551,7 @@ Every list uses the same filter pattern: a search box and one or more dropdowns,
 
 ### 10.5 Replay player (PG-10)
 
-- **Full-page layout:** the ink replay player fills the main column beside the sidebar. The term bar is hidden, and the player stretches from below the top bar to the bottom of the viewport. The session title, instructor name, progress saving chip, Save code copy button and Go back to Replay Library link sit in the player header.
+- **Full-page layout:** the replay player panel (white in the light theme, ink in the dark theme) fills the main column beside the sidebar. The term bar is hidden, and the player stretches from below the top bar to the bottom of the viewport. The session title, instructor name, progress saving chip, Save code copy button and Go back to Replay Library link sit in the player header.
 - **Workspace tabs:** Replay and Project files sit above the panes. Replay shows the split player. Project files shows a project folder for the session, derived from its steps, with README and step files. Choosing a file updates the read-only preview and does not change the current time or playback state. The tabs use Left, Right, Home and End keys.
 - **Split layout:** the player holds two panes. The left pane is the student's own editor, with the student's console and, for non-JavaScript sessions, the web viewer below the editor. The right pane is the instructor's editor, with the instructor's console and, for non-JavaScript sessions, the web viewer below the editor. Each editor, console and web viewer has a small outer margin inside its pane. The student's pane is always editable and runnable, including during playback.
 - **Language and web viewer:** each session has a language (JavaScript, HTML or CSS). The web viewer shows only when the session language is not JavaScript. JavaScript sessions show the console only. The language appears in the player header and on the replay card.
@@ -659,29 +659,29 @@ Ratios are calculated from the hex values with the WCAG relative-luminance formu
 
 | Foreground | Background | Ratio | Result | Allowed use |
 |---|---|---|---|---|
-| Ink `#030712` | White `#ffffff` | 20.1:1 | Pass | All body text |
-| White `#ffffff` | Ink `#030712` | 20.1:1 | Pass | Text on dark surfaces |
-| Ink `#030712` | Amber `#f5ab29` | 10.3:1 | Pass | Primary buttons, amber chips |
-| Ink `#030712` | Accent hover `#E0991F` | 8.4:1 | Pass | Primary button hover |
+| Ink `#171717` | White `#ffffff` | 17.9:1 | Pass | All body text |
+| White `#ffffff` | Ink `#171717` | 17.9:1 | Pass | Text on dark surfaces |
+| Ink `#171717` | Amber `#f5ab29` | 9.2:1 | Pass | Primary buttons, amber chips |
+| Ink `#171717` | Accent hover `#E0991F` | 7.5:1 | Pass | Primary button hover |
 | Crimson `#a60212` | White `#ffffff` | 8.0:1 | Pass | Error and danger text |
 | White `#ffffff` | Crimson `#a60212` | 8.0:1 | Pass | Danger button text |
 | Crimson `#a60212` | Crimson tint `#FBEAEA` | 6.8:1 | Pass | Elevated-signal chip, error banner |
 | Ink soft `#4B5563` | White `#ffffff` | 7.6:1 | Pass | Secondary text |
 | Ink soft `#4B5563` | Surface muted `#F3F4F6` | 6.9:1 | Pass | Secondary text on hover rows and notices |
 | Ink soft `#4B5563` | Amber tint `#FEF3DC` | 6.9:1 | Pass | Secondary text on info banners |
-| Ink `#030712` | Amber tint `#FEF3DC` | 18.3:1 | Pass | Text on the active navigation item |
+| Ink `#171717` | Amber tint `#FEF3DC` | 16.3:1 | Pass | Text on the active navigation item |
 | Muted `#6B7280` | White `#ffffff` | 4.8:1 | Pass | Captions, hints, table headers |
 | Muted `#6B7280` | Canvas `#F9FAFB` | 4.6:1 | Pass | Captions on the page background |
 | Muted `#6B7280` | Surface muted `#F3F4F6` | 4.4:1 | **Fail** | Use ink soft instead |
 | Muted `#6B7280` | Amber tint `#FEF3DC` | 4.4:1 | **Fail** | Use ink soft instead |
-| Muted-light `#9CA3AF` | Ink `#030712` | 7.9:1 | Pass | Secondary text on dark surfaces |
+| Muted-light `#9CA3AF` | Ink `#171717` | 7.1:1 | Pass | Secondary text on dark surfaces |
 | Amber `#f5ab29` | White `#ffffff` | 2.0:1 | **Fail** | Not for text or focus on white |
-| Crimson `#a60212` | Ink `#030712` | 2.5:1 | **Fail** | Not for text on dark surfaces |
+| Crimson `#a60212` | Ink `#171717` | 2.3:1 | **Fail** | Not for text on dark surfaces |
 | Border `#E5E7EB` | White `#ffffff` | Below 3:1 | **Fail** as a control edge | Decoration only |
 | Muted-light `#9CA3AF` | White `#ffffff` | Below 3:1 | **Fail** as a control edge | Not for borders or icons on white |
 | Control border `#6B7280` | White `#ffffff` | 4.8:1 | Pass (3:1 needed) | Input, checkbox and switch outlines |
-| Focus ink `#030712` | White `#ffffff` | 20.1:1 | Pass (3:1 needed) | Focus ring on light surfaces |
-| Focus amber `#f5ab29` | Ink `#030712` | 10.3:1 | Pass (3:1 needed) | Focus ring on dark surfaces |
+| Focus ink `#171717` | White `#ffffff` | 17.9:1 | Pass (3:1 needed) | Focus ring on light surfaces |
+| Focus amber `#f5ab29` | Ink `#171717` | 9.2:1 | Pass (3:1 needed) | Focus ring on dark surfaces |
 
 Rule from the table: **muted text is only for white and canvas.** Everything placed on a tint uses ink soft.
 

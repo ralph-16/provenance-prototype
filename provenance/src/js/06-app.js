@@ -13,6 +13,8 @@ function applyTheme() {
   if (theme === 'dark') root.setAttribute('data-theme', 'dark');
   else root.removeAttribute('data-theme');
   root.style.colorScheme = theme;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', theme === 'dark' ? '#171717' : '#ffffff');
 }
 function updateThemeButtons() {
   const dark = theme === 'dark';

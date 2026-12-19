@@ -2,7 +2,7 @@
 name: Provenance
 description: Academic-integrity and learning workspace for higher education, where every writing signal is advisory.
 colors:
-  ink: "#030712"
+  ink: "#171717"
   ink-soft: "#4B5563"
   muted: "#6B7280"
   white: "#ffffff"
@@ -188,7 +188,7 @@ Mode is **Operate**. Scanability, consistency and the real usage scene lead. Amb
 
 - Ink and white do most of the work. Amber marks the action. Crimson marks danger and elevated signals, and nothing else.
 - Instrument Sans for headings, Geist for body and UI, Geist Mono for code. Both main fonts are sans-serif, so weight, size and tracking carry the hierarchy.
-- White cards on a soft canvas, thin borders, soft ink-tinted shadow.
+- White on white in the default light theme: white cards on a white canvas, thin borders, soft ink-tinted shadow. Dark mode is an opt-in theme on ink and gray surfaces.
 - Sentence case everywhere. No all-caps labels, no eyebrow text.
 - Every status also has a word. Color never carries meaning alone.
 - No imagery. No photographs, no illustrations, no emoji.
@@ -200,14 +200,14 @@ A four-color brand on near-white paper: ink, amber, white and crimson. The neutr
 
 ### Primary
 
-- **Amber** (`#f5ab29`): the primary action fill, the active navigation marker and warning chips. Amber is a fill, never text or an outline on white. Ink text sits on it at 10.3:1.
+- **Amber** (`#f5ab29`): the primary action fill, the active navigation marker and warning chips. Amber is a fill, never text or an outline on white. Ink text sits on it at 9.2:1.
 - **Amber hover** (`#E0991F`): the primary button on hover. Ink text on it is 8.4:1.
 
 ### Neutral
 
-- **Ink** (`#030712`): primary text, and dark surfaces such as the sidebar, code editor, terminal, replay player and sign-in brand panel. 20.1:1 on white.
+- **Ink** (`#171717`): soft neutral black. Primary text, and the panels of the dark theme (sidebar, code editor, console, replay player and sign-in brand panel). 17.9:1 on white. In the light theme those panels are white.
 - **White** (`#ffffff`): cards, dialogs, inputs, and text on ink and crimson.
-- **Canvas** (`#F9FAFB`): the page background behind cards.
+- **Canvas** (`#ffffff`): the page background behind cards. The light theme canvas is white so light mode has no dark blocks; the dark theme canvas is ink `#171717`.
 - **Surface muted** (`#F3F4F6`): hover rows, toolbars, notice cards.
 - **Border** (`#E5E7EB`): decorative dividers and card edges only. It falls below 3:1 on white, so it never outlines a control.
 - **Control border** (`#6B7280`): the outline of inputs, checkboxes and switches. It is 4.8:1 on white, above the 3:1 minimum.
@@ -228,6 +228,14 @@ A four-color brand on near-white paper: ink, amber, white and crimson. The neutr
 **The Muted Stays On Paper Rule.** Muted `#6B7280` is for white and canvas only, at 4.8:1 and 4.6:1. On the amber tint or on surface muted it is 4.4:1 and fails. Use ink soft on any tinted surface.
 
 **The Crimson Means Stop Rule.** Crimson is for errors, destructive actions and elevated signals. It never marks success, and it never sits on ink.
+
+**The Light Mode Stays White Rule.** The default light theme uses no dark blocks. The sidebar, sign-in brand panel, code editor, console, replay player, code view and toast use the panel tokens: `--color-panel-bg` (`#ffffff`), `--color-panel-text` (`#171717`), `--color-panel-muted` (`#4B5563`) and `--color-panel-border` (`#E5E7EB`). Fills that were ink become amber: avatar, chip-ink, switch, active step number, search marker. Ink stays on text, icons and the logo tile only.
+Why: the user wants an all-white light mode that keeps the brand palette.
+<!-- 2026-12-19: "turn it into white no more dark colors on the light mode but gave a theme button if i wanr dark mode same bramding same colors" -->
+
+**The Theme Button Rule.** A theme button in the top bar, and one in the top-right corner of the sign-in page, switches between light and dark. Dark mode is the `html[data-theme="dark"]` block in `provenance/src/style.css` and keeps the same brand colors: ink, amber, white and crimson. The choice stays in page memory and is not written to `localStorage`. JavaScript sets `theme-color` and `color-scheme` on each switch; `color-scheme: light` sits on `:root` for the first paint.
+Why: the user wants dark mode on demand while light stays the default; project storage rules limit what may be saved in the browser.
+<!-- 2026-12-19: same user request -->
 
 ## Typography
 
@@ -309,10 +317,10 @@ Almost flat. Depth comes from a white card on the canvas and from one soft shado
 
 **Shadow vocabulary**
 
-- `0 1px 2px rgba(3,7,18,0.06)`: every white card on the canvas. An ink tint, not a black one.
-- `0 12px 32px rgba(3,7,18,0.18)`: dialogs, popovers and the open drawer. Nothing else uses this value.
+- `0 1px 2px rgba(23,23,23,0.06)`: every white card on the canvas. An ink tint, not a black one.
+- `0 12px 32px rgba(23,23,23,0.18)`: dialogs, popovers and the open drawer. Nothing else uses this value.
 
-The dark code editor, terminal and replay player are flat ink surfaces. They sit on the canvas with no extra shadow.
+In the dark theme, the code editor, terminal and replay player are flat ink surfaces on the ink canvas. In the light theme they are white panels with a thin panel border and no extra shadow.
 
 Popovers grow from their trigger: notifications scale from the bell, and the account menu from the account button. Dialogs stay centred and fade in with a small rise. Toasts enter and leave from the bottom edge.
 
@@ -322,7 +330,7 @@ Corners are softly curved: 8px on buttons and inputs, 12px on cards, 16px on the
 
 Borders are 1px and thin. Decorative edges use `#E5E7EB`; anything the person must find or operate uses `#6B7280`.
 
-Focus is a two-tone ring that always shows an ink edge on a light surface (`0 0 0 2px #ffffff, 0 0 0 4px #030712`, 20.1:1) and an amber edge on a dark surface (`0 0 0 2px #030712, 0 0 0 4px #f5ab29`, 10.3:1). Amber is never the ring on white.
+Focus is a two-tone ring that always shows an ink edge on a light surface (`0 0 0 2px #ffffff, 0 0 0 4px #171717`, 17.9:1) and an amber edge on a dark surface (`0 0 0 2px #171717, 0 0 0 4px #f5ab29`, 9.2:1). Amber is never the ring on white.
 
 The logo is an ink tile with a white serif "P" and an amber check. Icons are one line family on a 24px grid, 1.5 to 1.7 stroke, rounded ends, always SVG and never emoji. Decorative icons sit beside visible text and are hidden from assistive technology. Icon-only buttons always have an accessible name.
 
@@ -344,7 +352,7 @@ The logo is an ink tile with a white serif "P" and an amber check. Icons are one
 
 **Writing toolbar** is a single row of 40px icon buttons on desktop. At 620px and narrower it becomes a balanced 4-column grid (4 buttons on the first row, 3 on the second) with 44px buttons. The draft title field is at least 44px high on phones.
 
-**Sign-in brand panel** is a full-height ink panel on desktop. At 620px and narrower it is a compact header with smaller padding, gaps and statement type, so the form and all three demo account buttons fit at 375×812.
+**Sign-in brand panel** is a full-height panel on desktop: white with an amber top accent in the light theme, ink in the dark theme. At 620px and narrower it is a compact header with smaller padding, gaps and statement type, so the form and all three demo account buttons fit at 375×812.
 
 **Top bar search** shows "Search courses, people, work" at 941px and wider and "Search" at 940px and narrower. The accessible label stays "Search Provenance".
 
@@ -358,7 +366,7 @@ The logo is an ink tile with a white serif "P" and an amber check. Icons are one
 
 **Administrator overview** uses the shared KPI cards and chart styles. A bar chart shows advisory signal bands (ink for low, amber for review suggested, crimson for elevated), and another shows students by section. Review cases by state use progress bars with ink, amber or crimson fills. Every chart has a text alternative and visible labels. The Review queue, Next actions with the local storage status line, and Recent audit events sit below in the split layout; charts stack in one column on phones.
 
-**Replay player** is a full-page flat ink surface beside the sidebar, with the term bar hidden. The header holds the session title, session meta (course, steps, duration, language and instructor), progress saving chip, Save code copy button and a link back to the Replay Library. **Workspace tabs** above the panes switch between Replay and Project files. Project files shows the session's project folder list with README and step files, plus a read-only preview; choosing a file keeps the current time and playback state. **Replay panes** fill the player: the student pane on the left and the instructor pane on the right, side by side from 1080px and with a two-tab switcher below 1080px. Each pane has a monospace editor on a white surface, then its console and, when the session language is not JavaScript, a web viewer below it. In the instructor pane, the section label, timeline and time controls sit between the editor and the console. Icon-only buttons for Back 10 sec, Play or Pause replay and Forward 10 sec sit on the left of the time slider, and a time readout sits on the right. The time slider is a range input in seconds with a visible playhead and clickable section markers at each step start; markers have labels with section number, time and title. Section descriptions are not shown. Dragging the slider seeks to the exact second and updates the code without changing the playing state. Previous and next step buttons are removed. Each editor, console and web viewer has an 8px outer margin inside its pane. The student pane is always editable. The instructor pane is read-only during playback; playback types its code character by character with a small "Instructor is typing…" status and a blinking caret that only animates opacity. While paused the instructor code can be edited, and Play resets it with the notice "Your edits were reset to the instructor's code." The session language is shown in the header and on the Replay library card. Focus inside the ink player uses the amber focus ring.
+**Replay player** is a full-page flat panel beside the sidebar (white in the light theme, ink in the dark theme), with the term bar hidden. The header holds the session title, session meta (course, steps, duration, language and instructor), progress saving chip, Save code copy button and a link back to the Replay Library. **Workspace tabs** above the panes switch between Replay and Project files. Project files shows the session's project folder list with README and step files, plus a read-only preview; choosing a file keeps the current time and playback state. **Replay panes** fill the player: the student pane on the left and the instructor pane on the right, side by side from 1080px and with a two-tab switcher below 1080px. Each pane has a monospace editor on a white surface, then its console and, when the session language is not JavaScript, a web viewer below it. In the instructor pane, the section label, timeline and time controls sit between the editor and the console. Icon-only buttons for Back 10 sec, Play or Pause replay and Forward 10 sec sit on the left of the time slider, and a time readout sits on the right. The time slider is a range input in seconds with a visible playhead and clickable section markers at each step start; markers have labels with section number, time and title. Section descriptions are not shown. Dragging the slider seeks to the exact second and updates the code without changing the playing state. Previous and next step buttons are removed. Each editor, console and web viewer has an 8px outer margin inside its pane. The student pane is always editable. The instructor pane is read-only during playback; playback types its code character by character with a small "Instructor is typing…" status and a blinking caret that only animates opacity. While paused the instructor code can be edited, and Play resets it with the notice "Your edits were reset to the instructor's code." The session language is shown in the header and on the Replay library card. Focus inside the replay player uses `--focus-ring-panel`: the ink ring in the light theme and the amber ring in the dark theme.
 
 **Coding workspace tabs** sit above the coding lab. Editor shows the lab. Project files shows the project folder list and a read-only preview. Choosing a file updates the preview and keeps focus on the chosen file. Tabs share the amber underline style, use tab roles and support Left, Right, Home and End keys.
 
@@ -483,7 +491,7 @@ The helper does not change data, validation or business logic.
 
 ### Accessibility
 
-Target WCAG 2.2 Level AA. The prototype provides a skip link, landmarks, one H1 per page, labelled controls, visible two-tone focus rings, dialog focus trap and return, keyboard search and editor support, polite live regions for toasts, writing word count and replay captions, text labels for every status, reduced-motion support and 44px phone targets. Contrast is checked with the palette table in `UIUX.md`. Each replay pane has an accessible name and labelled editor, console and viewer. Section markers are buttons with section, time and title labels, and the range input keeps a text value. Replay, Coding workspace and replay pane tabs use tab roles with arrow-key support. The desktop sidebar toggle reports expanded state and gives the collapsed rail link titles. Focus inside the ink player uses the amber focus ring. With reduced motion on, replay playback jumps to the recorded checkpoint instead of typing and the typing caret stops blinking.
+Target WCAG 2.2 Level AA. The prototype provides a skip link, landmarks, one H1 per page, labelled controls, visible two-tone focus rings, dialog focus trap and return, keyboard search and editor support, polite live regions for toasts, writing word count and replay captions, text labels for every status, reduced-motion support and 44px phone targets. Contrast is checked with the palette table in `UIUX.md`. Each replay pane has an accessible name and labelled editor, console and viewer. Section markers are buttons with section, time and title labels, and the range input keeps a text value. Replay, Coding workspace and replay pane tabs use tab roles with arrow-key support. The desktop sidebar toggle reports expanded state and gives the collapsed rail link titles. Focus inside the replay player uses `--focus-ring-panel`: the ink ring in the light theme and the amber ring in the dark theme. With reduced motion on, replay playback jumps to the recorded checkpoint instead of typing and the typing caret stops blinking.
 
 ### Verification
 

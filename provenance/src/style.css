@@ -4,8 +4,9 @@
    ruled by the Planner (see provenance/plan.md, C-01, C-02).
    ============================================================ */
 :root {
+  color-scheme: light; /* Modern Web Guidance: theme native UI from first paint; the dark theme overrides this below */
   /* Colors — DESIGN.md colors + UIUX.md 4.1 */
-  --color-ink: #030712;
+  --color-ink: #171717;
   --color-ink-soft: #4B5563;
   --color-muted: #6B7280;
   --color-white: #ffffff;
@@ -21,16 +22,16 @@
   --color-muted-light: #9CA3AF;
 
   /* Semantic colors — UIUX.md 4.2 */
-  --color-text: #030712;
+  --color-text: #171717;
   --color-text-secondary: #4B5563;
   --color-text-muted: #6B7280;
   --color-text-on-dark: #ffffff;
   --color-text-on-dark-muted: #9CA3AF;
   --color-surface: #ffffff;
-  --color-dark: #030712;
+  --color-dark: #171717;
   --color-action: #f5ab29;
   --color-action-hover: #E0991F;
-  --color-action-text: #030712;
+  --color-action-text: #171717;
   --color-accent-tint: #FEF3DC;
   --color-danger: #a60212;
   --color-danger-solid: #a60212;
@@ -38,21 +39,21 @@
   --color-danger-tint: #FBEAEA;
   --color-danger-text: #ffffff;
   --color-border-control: #6B7280;
-  --color-focus-light: #030712;
+  --color-focus-light: #171717;
   --color-focus-dark: #f5ab29;
-  --scrim: rgba(3, 7, 18, 0.45); /* UIUX.md 5.1: ink scrim at about 45% */
+  --scrim: rgba(23, 23, 23, 0.45); /* UIUX.md 5.1: ink scrim at about 45% */
 
   /* Panel colors — sidebar, sign-in brand panel, editor, console, replay player and toast.
      The light theme keeps every panel white, so light mode has no dark blocks. */
   --color-panel-bg: #ffffff;
-  --color-panel-text: #030712;
+  --color-panel-text: #171717;
   --color-panel-muted: #4B5563;
   --color-panel-border: #E5E7EB;
   --color-panel-hover: #F3F4F6;
   --color-avatar-bg: #f5ab29;
-  --color-avatar-text: #030712;
+  --color-avatar-text: #171717;
   --color-chip-ink-bg: #FEF3DC;
-  --color-chip-ink-text: #030712;
+  --color-chip-ink-text: #171717;
   --focus-ring-panel: var(--focus-ring-light);
 
   /* Typography — DESIGN.md typography + UIUX.md 4.3 */
@@ -151,8 +152,8 @@
   --radius-chip: 999px;
 
   /* Elevation — UIUX.md 4.5 + DESIGN.md */
-  --shadow-card: 0 1px 2px rgba(3, 7, 18, 0.06);
-  --shadow-overlay: 0 12px 32px rgba(3, 7, 18, 0.18);
+  --shadow-card: 0 1px 2px rgba(23, 23, 23, 0.06);
+  --shadow-overlay: 0 12px 32px rgba(23, 23, 23, 0.18);
 
   /* Focus — UIUX.md 4.5 */
   --focus-ring-light: 0 0 0 2px var(--color-white), 0 0 0 4px var(--color-focus-light);
@@ -199,14 +200,14 @@
    ============================================================ */
 html[data-theme="dark"] {
   color-scheme: dark;
-  --color-canvas: #030712;
-  --color-surface: #111827;
-  --color-surface-muted: #1F2937;
-  --color-border: #374151;
-  --color-border-control: #6B7280;
-  --color-text: #F9FAFB;
-  --color-text-secondary: #D1D5DB;
-  --color-text-muted: #9CA3AF;
+  --color-canvas: #171717;
+  --color-surface: #262626;
+  --color-surface-muted: #333333;
+  --color-border: #404040;
+  --color-border-control: #737373;
+  --color-text: #FAFAFA;
+  --color-text-secondary: #D4D4D4;
+  --color-text-muted: #A3A3A3;
   --color-accent-tint: #3A2A08;
   --color-danger: #F87171;
   --color-danger-solid: #DC2626;
@@ -217,15 +218,15 @@ html[data-theme="dark"] {
   --scrim: rgba(0, 0, 0, 0.6);
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-overlay: 0 12px 32px rgba(0, 0, 0, 0.55);
-  --color-panel-bg: #111827;
-  --color-panel-text: #F9FAFB;
-  --color-panel-muted: #9CA3AF;
-  --color-panel-border: #374151;
-  --color-panel-hover: #1F2937;
+  --color-panel-bg: #1F1F1F;
+  --color-panel-text: #FAFAFA;
+  --color-panel-muted: #A3A3A3;
+  --color-panel-border: #404040;
+  --color-panel-hover: #2E2E2E;
   --color-avatar-bg: #f5ab29;
-  --color-avatar-text: #030712;
+  --color-avatar-text: #171717;
   --color-chip-ink-bg: #F5AB29;
-  --color-chip-ink-text: #030712;
+  --color-chip-ink-text: #171717;
   --focus-ring-panel: 0 0 0 2px var(--color-panel-bg), 0 0 0 4px var(--color-action);
 }
 
@@ -233,10 +234,11 @@ html[data-theme="dark"] {
    Base
    ============================================================ */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 80px; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 80px; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
 body {
   margin: 0;
   background: var(--color-canvas);
+  overscroll-behavior: none;
   color: var(--color-text);
   font-family: var(--type-body-family);
   font-size: var(--type-body-size);
@@ -247,6 +249,8 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--font-heading); color: var(--color
 p { margin: 0; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
+button, a, [role="button"] { touch-action: manipulation; }
+button, [role="button"] { user-select: none; -webkit-user-select: none; }
 a { color: inherit; text-decoration: none; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 table { border-collapse: collapse; width: 100%; }
@@ -397,10 +401,10 @@ table { border-collapse: collapse; width: 100%; }
 /* ============================================================
    App shell
    ============================================================ */
-.app-shell { display: grid; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); min-height: 100vh; }
+.app-shell { display: grid; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); min-height: 100vh; min-height: 100dvh; }
 .app-shell.is-sidebar-collapsed { grid-template-columns: var(--sidebar-collapsed-width) minmax(0, 1fr); }
 .sidebar {
-  position: sticky; top: 0; height: 100vh; z-index: 70; overflow-y: auto;
+  position: sticky; top: 0; height: 100vh; height: 100dvh; z-index: 70; overflow-y: auto; overscroll-behavior: contain;
   display: flex; flex-direction: column; gap: var(--space-4);
   background: var(--color-panel-bg); color: var(--color-panel-text);
   border-right: var(--border-width) solid var(--color-panel-border);
@@ -496,7 +500,7 @@ table { border-collapse: collapse; width: 100%; }
 }
 .topbar-account .avatar { box-shadow: none; }
 
-.main-col { min-width: 0; display: flex; flex-direction: column; min-height: 100vh; }
+.main-col { min-width: 0; display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
 .topbar {
   position: sticky; top: 0; z-index: 40; display: grid; align-items: center; gap: var(--space-4);
   grid-template-columns: minmax(0, auto) minmax(160px, 360px) auto;
@@ -554,7 +558,7 @@ table { border-collapse: collapse; width: 100%; }
 /* ============================================================
    Sign in
    ============================================================ */
-.signin-view { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr); background: var(--color-canvas); }
+.signin-view { min-height: 100vh; min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr); background: var(--color-canvas); }
 .signin-brand {
   display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-8);
   background: var(--color-panel-bg); color: var(--color-panel-text); padding: var(--space-6);
@@ -852,12 +856,13 @@ table { border-collapse: collapse; width: 100%; }
   background: var(--color-panel-bg); color: var(--color-panel-text);
   border: var(--border-width) solid var(--color-panel-border);
   border-radius: var(--radius-card); padding: var(--space-3) var(--space-4); box-shadow: var(--shadow-overlay);
-  animation: toast-in var(--duration-enter) var(--ease-out) both;
+  transition: opacity var(--duration-enter) var(--ease-out), transform var(--duration-enter) var(--ease-out);
 }
-.toast.is-leaving { animation: toast-out var(--duration-enter) var(--ease-out) both; }
+@starting-style {
+  .toast { opacity: 0; transform: translateY(var(--space-4)); }
+}
+.toast.is-leaving { opacity: 0; transform: translateY(var(--space-3)); }
 .toast svg { margin-top: 2px; color: var(--color-panel-text); }
-@keyframes toast-in { from { opacity: 0; transform: translateY(var(--space-4)); } to { opacity: 1; transform: translateY(0); } }
-@keyframes toast-out { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(var(--space-3)); } }
 
 /* Search results */
 .search-results {
