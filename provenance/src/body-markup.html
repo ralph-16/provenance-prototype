@@ -1,0 +1,39 @@
+<a class="skip-link" id="skip-link" href="#main-content">Skip to main content</a>
+<div id="signin-view" hidden></div>
+<div id="app-shell" class="app-shell" hidden>
+  <div id="drawer-scrim" class="drawer-scrim" hidden></div>
+  <aside id="sidebar" class="sidebar" aria-label="Sidebar">
+    <div class="sidebar-head">
+      <a class="brand" id="sidebar-brand" href="#/overview" data-nav aria-label="Provenance home"></a>
+      <button type="button" class="icon-btn sidebar-toggle" id="sidebar-toggle" aria-controls="sidebar" aria-expanded="true" aria-label="Collapse navigation"><span data-icon="chevrons-left"></span></button>
+      <button type="button" class="icon-btn sidebar-close" id="drawer-close" aria-label="Close navigation"><span data-icon="x"></span></button>
+    </div>
+    <nav id="nav-links" class="nav-links" aria-label="Primary navigation"></nav>
+    <div class="sidebar-foot">
+      <div id="sidebar-course" class="course-context"></div>
+      <button type="button" class="account-trigger sidebar-account" id="sidebar-account" aria-haspopup="dialog" aria-expanded="false" aria-controls="account-popover"></button>
+    </div>
+  </aside>
+  <div class="main-col">
+    <header class="topbar" id="topbar">
+      <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><span data-icon="menu"></span></button>
+      <div class="topbar-title" id="topbar-title">Overview</div>
+      <div class="search-wrap" id="search-wrap">
+        <span class="search-icon" data-icon="search"></span>
+        <label class="sr-only" for="global-search">Search Provenance</label>
+        <input class="search-input" id="global-search" type="search" placeholder="Search courses, people, work" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" aria-activedescendant="">
+        <div class="search-results" id="search-results" role="listbox" aria-label="Search results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" id="bell-btn" aria-label="Open notifications" aria-haspopup="dialog" aria-expanded="false" aria-controls="notif-popover"><span data-icon="bell"></span></button>
+        <button type="button" class="account-trigger topbar-account" id="topbar-account" aria-haspopup="dialog" aria-expanded="false" aria-controls="account-popover"></button>
+      </div>
+    </header>
+    <div id="term-bar" class="term-bar" aria-label="Academic term"></div>
+    <main id="main-content" class="main-content" tabindex="-1"></main>
+  </div>
+</div>
+<div id="dialog-root"></div>
+<div id="popover-root"></div>
+<div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+<div id="live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
