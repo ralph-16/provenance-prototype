@@ -495,7 +495,7 @@ Every list uses the same filter pattern: a search box and one or more dropdowns,
 | ID | Page | Path | Who | Purpose |
 |---|---|---|---|---|
 | PG-01 | Sign in | `#/` | Everyone | Choose a demo account or sign in with email and password |
-| PG-02 | Overview | `#/overview` | All roles | Role-specific summary and next actions; for Administrators, KPI cards, term charts, review queue, next actions and recent audit events |
+| PG-02 | Overview | `#/overview` | All roles | Role-specific summary and next actions; for Administrators, KPI cards, term charts, review queue and next actions |
 | PG-03 | Courses | `#/courses` | All roles | Browse course sections for the selected term, including past semesters; create or edit courses |
 | PG-03b | Course page | `#/courses/<id>`, `#/courses/<id>/assignments`, `#/courses/<id>/members` | All roles | One course with Posts, Assignments and Members tabs. Opens from My courses in place of the old course detail dialog. Edit course opens the course form |
 | PG-03a | Students and instructors | `#/students` | Administrator, Instructor | Subject, section, instructor and students per section for the selected term; past semesters open from the top term dropdown |
@@ -586,7 +586,7 @@ Every list uses the same filter pattern: a search box and one or more dropdowns,
 - **Advisory signal bands:** a bar chart shows how many cases in the selected term fall in the Low, Review suggested and Elevated bands. Amber marks review suggested and crimson marks elevated. The chart says that bands are advisory and simulated, not a finding, and links to Integrity review.
 - **Review cases by state:** horizontal progress bars show the count and share for each review state present in the selected term, such as Awaiting review, Needs context, No review yet and Cleared. A person reviews each case.
 - **Students by section:** a bar chart shows roster entries for each course section in the selected term and links to Students and instructors. The note says one student can appear in more than one section.
-- **Detail and actions:** the Review queue lists open cases by advisory score with Open case actions. Next actions holds Create course, Add user and Open privacy and settings, plus the Local storage status line. Recent audit events lists the latest four events and links to the audit log. The storage warning banner still appears here when storage is blocked.
+- **Detail and actions:** the Review queue lists open cases by advisory score with Open case actions. Next actions holds Create course, Add user and Open privacy and settings, plus the Local storage status line. The storage warning banner still appears here when storage is blocked.
 - **Empty and past terms:** terms with no cases or sections show empty states inside the chart cards and do not divide by zero. A past term keeps the read-only banner and shows its own figures. A term with no cases shows no chart bars.
 - **Accessibility:** each bar chart has a text alternative with the full counts, each review state bar has a progressbar role and text value, and every chart uses text labels as well as color. Charts stack to one column on phones and fit at 375px without horizontal scrolling.
 
