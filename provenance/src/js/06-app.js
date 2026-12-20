@@ -308,7 +308,14 @@ function renderRoute(opts) {
       if (!allowed) html = assignmentWorkspaceMissing();
       else {
         const type = a.type || 'Essay';
-        if (type === 'Coding') html = codingPage(true);
+        if (type === 'Coding') {
+          const match = state.projects.find(p => (p.language || '') === assignmentLanguage(a));
+          if (match) {
+            ui.lab.projectId = match.id;
+            if (!match.files.some(f => f.name === ui.lab.file)) ui.lab.file = match.files[0].name;
+          }
+          html = codingPage(true);
+        }
         else if (type === 'Other') html = writingPage(u.role, { assignmentId: a.id, other: true });
         else html = writingPage(u.role, { assignmentId: a.id });
       }
@@ -372,7 +379,7 @@ function renderRoute(opts) {
     }
     else if (page === 'writing') setupWritingPage();
     else if (page === 'assignment-workspace' && $('#writing-editor')) setupWritingPage();
-    else if (page === 'assignment-workspace' && $('.lab-workspace-tabs')) setupWorkspaceTabs('.lab-workspace-tabs');
+    else if (page === 'assignment-workspace' && $('.lab-workspace-tabs')) { setupWorkspaceTabs('.lab-workspace-tabs'); setupLabProject(); }
     else if (page === 'settings') setupSettingsPage();
   } catch (err) {
     console.error(err);

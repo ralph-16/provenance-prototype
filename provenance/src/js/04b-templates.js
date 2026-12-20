@@ -52,9 +52,8 @@ function writingTimelineHTML(draft) {
 }
 function writingDetailsHTML(a) {
   if (!a) return '';
-  const c = getCourse(a.courseId);
   const uid = state.session.userId;
-  return '<section class="card"><div class="card-head"><div><h2 class="card-title">Assignment details</h2><p class="small secondary">' + esc(c ? c.code + ' · ' + c.title : '') + '</p></div>' + flowStatusChip(assignmentStatusFor(a, uid)) + '</div>' +
+  return '<section class="card"><div class="card-head"><div><h2 class="card-title">Assignment details</h2><p class="small secondary">' + esc(assignmentCourses(a).map(c => c.code + ' · ' + c.title + ' · ' + courseSection(c)).join('; ')) + '</p></div>' + flowStatusChip(assignmentStatusFor(a, uid)) + '</div>' +
     '<div class="writing-details"><div><p class="label secondary">Due</p><p>' + esc(fmtDue(a.dueAt)) + '</p></div>' +
     '<div><p class="label secondary">Advisory monitoring</p><p>' + monitorChip(a.monitor) + '</p></div></div>' +
     '<p class="mt-3">' + esc(a.instructions) + '</p>' +
@@ -126,7 +125,7 @@ function writingPage(role, opts) {
   const main = '<div class="writing-main">' +
     '<section class="card editor-card" aria-label="Draft editor">' +
       '<div class="editor-top">' +
-        '<div class="field"><label for="writing-assignment">Assignment' + reqMark(true) + '</label><select class="select" id="writing-assignment" name="writing-assignment">' + writing.map(x => '<option value="' + esc(x.id) + '"' + (x.id === a.id ? ' selected' : '') + '>' + esc(x.title) + ' · ' + esc(getCourse(x.courseId) ? getCourse(x.courseId).code : '') + '</option>').join('') + '</select></div>' +
+        '<div class="field"><label for="writing-assignment">Assignment' + reqMark(true) + '</label><select class="select" id="writing-assignment" name="writing-assignment">' + writing.map(x => '<option value="' + esc(x.id) + '"' + (x.id === a.id ? ' selected' : '') + '>' + esc(x.title) + ' · ' + esc(assignmentCourseCodes(x)) + '</option>').join('') + '</select></div>' +
         '<div class="field"><label for="writing-title" id="writing-title-label">Draft title</label><input class="writing-title-input" id="writing-title" name="writing-title" type="text" placeholder="Untitled draft" value="' + esc(draft.title) + '"></div>' +
       '</div>' +
       '<div class="editor-toolbar" role="toolbar" aria-label="Formatting tools">' +

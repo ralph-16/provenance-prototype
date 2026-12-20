@@ -32,3 +32,8 @@
 - `UIUX.md` §15 is the current list of layout changes (LR-01 to LR-13).
 - The replay side-column proposal in LR-03 is superseded by LR-11 and LR-13: the replay player is now a full-page two-pane player with the controls inside the instructor pane.
 - This file stays the 2026-12-17 review of the backup artifact. The live prototype is `provenance/outputs/provenance-prototype.html`, built from `provenance/src/`.
+
+## Status (2026-12-20)
+
+- A phone and tablet placement pass (LR-19 in `UIUX.md` §15) is in the current build. Phone: one-row term bar, list rows stack their chips and full-width buttons under the text, and the Coding lab shows the editor before the project and files rail. Tablet: page heading and actions share one row, table cells use 12px side padding, the first column keeps a 210px minimum width, the fixed action column uses tighter padding, and card headings wrap.
+- The layout contract in `specs/001-responsive-layout-improvement/contracts/layout-contract.md` still holds. `specs/` stays the historical record and is not edited.

@@ -106,9 +106,8 @@ function openHowSignalsDialog() {
 function openMonitorDetailsDialog(assignmentId) {
   const a = getAssignment(assignmentId);
   if (!a) return;
-  const c = getCourse(a.courseId);
   openDialog({
-    id: 'monitor-details', size: 'default', title: 'Monitor details', subtitle: (c ? c.code + ' · ' : '') + a.title,
+    id: 'monitor-details', size: 'default', title: 'Monitor details', subtitle: assignmentCourseLabel(a) + ' · ' + a.title,
     body: '<div class="subheading">' + monitorChip(!!a.monitor) + flowStatusChip(assignmentStaffStatus(a)) + '</div>' +
       '<p class="secondary mt-3">' + (a.monitor ? 'Advisory monitoring is on for this assignment. The writing workspace calculates an advisory signal from counts and timing only.' : 'Advisory monitoring is off for this assignment. The workspace still counts words, but no advisory signal is calculated.') + '</p>' +
       '<hr class="divider-line"><div class="grid-2">' +
@@ -201,7 +200,6 @@ function openAssignmentDialog(id) {
   const a = getAssignment(id);
   if (!a) return;
   if (!assignmentsForCurrentUser().some(x => x.id === a.id)) return;
-  const c = getCourse(a.courseId);
   const isStudent = u.role === 'Student';
   const status = isStudent ? assignmentStatusFor(a, u.id) : assignmentStaffStatus(a);
   const ownSub = isStudent ? (a.submissions || []).find(s => s.studentId === u.id) : null;
@@ -221,7 +219,7 @@ function openAssignmentDialog(id) {
       }).join('') + '</tbody></table></div><p class="small table-hint">' + icon('arrow-right', 'icon-sm') + 'Scroll sideways to see all columns.</p>'
       : '<p class="secondary mt-2">No submissions yet. A submitted file is not stored; counts and times are shown here.</p>';
   }
-  const body = '<div class="subheading">' + assignmentTypeChip(a.type) + flowStatusChip(status) + monitorChip(!!a.monitor) + chip(c ? c.code : '', 'chip-outline') + '</div>' +
+  const body = '<div class="subheading">' + assignmentTypeChip(a.type) + ((a.type || 'Essay') === 'Coding' ? chip(assignmentLanguage(a), 'chip-outline', 'code') : '') + flowStatusChip(status) + monitorChip(!!a.monitor) + assignmentCourses(a).map(x => chip(x.code + ' · ' + courseSection(x), 'chip-outline')).join('') + '</div>' +
     '<p class="secondary mt-2">Due ' + esc(fmtDue(a.dueAt)) + '</p>' +
     '<h3 class="card-title mt-4">Instructions</h3><p class="mt-2 measure">' + esc(a.instructions) + '</p>' +
     '<div class="banner ' + (a.monitor ? 'banner-neutral' : 'banner-warning') + ' mt-4">' + icon(a.monitor ? 'eye' : 'eye-off') + '<div><p class="banner-title">' + (a.monitor ? 'Advisory monitoring is on.' : 'Advisory monitoring is off.') + '</p><p>' + (a.monitor ? 'The writing workspace counts words, pastes, copies and timing. It never stores typed, pasted or copied text. The signal is advisory.' : 'The writing workspace still counts words, but no advisory signal is calculated for this assignment.') + '</p><div class="banner-action"><button type="button" class="btn btn-secondary btn-sm" data-action="open-monitor-details" data-id="' + esc(a.id) + '">View monitor details</button></div></div></div>' +
@@ -235,7 +233,13 @@ function openAssignmentDialog(id) {
   } else {
     footer = closeFooter() + '<button type="button" class="btn btn-primary" data-action="assignment-edit" data-id="' + esc(a.id) + '">Edit assignment</button>';
   }
-  openDialog({ id: 'assignment-detail', size: 'wide', title: a.title, subtitle: (c ? c.code + ' · ' + c.title : ''), body: body, footer: footer });
+  openDialog({ id: 'assignment-detail', size: 'wide', title: a.title, subtitle: assignmentCourses(a).map(x => x.code + ' · ' + x.title + ' · ' + courseSection(x)).join('; '), body: body, footer: footer });
+}
+function pickedAssignmentTargets(form, courses) {
+  const codes = Array.from(form.querySelectorAll('input[name="courseCodes"]:checked')).map(x => x.value);
+  const sections = Array.from(form.querySelectorAll('input[name="sections"]:checked')).map(x => x.value);
+  const targets = courses.filter(c => codes.includes(c.code) && sections.includes(courseSection(c)));
+  return { codes: codes, sections: sections, targets: targets };
 }
 function openAssignmentForm(id) {
   const u = currentUser();
@@ -244,20 +248,37 @@ function openAssignmentForm(id) {
   const a = editing ? getAssignment(id) : null;
   if (editing && !a) return;
   const myCourses = coursesForCurrentUser();
-  if (editing && a && !myCourses.some(c => c.id === a.courseId)) return;
+  if (editing && a && !assignmentCourseIds(a).some(cid => myCourses.some(c => c.id === cid))) return;
   if (!myCourses.length) { showToast('Create a course before you create an assignment.', { tone: 'info' }); return; }
   const formId = 'assignment-form';
   const defaultDue = toManilaInput(editing && a ? a.dueAt : manilaOffsetIso(7, 17, 0));
-  const selectedCourse = editing && a ? a.courseId : myCourses[0].id;
   const monitorOn = editing && a ? !!a.monitor : true;
   const typeValue = editing && a ? (a.type || 'Essay') : 'Essay';
+  const languageValue = editing && a ? assignmentLanguage(a) : 'JavaScript';
+  const editingCourses = editing && a ? assignmentCourses(a) : myCourses.slice(0, 1);
+  const checkedCodes = editingCourses.map(x => x.code);
+  const checkedSections = editingCourses.map(courseSection);
+  const subjects = Array.from(new Set(myCourses.map(x => x.code))).map(code => {
+    const x = myCourses.find(y => y.code === code);
+    return { code: code, label: x.code + ' · ' + x.title };
+  });
+  const sectionNames = Array.from(new Set(myCourses.map(courseSection)));
+  const checkBox = (name, value, label, checked) => '<label class="choice-option"><input type="checkbox" name="' + name + '" value="' + esc(value) + '"' + (checked ? ' checked' : '') + '><span><span class="cell-main">' + esc(label) + '</span></span></label>';
+  const coursesField = '<fieldset class="fieldset"><legend class="field-label">Courses' + reqMark(true) + '</legend>' +
+    '<div class="choice-list">' + subjects.map(o => checkBox('courseCodes', o.code, o.label, checkedCodes.includes(o.code))).join('') + '</div>' +
+    '<p class="field-error" data-error-for="courseCodes" hidden>' + icon('alert-circle', 'icon-sm') + '<span></span></p></fieldset>';
+  const sectionsField = '<fieldset class="fieldset"><legend class="field-label">Sections' + reqMark(true) + '</legend>' +
+    '<div class="choice-list">' + sectionNames.map(sec => checkBox('sections', sec, sec, checkedSections.includes(sec))).join('') + '</div>' +
+    '<p class="small help" id="assignment-target-help">The assignment goes to every chosen section of each chosen course.</p>' +
+    '<p class="field-error" data-error-for="sections" hidden>' + icon('alert-circle', 'icon-sm') + '<span></span></p></fieldset>';
   const body = '<form id="' + formId + '" novalidate>' + errorSummaryHTML() +
     '<div class="form-grid">' +
       inputField({ name: 'title', label: 'Title', required: true, value: editing ? a.title : '', placeholder: 'For example Critical reading essay' }) +
-      '<div class="form-row">' +
-        selectField({ name: 'courseId', label: 'Course', required: true, value: selectedCourse, options: myCourses.map(c => ({ value: c.id, label: c.code + ' · ' + c.title + ' · ' + courseSection(c) })) }) +
-        selectField({ name: 'type', label: 'Assignment type', required: true, value: typeValue, options: [{ value: 'Essay', label: 'Essay' }, { value: 'Coding', label: 'Coding' }, { value: 'Other', label: 'Other' }], help: 'Students open the matching workspace from My assignments.' }) +
+      selectField({ name: 'type', label: 'Assignment type', required: true, value: typeValue, options: [{ value: 'Essay', label: 'Essay' }, { value: 'Coding', label: 'Coding' }, { value: 'Other', label: 'Other' }], help: 'Students open the matching workspace from My assignments.' }) +
+      '<div id="assignment-language-wrap"' + (typeValue === 'Coding' ? '' : ' hidden') + '>' +
+        selectField({ name: 'language', label: 'Language', required: true, value: languageValue, options: languageOptions(), help: 'Coding assignments use this language in the coding lab.' }) +
       '</div>' +
+      '<div class="grid-2">' + coursesField + sectionsField + '</div>' +
       inputField({ name: 'dueAt', label: 'Due date and time', type: 'datetime-local', required: true, value: defaultDue, help: 'Deadlines use Philippine time. Required.' }) +
       inputField({ name: 'instructions', label: 'Instructions', type: 'textarea', required: true, value: editing ? a.instructions : '', rows: 4, placeholder: 'Tell students what to do and what to bring.' }) +
       '<div class="field"><label class="switch"><input type="checkbox" role="switch" name="monitor" id="f-monitor"' + (monitorOn ? ' checked' : '') + '><span class="switch-track" aria-hidden="true"></span><span class="switch-text"><span class="label">Advisory monitoring on</span><span class="small secondary">On by default for new assignments. The signal is advisory.</span></span></label></div>' +
@@ -270,28 +291,39 @@ function openAssignmentForm(id) {
     onMount: (layer, api) => {
       const form = $('#' + formId, layer);
       trackDirty(api, form);
+      const typeSel = form.elements.type, langWrap = $('#assignment-language-wrap', layer);
+      if (typeSel && langWrap) typeSel.addEventListener('change', () => { langWrap.hidden = typeSel.value !== 'Coding'; });
       wireValidatedForm(form, () => {
         const errors = {};
         if (!form.elements.title.value.trim()) errors.title = 'Add an assignment title so students know what the work is.';
         if (!form.elements.instructions.value.trim()) errors.instructions = 'Add instructions so students know what to do.';
         if (!form.elements.dueAt.value) errors.dueAt = 'Choose a due date and time.';
-        if (!form.elements.courseId.value) errors.courseId = 'Choose a course for this assignment.';
+        const picked = pickedAssignmentTargets(form, myCourses);
+        if (!picked.codes.length) errors.courseCodes = 'Choose at least one course for this assignment.';
+        else if (!picked.sections.length) errors.sections = 'Choose at least one section for this assignment.';
+        else if (!picked.targets.length) errors.sections = 'No section matches the chosen courses. Pick a section that one of those courses uses.';
         return errors;
       }, () => {
         const title = form.elements.title.value.trim();
         const instructions = form.elements.instructions.value.trim();
-        const courseId = form.elements.courseId.value;
         const dueAt = fromManilaInput(form.elements.dueAt.value);
         if (!dueAt) return;
         const monitor = !!form.elements.monitor.checked;
         const type = form.elements.type ? form.elements.type.value : 'Essay';
-        const c = getCourse(courseId);
+        const language = form.elements.language ? form.elements.language.value : 'JavaScript';
+        const picked = pickedAssignmentTargets(form, myCourses);
+        const targets = picked.targets;
+        if (!targets.length) return;
+        const courseIds = targets.map(x => x.id);
+        const courseCodes = Array.from(new Set(targets.map(x => x.code))).join(', ');
+        const sectionList = Array.from(new Set(targets.map(courseSection))).join(', ');
+        const targetNote = 'Courses: ' + courseCodes + '. Sections: ' + sectionList + '.';
         if (editing) {
-          Object.assign(a, { title: title, instructions: instructions, courseId: courseId, type: type, dueAt: dueAt, monitor: monitor });
-          addAudit('Assignment', 'Assignment saved', (c ? c.code + ' · ' : '') + title, 'Type: ' + type + '. Due date: ' + fmtDue(dueAt) + '. Advisory monitoring ' + (monitor ? 'on' : 'off') + '.');
+          Object.assign(a, { title: title, instructions: instructions, courseIds: courseIds, type: type, language: language, dueAt: dueAt, monitor: monitor });
+          addAudit('Assignment', 'Assignment saved', courseCodes + ' · ' + title, 'Type: ' + type + (type === 'Coding' ? ' (' + language + ')' : '') + '. ' + targetNote + ' Due date: ' + fmtDue(dueAt) + '. Advisory monitoring ' + (monitor ? 'on' : 'off') + '.');
         } else {
-          state.assignments.push({ id: 'a' + (state.nextAssignmentId++), courseId: courseId, termId: c ? c.termId : selectedTermId(), type: type, title: title, dueAt: dueAt, monitor: monitor, instructions: instructions, submissions: [] });
-          addAudit('Assignment', 'Assignment created', (c ? c.code + ' · ' : '') + title, 'Type: ' + type + '. Advisory monitoring ' + (monitor ? 'switched on' : 'switched off') + ' for the new assignment.');
+          state.assignments.push({ id: 'a' + (state.nextAssignmentId++), courseIds: courseIds, termId: targets[0].termId, type: type, language: language, title: title, dueAt: dueAt, monitor: monitor, instructions: instructions, submissions: [] });
+          addAudit('Assignment', 'Assignment created', courseCodes + ' · ' + title, 'Type: ' + type + (type === 'Coding' ? ' (' + language + ')' : '') + '. ' + targetNote + ' Advisory monitoring ' + (monitor ? 'switched on' : 'switched off') + ' for the new assignment.');
         }
         const msg = editing ? 'Assignment saved.' : 'Assignment created.';
         api.close(true);
@@ -458,8 +490,7 @@ function submitWriting() {
         c.history = c.history || [];
         c.history.push({ at: now, text: 'Writing submitted. The advisory signal did not change the grade.' });
       }
-      const course = getCourse(a.courseId);
-      addAudit('Submission', 'Writing submitted', (course ? course.code + ' · ' : '') + a.title, words + ' words submitted. The advisory signal did not change the grade.');
+      addAudit('Submission', 'Writing submitted', (assignmentCourseCodes(a) ? assignmentCourseCodes(a) + ' · ' : '') + a.title, words + ' words submitted. The advisory signal did not change the grade.');
       return true;
     },
     after: () => {
@@ -698,7 +729,7 @@ function openStartRecordingDialog() {
       '<div class="form-grid">' +
         inputField({ name: 'title', label: 'Session title', required: true, placeholder: 'For example Building a reading response' }) +
         selectField({ name: 'courseId', label: 'Course', required: true, value: myCourses[0].id, options: myCourses.map(c => ({ value: c.id, label: c.code + ' · ' + c.title + ' · ' + courseSection(c) })) }) +
-        selectField({ name: 'language', label: 'Language', required: true, value: 'JavaScript', options: [{ value: 'JavaScript', label: 'JavaScript' }, { value: 'HTML', label: 'HTML' }, { value: 'CSS', label: 'CSS' }], help: 'Non-JavaScript sessions show a web viewer below the console.' }) +
+        selectField({ name: 'language', label: 'Language', required: true, value: 'JavaScript', options: languageOptions(), help: 'HTML and CSS sessions show a web viewer below the console.' }) +
         '<div class="form-row"><div class="field">' +
           '<span class="label">Project files (optional)</span>' +
           '<div class="btn-row">' +
@@ -796,12 +827,12 @@ function openSubmissionDialog(assignmentId, studentId) {
   const sub = (a.submissions || []).find(s => s.studentId === studentId);
   if (!sub) return;
   if (u.role === 'Student' && studentId !== u.id) return;
-  const c = getCourse(a.courseId); const st = getUser(studentId);
+  const st = getUser(studentId);
   const sc = state.cases.find(x => x.assignmentId === a.id && x.studentId === studentId) || (sub.caseId ? getCase(sub.caseId) : null);
   const body = '<dl class="detail-list">' +
     '<div><dt>Student</dt><dd>' + esc(st ? st.name : 'Student') + '</dd></div>' +
     '<div><dt>Assignment</dt><dd>' + esc(a.title) + '</dd></div>' +
-    '<div><dt>Course</dt><dd>' + esc(c ? c.code + ' · ' + c.title : '') + '</dd></div>' +
+    '<div><dt>Course</dt><dd>' + esc(assignmentCourses(a).map(x => x.code + ' · ' + x.title + ' · ' + courseSection(x)).join('; ')) + '</dd></div>' +
     '<div><dt>Submitted</dt><dd>' + esc(fmtDue(sub.submittedAt)) + '</dd></div>' +
     '<div><dt>Word count</dt><dd>' + sub.words + ' ' + plural(sub.words, 'word') + '</dd></div>' +
     '<div><dt>Review case</dt><dd>' + (sc ? '<div class="subheading">' + bandChip(sc.score) + reviewChip(sc.state) + '</div><p class="small secondary mt-2">' + esc(sc.score) + ' / 100 · Advisory only. Not a detector. Not evidence of misconduct.</p>' : 'No review case opened.') + '</dd></div>' +

@@ -149,7 +149,7 @@ function overviewPage(role) {
     const left = '<section class="card"><div class="card-head"><div><h2 class="card-title">Cases to review</h2><p class="small secondary">The score is advisory. Read the context before you decide.</p></div><a class="text-link small" href="#/integrity">Open Integrity review</a></div>' + caseQueueHTML(queue) + '</section>';
     const right = '<div class="section-stack">' +
       '<section class="card"><div class="card-head"><h2 class="card-title">Upcoming deadlines</h2></div>' +
-        (upcoming.length ? '<div class="list-rows">' + upcoming.map(a => { const c = getCourse(a.courseId); return '<div class="list-row"><div class="row-main"><p class="cell-main">' + esc(a.title) + '</p><p class="small secondary">' + esc(c ? c.code : '') + ' · ' + esc(fmtDue(a.dueAt)) + '</p></div><div class="row-side">' + flowStatusChip(assignmentStaffStatus(a)) + '</div></div>'; }).join('') + '</div>' : '<p class="secondary">No upcoming deadlines. Create an assignment to add one.</p>') +
+        (upcoming.length ? '<div class="list-rows">' + upcoming.map(a => { return '<div class="list-row"><div class="row-main"><p class="cell-main">' + esc(a.title) + '</p><p class="small secondary">' + esc(assignmentCourseLabel(a)) + ' · ' + esc(fmtDue(a.dueAt)) + '</p></div><div class="row-side">' + flowStatusChip(assignmentStaffStatus(a)) + '</div></div>'; }).join('') + '</div>' : '<p class="secondary">No upcoming deadlines. Create an assignment to add one.</p>') +
       '</section>' + '</div>';
     return heading + '<div class="page-stack">' + kpis + '<div class="split">' + left + right + '</div></div>';
   }
@@ -177,7 +177,7 @@ function overviewPage(role) {
   '</div>';
   const work = due.slice(0, 4);
   const left = '<section class="card"><div class="card-head"><div><h2 class="card-title">Upcoming work</h2><p class="small secondary">Deadlines use Philippine time.</p></div><a class="text-link small" href="#/assignments">Open My assignments</a></div>' +
-    (work.length ? '<div class="list-rows">' + work.map(a => { const c = getCourse(a.courseId); return '<div class="list-row"><div class="row-main"><p class="cell-main">' + esc(a.title) + '</p><p class="small secondary">' + esc(c ? c.code : '') + ' · Due ' + esc(fmtDue(a.dueAt)) + '</p></div><div class="row-side">' + flowStatusChip(assignmentStatusFor(a, uid)) + '<button type="button" class="btn btn-secondary btn-sm" data-action="open-assignment" data-id="' + esc(a.id) + '">View assignment</button></div></div>'; }).join('') + '</div>' : '<div class="empty-state">' + icon('calendar') + '<h3 class="card-title">No open assignments</h3><p>New work will appear here when your instructor publishes it.</p></div>') +
+    (work.length ? '<div class="list-rows">' + work.map(a => { return '<div class="list-row"><div class="row-main"><p class="cell-main">' + esc(a.title) + '</p><p class="small secondary">' + esc(assignmentCourseLabel(a)) + ' · Due ' + esc(fmtDue(a.dueAt)) + '</p></div><div class="row-side">' + flowStatusChip(assignmentStatusFor(a, uid)) + '<button type="button" class="btn btn-secondary btn-sm" data-action="open-assignment" data-id="' + esc(a.id) + '">View assignment</button></div></div>'; }).join('') + '</div>' : '<div class="empty-state">' + icon('calendar') + '<h3 class="card-title">No open assignments</h3><p>New work will appear here when your instructor publishes it.</p></div>') +
   '</section>';
   return heading + '<div class="page-stack">' + kpis + left + '</div>';
 }
@@ -413,9 +413,9 @@ function assignmentsPage(role) {
 function filteredAssignments() {
   const q = ui.assignments.q.trim().toLowerCase();
   return assignmentsForCurrentUser().filter(a => {
-    const c = getCourse(a.courseId);
-    const hay = (a.title + ' ' + (c ? c.code + ' ' + c.title + ' ' + courseSection(c) : '')).toLowerCase();
-    return (!q || hay.includes(q)) && (ui.assignments.course === 'all' || a.courseId === ui.assignments.course);
+    const cs = assignmentCourses(a);
+    const hay = (a.title + ' ' + cs.map(c => c.code + ' ' + c.title + ' ' + courseSection(c)).join(' ')).toLowerCase();
+    return (!q || hay.includes(q)) && (ui.assignments.course === 'all' || assignmentInCourse(a, ui.assignments.course));
   });
 }
 const STUDENT_ASSIGNMENT_TABS = [['upcoming', 'Upcoming'], ['pastdue', 'Past due'], ['completed', 'Completed']];
@@ -478,9 +478,8 @@ function currentAssignmentTab() {
   return '';
 }
 function studentAssignmentRowHTML(a, uid) {
-  const c = getCourse(a.courseId);
   return '<div class="list-row"><div class="row-main"><p class="cell-main">' + esc(a.title) + '</p>' +
-    '<p class="small secondary">' + esc(c ? c.code + ' · ' + courseSection(c) : '') + ' · Due ' + esc(fmtDue(a.dueAt)) + '</p>' +
+    '<p class="small secondary">' + esc(assignmentCourseLabel(a)) + ' · Due ' + esc(fmtDue(a.dueAt)) + '</p>' +
     '<div class="assignment-row-meta">' + assignmentTypeChip(a.type) + monitorChip(!!a.monitor) + '</div></div>' +
     '<div class="row-side">' + flowStatusChip(assignmentStatusFor(a, uid)) + '<button type="button" class="btn btn-secondary btn-sm" data-action="open-assignment" data-id="' + esc(a.id) + '">View assignment</button></div></div>';
 }
@@ -545,14 +544,13 @@ function assignmentTableHTML(listArg) {
   return '<div class="table-wrap" tabindex="0" role="region" aria-label="Assignments table">' +
     '<table class="data-table"><thead><tr><th scope="col">Assignment</th><th scope="col">Type</th><th scope="col">Course</th><th scope="col">Section</th><th scope="col">Due</th><th scope="col">Status</th><th scope="col">Advisory monitoring</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody>' +
     list.map(a => {
-      const c = getCourse(a.courseId);
       const status = role === 'Student' ? assignmentStatusFor(a, uid) : assignmentStaffStatus(a);
       const subCount = (a.submissions || []).length;
-      const rosterN = c ? (c.roster || []).length : 0;
+      const rosterN = assignmentRosterCount(a);
       return '<tr><td><p class="cell-main">' + esc(a.title) + '</p>' + (role === 'Instructor' ? '<p class="small cell-sub">' + subCount + ' of ' + rosterN + ' students submitted</p>' : '') + '</td>' +
         '<td>' + assignmentTypeChip(a.type) + '</td>' +
-        '<td><span class="cell-nowrap">' + esc(c ? c.code : '') + '</span></td>' +
-        '<td><span class="cell-nowrap">' + esc(c ? courseSection(c) : '') + '</span></td>' +
+        '<td><span class="cell-nowrap">' + esc(assignmentCourseCodes(a)) + '</span></td>' +
+        '<td><span class="cell-nowrap">' + esc(assignmentSectionLabels(a)) + '</span></td>' +
         '<td><span class="cell-nowrap">' + esc(fmtDue(a.dueAt)) + '</span></td>' +
         '<td>' + flowStatusChip(status) + '</td>' +
         '<td>' + monitorChip(a.monitor) + '</td>' +

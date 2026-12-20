@@ -516,11 +516,9 @@ function buildSearchResults(query) {
   });
   if (role === 'Instructor' || role === 'Student') {
     assignmentsForCurrentUser().filter(a => {
-      const c = getCourse(a.courseId);
-      return has(a.title + ' ' + (c ? c.code + ' ' + c.title : ''));
+      return has(a.title + ' ' + assignmentCourses(a).map(c => c.code + ' ' + c.title + ' ' + courseSection(c)).join(' '));
     }).forEach(a => {
-      const c = getCourse(a.courseId);
-      results.push({ kind: 'assignment', id: a.id, type: 'Assignment', icon: 'file-text', title: a.title, meta: (c ? c.code : '') + ' · Due ' + fmtDue(a.dueAt) });
+      results.push({ kind: 'assignment', id: a.id, type: 'Assignment', icon: 'file-text', title: a.title, meta: assignmentCourseLabel(a) + ' · Due ' + fmtDue(a.dueAt) });
     });
   }
   if (role === 'Administrator') {
@@ -531,9 +529,9 @@ function buildSearchResults(query) {
   if (role === 'Instructor') {
     assignmentsForCurrentUser().forEach(a => {
       (a.submissions || []).forEach(s => {
-        const st = getUser(s.studentId); const c = getCourse(a.courseId);
+        const st = getUser(s.studentId);
         if (has((st ? st.name : '') + ' ' + a.title)) {
-          results.push({ kind: 'submission', id: a.id + '::' + s.studentId, type: 'Submission', icon: 'clipboard-check', title: (st ? st.name : 'Student') + ' · ' + a.title, meta: (c ? c.code : '') + ' · ' + s.words + ' words · Submitted ' + fmtShort(s.submittedAt) });
+          results.push({ kind: 'submission', id: a.id + '::' + s.studentId, type: 'Submission', icon: 'clipboard-check', title: (st ? st.name : 'Student') + ' · ' + a.title, meta: assignmentCourseCodes(a) + ' · ' + s.words + ' words · Submitted ' + fmtShort(s.submittedAt) });
         }
       });
     });
@@ -541,8 +539,7 @@ function buildSearchResults(query) {
   if (role === 'Student') {
     assignmentsForCurrentUser().forEach(a => {
       (a.submissions || []).filter(s => s.studentId === state.session.userId).forEach(s => {
-        const c = getCourse(a.courseId);
-        results.push({ kind: 'submission', id: a.id + '::' + s.studentId, type: 'Submission', icon: 'clipboard-check', title: a.title, meta: (c ? c.code : '') + ' · ' + s.words + ' words · Submitted ' + fmtShort(s.submittedAt) });
+        results.push({ kind: 'submission', id: a.id + '::' + s.studentId, type: 'Submission', icon: 'clipboard-check', title: a.title, meta: assignmentCourseCodes(a) + ' · ' + s.words + ' words · Submitted ' + fmtShort(s.submittedAt) });
       });
     });
   }

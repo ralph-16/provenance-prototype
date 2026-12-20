@@ -87,3 +87,23 @@ Rebuilt `provenance/outputs/provenance-prototype.html` from `provenance/src/` af
 - Hover gating, safe-area insets and real-phone checks from mobile-native.
 - Toast entry was only checked after 350ms in headless Chromium; the exit transition was not captured.
 - Nothing was committed or pushed; GitHub Pages still serves the previous build.
+
+## Re-application (2026-12-20)
+
+Skills re-checked against the current build after later changes (multi-course assignments, Python and Java, sign-in photo, consistent card sizes, borderless icon-only replay controls, phone and tablet placement).
+
+| Skill | Result |
+| --- | --- |
+| design-system | Checked. New CSS uses existing semantic tokens (`--space-*`, `--color-panel-*`, `--control-height-*`). The only raw sizes added are layout limits fixed by the placement pass (210px first column, 300px flex basis), not colors. No token edit needed. |
+| impeccable | Checked. Craft-floor checks still pass; the committed `DESIGN.md` rules win where they differ. No edit needed. |
+| learn-taste | Checked. The Light Mode Stays White and Theme Button rules are in `DESIGN.md`. The sign-in photo keeps an 86% white wash in light mode, so the rule holds. No new rule added. |
+| mobile-native | Checked. Tap highlight, overscroll, `dvh` fallbacks and `theme-color` are still in place. Hover gating and safe-area padding remain out of scope (layout contract). |
+| modern-web-guidance | Checked. `color-scheme` on `:root` and the meta tag are still in place. No new browser feature was added. |
+| review-animations | Checked. The new replay button transition animates `background-color` and `transform` only, has hover and pressed states, and is off under reduced motion. No edit needed. |
+| ui-ux-pro-max | Checked. Labels, focus rings, 44px phone targets, 16px phone inputs, semantic tokens and reduced motion still pass in the screenshots reviewed. |
+
+Tests: rebuild check reports the built file matches `provenance/src/`. The inline script parses with no error. Screenshots at 390×844 and 768×1024 were viewed for the three overviews, assignments table, course page, replay library, replay player and Coding lab. No full Playwright suite ran.
+
+Docs updated: `UIUX.md`, `DESIGN.md`, `provenance/plan.md`, `provenance/layout-review.md` and this file. `specs/**`, `provenance/backup/**` and `provenance/handoff/**` were not edited.
+
+Committed, pushed to `origin/main` and redeployed to `gh-pages` in this pass.

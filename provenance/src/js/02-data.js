@@ -58,7 +58,7 @@ function termStatusChip(status) {
 function termsWithRecordsFor(userId) {
   const ids = {};
   state.courses.forEach(c => { if (c.instructorId === userId || (c.roster || []).includes(userId)) ids[c.termId] = true; });
-  state.assignments.forEach(a => { if ((a.submissions || []).some(s => s.studentId === userId)) { const c = getCourse(a.courseId); if (c) ids[c.termId] = true; } });
+  state.assignments.forEach(a => { if ((a.submissions || []).some(s => s.studentId === userId)) { assignmentCourses(a).forEach(c => { ids[c.termId] = true; }); } });
   state.cases.forEach(c => { if (c.studentId === userId) ids[c.termId] = true; });
   state.sessions.forEach(s => { if (s.instructorId === userId) ids[s.termId] = true; });
   return ids;
@@ -120,19 +120,22 @@ function seedState() {
   ];
 
   const assignments = [
-    { id: 'a1', courseId: 'c1', termId: 't1', type: 'Essay', title: 'Critical reading essay: The quiet archive', dueAt: manilaOffsetIso(4, 17, 0), monitor: true, instructions: 'Write a short critical reading of the opening chapter. Focus on one detail that shapes how the reader understands the archive. Use at least two passages as evidence, and keep your own voice clear.', submissions: [
+    { id: 'a1', courseIds: ['c1'], termId: 't1', type: 'Essay', title: 'Critical reading essay: The quiet archive', dueAt: manilaOffsetIso(4, 17, 0), monitor: true, instructions: 'Write a short critical reading of the opening chapter. Focus on one detail that shapes how the reader understands the archive. Use at least two passages as evidence, and keep your own voice clear.', submissions: [
       { studentId: 'u6', submittedAt: manilaOffsetIso(-1, 14, 20), words: 214, caseId: 'IN-2052' }
     ] },
-    { id: 'a2', courseId: 'c3', termId: 't1', type: 'Essay', title: 'Memory map: a place you left', dueAt: manilaOffsetIso(2, 23, 59), monitor: true, instructions: 'Describe one place you left and one object you kept from it. Move between the present and a single remembered scene. Bring one draft to the next session for peer response.', submissions: [] },
-    { id: 'a3', courseId: 'c1', termId: 't1', type: 'Essay', title: 'Annotated bibliography', dueAt: manilaOffsetIso(-4, 23, 59), monitor: true, instructions: 'List five sources you plan to use for the final essay. Give each source three sentences: what it argues, how you found it, and how you will use it.', submissions: [
+    { id: 'a2', courseIds: ['c3'], termId: 't1', type: 'Essay', title: 'Memory map: a place you left', dueAt: manilaOffsetIso(2, 23, 59), monitor: true, instructions: 'Describe one place you left and one object you kept from it. Move between the present and a single remembered scene. Bring one draft to the next session for peer response.', submissions: [] },
+    { id: 'a3', courseIds: ['c1'], termId: 't1', type: 'Essay', title: 'Annotated bibliography', dueAt: manilaOffsetIso(-4, 23, 59), monitor: true, instructions: 'List five sources you plan to use for the final essay. Give each source three sentences: what it argues, how you found it, and how you will use it.', submissions: [
       { studentId: 'u3', submittedAt: manilaOffsetIso(-5, 15, 45), words: 183 }
     ] },
-    { id: 'a4', courseId: 'c4', termId: 't2', type: 'Other', title: 'Reading check-in', dueAt: manilaOffsetIso(6, 17, 0), monitor: false, instructions: 'Write two short paragraphs about the reading. One sentence should name something that changed your mind.', submissions: [] },
-    { id: 'a5', courseId: 'c4', termId: 't2', type: 'Other', title: 'Source evaluation worksheet', dueAt: manilaOffsetIso(1, 21, 0), monitor: true, instructions: 'Choose one source from the class list. Describe its author, audience, evidence and purpose, then decide whether it belongs in an academic paper.', submissions: [
+    { id: 'a4', courseIds: ['c4'], termId: 't2', type: 'Other', title: 'Reading check-in', dueAt: manilaOffsetIso(6, 17, 0), monitor: false, instructions: 'Write two short paragraphs about the reading. One sentence should name something that changed your mind.', submissions: [] },
+    { id: 'a5', courseIds: ['c4'], termId: 't2', type: 'Other', title: 'Source evaluation worksheet', dueAt: manilaOffsetIso(1, 21, 0), monitor: true, instructions: 'Choose one source from the class list. Describe its author, audience, evidence and purpose, then decide whether it belongs in an academic paper.', submissions: [
       { studentId: 'u5', submittedAt: manilaOffsetIso(-1, 16, 10), words: 168, caseId: 'IN-2068' }
     ] },
-    { id: 'a6', courseId: 'c2', termId: 't1', type: 'Essay', title: 'Reflection: how a text tool reads writing', dueAt: manilaOffsetIso(5, 17, 0), monitor: true, instructions: 'In 150 to 250 words, describe what counting words can and cannot tell a writer. Use one example from the coding lab. Do not include personal data about another person.', submissions: [] },
-    { id: 'a7', courseId: 'c2', termId: 't1', type: 'Coding', title: 'Coding task: reading response formatter', dueAt: manilaOffsetIso(3, 17, 0), monitor: false, instructions: 'Open the coding lab and build the reading response card. Show the title, author, response text and a clear button in the preview.', submissions: [] }
+    { id: 'a6', courseIds: ['c2'], termId: 't1', type: 'Essay', title: 'Reflection: how a text tool reads writing', dueAt: manilaOffsetIso(5, 17, 0), monitor: true, instructions: 'In 150 to 250 words, describe what counting words can and cannot tell a writer. Use one example from the coding lab. Do not include personal data about another person.', submissions: [] },
+    { id: 'a7', courseIds: ['c2'], termId: 't1', type: 'Coding', language: 'HTML', title: 'Coding task: reading response formatter', dueAt: manilaOffsetIso(3, 17, 0), monitor: false, instructions: 'Open the coding lab and build the reading response card. Show the title, author, response text and a clear button in the preview.', submissions: [] },
+    { id: 'a8', courseIds: ['c2'], termId: 't1', type: 'Coding', language: 'Python', title: 'Coding task: word-frequency counter', dueAt: manilaOffsetIso(6, 17, 0), monitor: false, instructions: 'Open the coding lab and build the word-frequency counter in Python. Read the sample text, count each word without case, and show the top five words.', submissions: [] },
+    { id: 'a9', courseIds: ['c2'], termId: 't1', type: 'Coding', language: 'Java', title: 'Coding task: reading list formatter', dueAt: manilaOffsetIso(7, 17, 0), monitor: false, instructions: 'Open the coding lab and build the reading list formatter in Java. Print each reading as author, year and title on one line.', submissions: [] },
+    { id: 'a10', courseIds: ['c1', 'c3'], termId: 't1', type: 'Essay', title: 'Shared reflection: how reading changes writing', dueAt: manilaOffsetIso(8, 17, 0), monitor: true, instructions: 'Write one short paragraph about a reading that changed how you write. Name the reading and the one habit it changed.', submissions: [] }
   ];
 
   const cases = [
@@ -200,19 +203,38 @@ function seedState() {
       { title: 'Stop the author match at the first period', type: 'Code', note: 'Use a lazy match instead of a greedy one.', code: "const author = /^(.+?)\\.\\s*(\\d{4})/;\nconst match = author.exec(input);\nconsole.log(match[1]); // 'Cruz, Ariana'" },
       { title: 'Add a regression example', type: 'Code', note: 'Keep the failing input as a test so the fix cannot slip away.', code: "const tests = [\n  { input, author: 'Cruz, Ariana', year: '2024' }\n];\nfor (const t of tests) check(t);" },
       { title: 'Run the parser and read the output', type: 'Explanation', note: 'The run passes all checks. Read the output tab to confirm the year and author fields.', code: "// Runner\n// 3 of 3 checks passed.\n// No parser diagnostics." }
+    ] },
+    { id: 'rs104', termId: 't1', title: 'Counting words with Python', courseId: 'c2', instructorId: 'u2', language: 'Python', recordedAt: manilaOffsetIso(-4, 11, 0), duration: '14 min', summary: 'A short walkthrough of splitting text, counting words with a dictionary and sorting the result.', steps: [
+      { title: 'Open the project and read the task', type: 'Explanation', note: 'The goal is a counter that ignores capital letters and shows the five most common words.', code: '# Task\n# Read a paragraph.\n# Count each word once, ignoring case.\n# Show the top five.' },
+      { title: 'Read the sample text into a string', type: 'Code', note: 'Keep the sample short so the result is easy to check by hand.', code: "sample = 'A page is a tool for thinking. A tool should stay quiet.'" },
+      { title: 'Split the text into words', type: 'Code', note: 'Lowercase each word and remove punctuation at the edges.', code: "import re\n\nwords = re.sub(r'[^a-z\\s]', '', sample.lower()).split()\nprint(len(words))  # 13" },
+      { title: 'Count each word in a dictionary', type: 'Code', note: 'Each key is a word. Each value is how many times it appears.', code: "counts = {}\nfor word in words:\n    counts[word] = counts.get(word, 0) + 1\nprint(counts['a'])  # 2" },
+      { title: 'Sort the counts and show the top five', type: 'Explanation', note: 'Sort the items by count, then slice the first five.', code: "top = sorted(counts.items(), key=lambda item: item[1], reverse=True)[:5]\nprint(top)" }
+    ] },
+    { id: 'rs105', termId: 't1', title: 'Formatting a reading list with Java', courseId: 'c2', instructorId: 'u2', language: 'Java', recordedAt: manilaOffsetIso(-8, 13, 20), duration: '16 min', summary: 'A short walkthrough of arrays, loops and printing a formatted line for each reading.', steps: [
+      { title: 'Start the class and the main method', type: 'Code', note: 'Every Java program starts from a main method inside a class.', code: 'public class Main {\n    public static void main(String[] args) {\n        System.out.println("Reading list");\n    }\n}' },
+      { title: 'Store the readings in arrays', type: 'Code', note: 'Keep the author, title and year in parallel arrays for this short task.', code: 'String[] authors = { "Ong", "Hayles" };\nString[] titles = { "Orality and Literacy", "How We Think" };\nint[] years = { 1982, 2012 };' },
+      { title: 'Print one line for each reading', type: 'Code', note: 'A for loop visits each index and prints author, year and title.', code: 'for (int i = 0; i < authors.length; i++) {\n    System.out.println(authors[i] + " (" + years[i] + "). " + titles[i] + ".");\n}' },
+      { title: 'Run the program and read the output', type: 'Explanation', note: 'The run prints two lines. Check that the year sits inside the brackets.', code: '// Runner\n// Ong (1982). Orality and Literacy.\n// Hayles (2012). How We Think.' }
     ] }
   ];
 
   const projects = [
-    { id: 'p1', name: 'Reading response formatter', courseCode: 'DIG 140', brief: 'Show a reading response as a small card. The reader should see the title, the author, the response text and a clear button.', checklist: ['Read the title and author values.', 'Show the response text in the preview card.', 'Clear all fields with one button.'], files: [
+    { id: 'p1', language: 'HTML', name: 'Reading response formatter', courseCode: 'DIG 140', brief: 'Show a reading response as a small card. The reader should see the title, the author, the response text and a clear button.', checklist: ['Read the title and author values.', 'Show the response text in the preview card.', 'Clear all fields with one button.'], files: [
       { name: 'index.html', code: '<main class="card">\n  <p class="kicker">Reading response</p>\n  <h1 id="title">The quiet archive</h1>\n  <p id="author">by Ariana Cruz</p>\n  <p id="response">A short response about attention and care.</p>\n  <button id="clear">Clear response</button>\n</main>' },
       { name: 'styles.css', code: '.card {\n  max-width: 32rem;\n  padding: 1.5rem;\n  border: 1px solid #6B7280;\n  border-radius: 12px;\n  background: #ffffff;\n}\n.kicker { font-size: 0.75rem; color: #4B5563; }' },
       { name: 'app.js', code: "const form = document.querySelector('#response-form');\nconst title = document.querySelector('#title');\nconst author = document.querySelector('#author');\n\nform.addEventListener('submit', (event) => {\n  event.preventDefault();\n  title.textContent = form.elements.title.value.trim();\n  author.textContent = 'by ' + form.elements.author.value.trim();\n});" }
     ], output: 'Run complete.\n3 of 3 checks passed.\nPreview updated from the latest project.', previewKicker: 'Reading response', previewTitle: 'The quiet archive', previewAuthor: 'by Ariana Cruz', previewBody: 'A short response about attention and care.', previewButton: 'Clear response' },
-    { id: 'p2', name: 'Citation checklist', courseCode: 'DIG 140', brief: 'Check a source before it enters a paper. Each item should be visible as a plain checklist.', checklist: ['Name the author and the year.', 'Describe the audience and the evidence.', 'State how the source will be used.'], files: [
+    { id: 'p2', language: 'JavaScript', name: 'Citation checklist', courseCode: 'DIG 140', brief: 'Check a source before it enters a paper. Each item should be visible as a plain checklist.', checklist: ['Name the author and the year.', 'Describe the audience and the evidence.', 'State how the source will be used.'], files: [
       { name: 'checklist.js', code: "export const checks = [\n  'The author is named.',\n  'The year is visible.',\n  'The audience is described.',\n  'The evidence is summarised.'\n];" },
       { name: 'render.js', code: "import { checks } from './checklist.js';\n\nexport function renderChecklist(root) {\n  root.innerHTML = '<ul>' +\n    checks.map(item => '<li>' + item + '</li>').join('') +\n    '</ul>';\n}" }
-    ], output: 'Run complete.\n2 of 2 checks passed.\nPreview shows the current checklist.', previewKicker: 'Source check', previewTitle: 'Before you cite', previewAuthor: 'HUM 101 · Worksheet helper', previewBody: 'The author is named. The year is visible. The audience is described. The evidence is summarised.', previewButton: 'Mark checklist reviewed' }
+    ], output: 'Run complete.\n2 of 2 checks passed.\nPreview shows the current checklist.', previewKicker: 'Source check', previewTitle: 'Before you cite', previewAuthor: 'HUM 101 · Worksheet helper', previewBody: 'The author is named. The year is visible. The audience is described. The evidence is summarised.', previewButton: 'Mark checklist reviewed' },
+    { id: 'p3', language: 'Python', name: 'Word-frequency counter', courseCode: 'DIG 140', brief: 'Read a short paragraph and count each word without case. Show the five most common words.', checklist: ['Read the sample text into a string.', 'Count each word in a dictionary.', 'Show the top five words in order.'], files: [
+      { name: 'main.py', code: "import re\n\nsample = 'A page is a tool for thinking. A tool should stay quiet.'\nwords = re.sub(r'[^a-z\\s]', '', sample.lower()).split()\n\ncounts = {}\nfor word in words:\n    counts[word] = counts.get(word, 0) + 1\n\ntop = sorted(counts.items(), key=lambda item: item[1], reverse=True)[:5]\nfor word, count in top:\n    print(word, count)" }
+    ], output: 'Run complete.\n3 of 3 checks passed.\nPreview shows the top five words.', previewKicker: 'Word counter', previewTitle: 'Top five words', previewAuthor: 'Python', previewBody: 'a 2 · tool 2 · is 1 · page 1 · for 1', previewButton: 'Run again' },
+    { id: 'p4', language: 'Java', name: 'Reading list formatter', courseCode: 'DIG 140', brief: 'Store two readings and print each one as author, year and title on one line.', checklist: ['Declare arrays for authors, titles and years.', 'Loop over the readings.', 'Print one line for each reading.'], files: [
+      { name: 'Main.java', code: 'public class Main {\n    public static void main(String[] args) {\n        String[] authors = { "Ong", "Hayles" };\n        String[] titles = { "Orality and Literacy", "How We Think" };\n        int[] years = { 1982, 2012 };\n        for (int i = 0; i < authors.length; i++) {\n            System.out.println(authors[i] + " (" + years[i] + "). " + titles[i] + ".");\n        }\n    }\n}' }
+    ], output: 'Run complete.\n3 of 3 checks passed.\nPreview shows the formatted reading list.', previewKicker: 'Reading list', previewTitle: 'Two readings', previewAuthor: 'Java', previewBody: 'Ong (1982). Orality and Literacy. Hayles (2012). How We Think.', previewButton: 'Run again' }
   ];
 
   const audit = [
@@ -279,8 +301,8 @@ function seedState() {
     nextAudit: 1085,
     nextUserId: 8,
     nextCourseId: 5,
-    nextAssignmentId: 8,
-    nextSessionId: 104
+    nextAssignmentId: 11,
+    nextSessionId: 106
   };
 
   // Keep the two seeded writing cases in step with the in-memory drafts.
@@ -358,8 +380,11 @@ function getCourse(id) { return state.courses.find(c => c.id === id) || null; }
 function getAssignment(id) { return state.assignments.find(a => a.id === id) || null; }
 function getCase(id) { return state.cases.find(c => c.id === id) || null; }
 function getReplay(id) { return state.sessions.find(s => s.id === id) || null; }
+const LANGUAGES = ['JavaScript', 'Python', 'Java', 'HTML', 'CSS'];
+function languageOptions() { return LANGUAGES.map(l => ({ value: l, label: l })); }
 function replayLanguage(session) { return session && session.language ? session.language : 'JavaScript'; }
-function replayShowsViewer(session) { const l = replayLanguage(session).toLowerCase(); return l !== 'javascript' && l !== 'js'; }
+function replayShowsViewer(session) { const l = replayLanguage(session).toLowerCase(); return l === 'html' || l === 'css'; }
+function assignmentLanguage(a) { return a && a.language ? a.language : 'JavaScript'; }
 function replayTotalSeconds(session) {
   const n = session && session.steps ? session.steps.length : 1;
   const m = session && session.duration ? String(session.duration).match(/(\d+(?:\.\d+)?)\s*min/i) : null;
@@ -382,7 +407,7 @@ function replayProjectFiles(session) {
   if (!session) return [];
   const slug = String(session.title || 'session').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
   const lang = replayLanguage(session).toLowerCase();
-  const ext = lang === 'html' ? '.html' : (lang === 'css' ? '.css' : '.js');
+  const ext = lang === 'html' ? '.html' : (lang === 'css' ? '.css' : (lang === 'python' ? '.py' : (lang === 'java' ? '.java' : '.js')));
   const files = [{ name: 'README.md', stepIndex: -1, code: '# ' + session.title + '\n\n' + session.summary + '\n\n' + session.steps.map((st, i) => (i + 1) + '. ' + st.title).join('\n') }];
   const seen = { 'README.md': true };
   (session.projectFiles || []).forEach(f => {
@@ -424,21 +449,37 @@ function coursesForCurrentUser() {
   if (u.role === 'Instructor') return inTerm.filter(c => c.instructorId === u.id);
   return inTerm.filter(c => (c.roster || []).includes(u.id));
 }
+function assignmentCourseIds(a) {
+  if (!a) return [];
+  if (Array.isArray(a.courseIds) && a.courseIds.length) return a.courseIds;
+  return a.courseId ? [a.courseId] : [];
+}
+function assignmentCourses(a) { return assignmentCourseIds(a).map(getCourse).filter(Boolean); }
+function assignmentCourse(a) { return assignmentCourses(a)[0] || null; }
+function assignmentInCourse(a, courseId) { return assignmentCourseIds(a).includes(courseId); }
+function assignmentCourseCodes(a) { return Array.from(new Set(assignmentCourses(a).map(c => c.code))).join(', '); }
+function assignmentSectionLabels(a) { return Array.from(new Set(assignmentCourses(a).map(courseSection))).join(', '); }
+function assignmentCourseLabel(a) { return assignmentCourses(a).map(c => c.code + ' · ' + courseSection(c)).join(', '); }
+function assignmentRosterCount(a) {
+  const seen = new Set();
+  assignmentCourses(a).forEach(c => (c.roster || []).forEach(id => seen.add(id)));
+  return seen.size;
+}
 function assignmentsForCurrentUser() {
   const u = currentUser(); if (!u) return [];
   const ids = new Set(coursesForCurrentUser().map(c => c.id));
-  return state.assignments.filter(a => ids.has(a.courseId));
+  return state.assignments.filter(a => assignmentCourseIds(a).some(id => ids.has(id)));
 }
 function assignmentsForCourse(courseId) {
-  return state.assignments.filter(a => a.courseId === courseId);
+  return state.assignments.filter(a => assignmentInCourse(a, courseId));
 }
 function writingAssignmentsFor(userId) {
   const courses = state.courses.filter(c => c.termId === selectedTermId() && (c.roster || []).includes(userId)).map(c => c.id);
-  return state.assignments.filter(a => courses.includes(a.courseId) && (a.type || 'Essay') === 'Essay' && !(a.submissions || []).some(s => s.studentId === userId) && assignmentStatusFor(a, userId) !== 'Closed');
+  return state.assignments.filter(a => assignmentCourseIds(a).some(id => courses.includes(id)) && (a.type || 'Essay') === 'Essay' && !(a.submissions || []).some(s => s.studentId === userId) && assignmentStatusFor(a, userId) !== 'Closed');
 }
 function workspaceAssignmentsFor(userId, type) {
   const courses = state.courses.filter(c => c.termId === selectedTermId() && (c.roster || []).includes(userId)).map(c => c.id);
-  return state.assignments.filter(a => courses.includes(a.courseId) && (a.type || 'Essay') === type);
+  return state.assignments.filter(a => assignmentCourseIds(a).some(id => courses.includes(id)) && (a.type || 'Essay') === type);
 }
 function termSessions() {
   const tid = selectedTermId();

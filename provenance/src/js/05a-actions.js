@@ -78,6 +78,18 @@ function selectWorkspaceTab(tablistSel, value) {
     if (panel) panel.hidden = !on;
   });
 }
+function setupLabProject() {
+  const sel = $('#lab-project');
+  if (!sel) return;
+  sel.addEventListener('change', () => {
+    const p = state.projects.find(x => x.id === sel.value);
+    if (!p) return;
+    ui.lab.projectId = p.id;
+    ui.lab.file = p.files[0].name;
+    renderRoute({ focusMain: false });
+    const again = $('#lab-project'); if (again) again.focus({ preventScroll: true });
+  });
+}
 function setupWorkspaceTabs(tablistSel) {
   const list = $(tablistSel); if (!list) return;
   list.addEventListener('keydown', (e) => {
@@ -605,16 +617,23 @@ function syncReplayPane() {
 }
 function simulateReplayRun(code) {
   const logs = [];
-  const re = /console\.log\((['"`])((?:\\.|(?!\1).)*)\1\)/g;
-  let m;
-  while ((m = re.exec(String(code || '')))) logs.push(m[2].replace(/\\(['"`])/g, '$1'));
+  const src = String(code || '');
+  const patterns = [
+    /console\.log\((['"`])((?:\\.|(?!\1).)*)\1\)/g,
+    /\bprint\((['"])((?:\\.|(?!\1).)*)\1\)/g,
+    /System\.out\.println\((['"])((?:\\.|(?!\1).)*)\1\)/g
+  ];
+  for (const re of patterns) {
+    let m;
+    while ((m = re.exec(src))) logs.push(m[2].replace(/\\(['"`])/g, '$1'));
+  }
   if (!logs.length) return { output: 'Run complete.\nNo console output was found.', preview: 'Run complete.' };
   return { output: logs.join('\n') + '\nRun complete.', preview: logs[0] };
 }
 function replayFormatCode(code, fileName) {
   const ext = String(fileName || '').toLowerCase().split('.').pop();
   const src = String(code == null ? '' : code).replace(/\r\n?/g, '\n');
-  if (ext === 'md') return src.replace(/[ \t]+$/gm, '');
+  if (ext === 'md' || ext === 'py') return src.replace(/[ \t]+$/gm, '');
   const html = ext === 'html' || ext === 'htm';
   let depth = 0;
   return src.split('\n').map(raw => {
@@ -697,8 +716,6 @@ function updateReplayPlayerUI(opts) {
   const time = player.time;
   const cur = s.steps[step];
   const pct = total ? (time / total) * 100 : 0;
-  const stepLabel = $('#replay-step-label');
-  if (stepLabel) stepLabel.textContent = 'Section ' + (step + 1) + ' of ' + n + ' · ' + cur.type;
   const timeText = fmtTimestamp(time) + ' / ' + fmtTimestamp(total);
   const timeDisplay = $('#replay-time-display');
   if (timeDisplay) timeDisplay.textContent = timeText;
@@ -1014,9 +1031,8 @@ Object.assign(actions, {
     const rows = assignmentsForCurrentUser().slice().sort((a, b) => new Date(a.dueAt) - new Date(b.dueAt));
     const myCases = casesForCurrentRole();
     const csv = [['Assignment', 'Type', 'Course', 'Section', 'Academic year', 'Semester', 'Due', 'Submitted', 'Roster', 'Advisory cases', 'Follow-up required']].concat(rows.map(a => {
-      const c = getCourse(a.courseId);
       const t = termById(a.termId) || selectedTerm();
-      return [a.title, a.type || 'Essay', c ? c.code : '', c ? courseSection(c) : '', t ? t.academicYear : '', t ? t.semester : '', fmtDue(a.dueAt), (a.submissions || []).length, c ? (c.roster || []).length : 0, state.cases.filter(x => x.assignmentId === a.id).length, myCases.filter(x => x.assignmentId === a.id && x.state === 'Follow-up required').length];
+      return [a.title, a.type || 'Essay', assignmentCourseCodes(a), assignmentSectionLabels(a), t ? t.academicYear : '', t ? t.semester : '', fmtDue(a.dueAt), (a.submissions || []).length, assignmentRosterCount(a), state.cases.filter(x => x.assignmentId === a.id).length, myCases.filter(x => x.assignmentId === a.id && x.state === 'Follow-up required').length];
     }));
     downloadFile('provenance-report-summary.csv', toCSV(csv), 'text/csv;charset=utf-8');
     showToast('Report CSV exported.');
