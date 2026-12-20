@@ -2929,7 +2929,6 @@ function overviewPage(role) {
       : 'No open cases this term';
     const termAssignments = assignmentsForCurrentUser();
     const submissions = termAssignments.reduce((n, a) => n + (a.submissions || []).length, 0);
-    const recentAudit = termAudit().slice(0, 4);
     const actions = '<button type="button" class="btn btn-primary" data-action="user-add">' + icon('plus', 'icon-sm') + 'Add user</button>' +
       '<a class="btn btn-secondary" href="#/audit">Open audit log</a>';
     const heading = pageHeading('Overview', 'Oversee the institution, manage accounts and see review work at a glance.', actions);
@@ -2984,7 +2983,6 @@ function overviewPage(role) {
         '<a class="btn btn-ghost" href="#/settings">Open privacy and settings</a>' +
       '</div>' + storageLine + '</section>' +
       sectionCard +
-      '<section class="card"><div class="card-head"><div><h2 class="card-title">Recent audit events</h2><p class="small secondary">Latest 4 events this term</p></div><a class="text-link small" href="#/audit">Open audit log</a></div>' + timelineHTML(recentAudit.map(e => ({ title: e.action, meta: e.actor + ' · ' + fmtShort(e.at) + ' · ' + e.target, tone: e.category === 'Review' ? '' : 'is-ink' }))) + '</section>' +
     '</div>';
     return heading + '<div class="page-stack">' + storageWarningBanner() + kpis + '<div class="grid-2">' + bandCard + stateCard + '</div><div class="split">' + left + right + '</div></div>';
   }
@@ -3005,10 +3003,7 @@ function overviewPage(role) {
       kpiCard('Open review cases', open.length, 'label', open.filter(c => c.state === 'Awaiting review').length + ' waiting for a decision', 'flag') +
       kpiCard('Students', students.size, 'label', 'Across your courses', 'users') +
     '</div>';
-    const left = '<div class="section-stack">' +
-      '<section class="card"><div class="card-head"><div><h2 class="card-title">Cases to review</h2><p class="small secondary">The score is advisory. Read the context before you decide.</p></div><a class="text-link small" href="#/integrity">Open Integrity review</a></div>' + caseQueueHTML(queue) + '</section>' +
-      '<section class="card"><div class="card-head"><h2 class="card-title">Recent course announcements</h2></div>' + announcementsHTML(myCourses) + '</section>' +
-    '</div>';
+    const left = '<section class="card"><div class="card-head"><div><h2 class="card-title">Cases to review</h2><p class="small secondary">The score is advisory. Read the context before you decide.</p></div><a class="text-link small" href="#/integrity">Open Integrity review</a></div>' + caseQueueHTML(queue) + '</section>';
     const right = '<div class="section-stack">' +
       '<section class="card"><div class="card-head"><h2 class="card-title">Upcoming deadlines</h2></div>' +
         (upcoming.length ? '<div class="list-rows">' + upcoming.map(a => { const c = getCourse(a.courseId); return '<div class="list-row"><div class="row-main"><p class="cell-main">' + esc(a.title) + '</p><p class="small secondary">' + esc(c ? c.code : '') + ' · ' + esc(fmtDue(a.dueAt)) + '</p></div><div class="row-side">' + flowStatusChip(assignmentStaffStatus(a)) + '</div></div>'; }).join('') + '</div>' : '<p class="secondary">No upcoming deadlines. Create an assignment to add one.</p>') +
@@ -3041,18 +3036,7 @@ function overviewPage(role) {
   const left = '<section class="card"><div class="card-head"><div><h2 class="card-title">Upcoming work</h2><p class="small secondary">Deadlines show Asia/Manila time.</p></div><a class="text-link small" href="#/assignments">Open My assignments</a></div>' +
     (work.length ? '<div class="list-rows">' + work.map(a => { const c = getCourse(a.courseId); return '<div class="list-row"><div class="row-main"><p class="cell-main">' + esc(a.title) + '</p><p class="small secondary">' + esc(c ? c.code : '') + ' · Due ' + esc(fmtDue(a.dueAt)) + '</p></div><div class="row-side">' + flowStatusChip(assignmentStatusFor(a, uid)) + '<button type="button" class="btn btn-secondary btn-sm" data-action="open-assignment" data-id="' + esc(a.id) + '">View assignment</button></div></div>'; }).join('') + '</div>' : '<div class="empty-state">' + icon('calendar') + '<h3 class="card-title">No open assignments</h3><p>New work will appear here when your instructor publishes it.</p></div>') +
   '</section>';
-  const activityItems = [];
-  Object.keys(state.drafts[uid] || {}).forEach(aid => {
-    const d = state.drafts[uid][aid]; const a = getAssignment(aid);
-    if (!a || a.termId !== selectedTermId()) return;
-    (d.timeline || []).forEach(t => activityItems.push({ at: t.at, title: 'Draft saved at ' + t.words + ' ' + plural(t.words, 'word'), meta: a ? a.title : 'Writing workspace', tone: '' }));
-  });
-  state.cases.filter(c => c.studentId === uid && c.termId === selectedTermId()).forEach(c => (c.history || []).forEach(h => activityItems.push({ at: h.at, title: h.text, meta: 'Case ' + c.id, tone: 'is-ink' })));
-  activityItems.sort((a, b) => new Date(b.at) - new Date(a.at));
-  const right = '<div class="section-stack">' +
-    '<section class="card"><div class="card-head"><h2 class="card-title">Your recent activity</h2></div>' + (activityItems.length ? timelineHTML(activityItems.slice(0, 5)) : '<p class="secondary">Save a draft or add context and it will appear here.</p>') + '</section>' +
-  '</div>';
-  return heading + '<div class="page-stack">' + kpis + '<div class="split">' + left + right + '</div></div>';
+  return heading + '<div class="page-stack">' + kpis + left + '</div>';
 }
 
 function kpiCard(label, value, labelCls, footnote, iconName) {
@@ -3069,14 +3053,6 @@ function caseQueueHTML(cases) {
     return '<div class="list-row"><div class="row-main"><p class="cell-main">' + esc(st ? st.name : 'Student') + ' · <span class="mono">' + esc(c.id) + '</span></p><p class="small secondary">' + esc(a ? a.title : '') + ' · ' + esc(c.score) + ' / 100</p></div><div class="row-side">' + bandChip(c.score) + reviewChip(c.state) + '<button type="button" class="btn btn-secondary btn-sm" data-action="open-case" data-id="' + esc(c.id) + '">Open case</button></div></div>';
   }).join('') + '</div>';
 }
-function announcementsHTML(courses) {
-  const items = [];
-  courses.forEach(c => (c.announcements || []).forEach(a => items.push({ at: a.at, text: a.text, course: c.code })));
-  items.sort((a, b) => new Date(b.at) - new Date(a.at));
-  if (!items.length) return '<div class="empty-state">' + icon('message') + '<h3 class="card-title">No announcements yet</h3><p>Course updates will appear here.</p></div>';
-  return '<div class="timeline">' + items.slice(0, 4).map(it => '<div class="timeline-item"><span class="timeline-dot is-ink" aria-hidden="true"></span><p class="timeline-title">' + esc(it.text) + '</p><p class="small timeline-meta">' + esc(it.course) + ' · ' + esc(fmtShort(it.at)) + '</p></div>').join('') + '</div>';
-}
-
 /* ============================================================
    Courses (PG-03)
    ============================================================ */
