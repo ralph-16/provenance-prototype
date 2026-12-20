@@ -1400,17 +1400,29 @@ a   ============================================================ */
 .replay-file-path { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--color-panel-muted); }
 .replay-editor-wrap .replay-editor { width: 100%; min-height: 200px; margin: var(--space-2) 0 0; }
 .replay-pane-output { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
-/* Playback controls sit in one boxed bar, like a video player: from left to right,
-   Back 10 sec, Play/Pause, Forward 10 sec, the time slider and the time readout. */
+/* The instructor editor and its playback controls share one framed player box,
+   like a video player. The control bar is attached to the bottom of the frame:
+   from left to right, Back 10 sec, Play/Pause, Forward 10 sec, the time slider
+   and the time readout. */
+.replay-player-frame {
+  min-width: 0; display: flex; flex-direction: column;
+  background: var(--color-surface); border: var(--border-width) solid var(--color-panel-border);
+  border-radius: var(--radius-card); box-shadow: var(--shadow-card); overflow: hidden;
+}
+.replay-player-frame .replay-editor-wrap { flex: 1 1 auto; }
+.replay-player-frame .replay-editor-tabs { padding: var(--space-1) var(--space-2) 0; background: var(--color-surface-muted); }
+.replay-player-frame .replay-editor-bar { padding: var(--space-2) var(--space-3) 0; }
+.replay-player-frame .replay-editor { width: 100%; margin: 0; border: 0; border-radius: 0; }
 .replay-player-controls {
   display: flex; flex-direction: column; gap: var(--space-2);
-  margin: 0 var(--space-2) var(--space-3); padding: var(--space-3) var(--space-4);
-  background: var(--color-surface); border: var(--border-width) solid var(--color-panel-border);
-  border-radius: var(--radius-card); box-shadow: var(--shadow-card);
+  margin: 0; padding: var(--space-3) var(--space-4);
+  background: var(--color-surface-muted);
+  border: 0; border-top: var(--border-width) solid var(--color-panel-border);
+  border-radius: 0; box-shadow: none;
 }
 .replay-player-controls .replay-icon-btn { width: var(--control-height-phone); height: var(--control-height-phone); }
 .replay-player-controls .replay-controls { gap: var(--space-3); }
-.replay-player-controls .replay-progress-line { height: var(--space-2); background: var(--color-surface-muted); border: var(--border-width) solid var(--color-control-border); }
+.replay-player-controls .replay-progress-line { height: var(--space-2); background: var(--color-surface); border: var(--border-width) solid var(--color-control-border); }
 .replay-player-controls .replay-progress-thumb { width: var(--space-4); height: var(--space-4); }
 .replay-player-controls .replay-time-display { font-variant-numeric: tabular-nums; }
 .replay-player-controls .replay-timeline { margin: 0; }
@@ -1472,7 +1484,7 @@ a   ============================================================ */
 .list-card-rows .list-row:last-child { padding-bottom: 0; }
 @media (max-width: 620px) {
   .list-card-rows { padding: var(--space-3); }
-  .replay-player-controls { margin: 0 var(--space-2) var(--space-2); padding: var(--space-2) var(--space-3); }
+  .replay-player-controls { padding: var(--space-2) var(--space-3); }
   .assignment-tabs { flex-wrap: nowrap; }
   .assignment-tabs .tab { flex: 1 1 0; padding: 0 var(--space-2); }
 }
@@ -4043,15 +4055,17 @@ function replayPlayerPage(sessionId, stepIndex) {
       '<p class="small replay-reset" id="replay-reset-notice" role="status" hidden>Your edits were reset to the instructor\'s code.</p>' +
       '<div class="replay-workspace">' +
         '<aside class="replay-explorer" aria-label="Instructor project files"><div id="replay-instructor-explorer" class="replay-explorer-body">' + replayExplorerHTML('instructor', files, instructorActive) + '</div></aside>' +
-        '<div class="replay-editor-wrap">' +
-          '<div class="replay-editor-tabs" id="replay-instructor-tabs" role="tablist" aria-label="Open files in instructor editor">' + replayFileTabsHTML('instructor', files, instructorOpen, instructorActive) + '</div>' +
-          '<div class="replay-editor-bar" id="replay-instructor-current">' + replayFileLabelHTML(files, instructorActive) + '</div>' +
-          '<label class="sr-only" for="replay-instructor-code">Instructor\'s code editor</label>' +
-          '<textarea class="replay-editor" id="replay-instructor-code" spellcheck="false" autocomplete="off" aria-describedby="replay-instructor-help">' + esc(instructorCode) + '</textarea>' +
-          '<p class="sr-only" id="replay-instructor-help">During playback the instructor code is typed out. While paused you can edit and run it. Press Play to reset it to the recorded state.</p>' +
+        '<div class="replay-player-frame">' +
+          '<div class="replay-editor-wrap">' +
+            '<div class="replay-editor-tabs" id="replay-instructor-tabs" role="tablist" aria-label="Open files in instructor editor">' + replayFileTabsHTML('instructor', files, instructorOpen, instructorActive) + '</div>' +
+            '<div class="replay-editor-bar" id="replay-instructor-current">' + replayFileLabelHTML(files, instructorActive) + '</div>' +
+            '<label class="sr-only" for="replay-instructor-code">Instructor\'s code editor</label>' +
+            '<textarea class="replay-editor" id="replay-instructor-code" spellcheck="false" autocomplete="off" aria-describedby="replay-instructor-help">' + esc(instructorCode) + '</textarea>' +
+            '<p class="sr-only" id="replay-instructor-help">During playback the instructor code is typed out. While paused you can edit and run it. Press Play to reset it to the recorded state.</p>' +
+          '</div>' +
+          playbackControls +
         '</div>' +
       '</div>' +
-      playbackControls +
       '<div class="replay-pane-output">' +
         '<div class="replay-console"><p class="small replay-sub">Instructor\'s console</p><pre class="console-output" id="replay-instructor-console" aria-live="polite"></pre></div>' +
         (showViewer ? '<div class="replay-viewer"><p class="small replay-sub">Instructor\'s web viewer</p><div class="preview-frame replay-frame" id="replay-instructor-viewer"><p class="small secondary">Run instructor\'s code to see a preview.</p></div></div>' : '') +
