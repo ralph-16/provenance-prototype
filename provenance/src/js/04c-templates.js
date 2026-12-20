@@ -297,15 +297,17 @@ function replayPlayerPage(sessionId, stepIndex) {
       '<p class="small replay-reset" id="replay-reset-notice" role="status" hidden>Your edits were reset to the instructor\'s code.</p>' +
       '<div class="replay-workspace">' +
         '<aside class="replay-explorer" aria-label="Instructor project files"><div id="replay-instructor-explorer" class="replay-explorer-body">' + replayExplorerHTML('instructor', files, instructorActive) + '</div></aside>' +
-        '<div class="replay-editor-wrap">' +
-          '<div class="replay-editor-tabs" id="replay-instructor-tabs" role="tablist" aria-label="Open files in instructor editor">' + replayFileTabsHTML('instructor', files, instructorOpen, instructorActive) + '</div>' +
-          '<div class="replay-editor-bar" id="replay-instructor-current">' + replayFileLabelHTML(files, instructorActive) + '</div>' +
-          '<label class="sr-only" for="replay-instructor-code">Instructor\'s code editor</label>' +
-          '<textarea class="replay-editor" id="replay-instructor-code" spellcheck="false" autocomplete="off" aria-describedby="replay-instructor-help">' + esc(instructorCode) + '</textarea>' +
-          '<p class="sr-only" id="replay-instructor-help">During playback the instructor code is typed out. While paused you can edit and run it. Press Play to reset it to the recorded state.</p>' +
+        '<div class="replay-player-frame">' +
+          '<div class="replay-editor-wrap">' +
+            '<div class="replay-editor-tabs" id="replay-instructor-tabs" role="tablist" aria-label="Open files in instructor editor">' + replayFileTabsHTML('instructor', files, instructorOpen, instructorActive) + '</div>' +
+            '<div class="replay-editor-bar" id="replay-instructor-current">' + replayFileLabelHTML(files, instructorActive) + '</div>' +
+            '<label class="sr-only" for="replay-instructor-code">Instructor\'s code editor</label>' +
+            '<textarea class="replay-editor" id="replay-instructor-code" spellcheck="false" autocomplete="off" aria-describedby="replay-instructor-help">' + esc(instructorCode) + '</textarea>' +
+            '<p class="sr-only" id="replay-instructor-help">During playback the instructor code is typed out. While paused you can edit and run it. Press Play to reset it to the recorded state.</p>' +
+          '</div>' +
+          playbackControls +
         '</div>' +
       '</div>' +
-      playbackControls +
       '<div class="replay-pane-output">' +
         '<div class="replay-console"><p class="small replay-sub">Instructor\'s console</p><pre class="console-output" id="replay-instructor-console" aria-live="polite"></pre></div>' +
         (showViewer ? '<div class="replay-viewer"><p class="small replay-sub">Instructor\'s web viewer</p><div class="preview-frame replay-frame" id="replay-instructor-viewer"><p class="small secondary">Run instructor\'s code to see a preview.</p></div></div>' : '') +

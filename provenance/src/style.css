@@ -1389,17 +1389,29 @@ a   ============================================================ */
 .replay-file-path { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--color-panel-muted); }
 .replay-editor-wrap .replay-editor { width: 100%; min-height: 200px; margin: var(--space-2) 0 0; }
 .replay-pane-output { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
-/* Playback controls sit in one boxed bar, like a video player: from left to right,
-   Back 10 sec, Play/Pause, Forward 10 sec, the time slider and the time readout. */
+/* The instructor editor and its playback controls share one framed player box,
+   like a video player. The control bar is attached to the bottom of the frame:
+   from left to right, Back 10 sec, Play/Pause, Forward 10 sec, the time slider
+   and the time readout. */
+.replay-player-frame {
+  min-width: 0; display: flex; flex-direction: column;
+  background: var(--color-surface); border: var(--border-width) solid var(--color-panel-border);
+  border-radius: var(--radius-card); box-shadow: var(--shadow-card); overflow: hidden;
+}
+.replay-player-frame .replay-editor-wrap { flex: 1 1 auto; }
+.replay-player-frame .replay-editor-tabs { padding: var(--space-1) var(--space-2) 0; background: var(--color-surface-muted); }
+.replay-player-frame .replay-editor-bar { padding: var(--space-2) var(--space-3) 0; }
+.replay-player-frame .replay-editor { width: 100%; margin: 0; border: 0; border-radius: 0; }
 .replay-player-controls {
   display: flex; flex-direction: column; gap: var(--space-2);
-  margin: 0 var(--space-2) var(--space-3); padding: var(--space-3) var(--space-4);
-  background: var(--color-surface); border: var(--border-width) solid var(--color-panel-border);
-  border-radius: var(--radius-card); box-shadow: var(--shadow-card);
+  margin: 0; padding: var(--space-3) var(--space-4);
+  background: var(--color-surface-muted);
+  border: 0; border-top: var(--border-width) solid var(--color-panel-border);
+  border-radius: 0; box-shadow: none;
 }
 .replay-player-controls .replay-icon-btn { width: var(--control-height-phone); height: var(--control-height-phone); }
 .replay-player-controls .replay-controls { gap: var(--space-3); }
-.replay-player-controls .replay-progress-line { height: var(--space-2); background: var(--color-surface-muted); border: var(--border-width) solid var(--color-control-border); }
+.replay-player-controls .replay-progress-line { height: var(--space-2); background: var(--color-surface); border: var(--border-width) solid var(--color-control-border); }
 .replay-player-controls .replay-progress-thumb { width: var(--space-4); height: var(--space-4); }
 .replay-player-controls .replay-time-display { font-variant-numeric: tabular-nums; }
 .replay-player-controls .replay-timeline { margin: 0; }
@@ -1461,7 +1473,7 @@ a   ============================================================ */
 .list-card-rows .list-row:last-child { padding-bottom: 0; }
 @media (max-width: 620px) {
   .list-card-rows { padding: var(--space-3); }
-  .replay-player-controls { margin: 0 var(--space-2) var(--space-2); padding: var(--space-2) var(--space-3); }
+  .replay-player-controls { padding: var(--space-2) var(--space-3); }
   .assignment-tabs { flex-wrap: nowrap; }
   .assignment-tabs .tab { flex: 1 1 0; padding: 0 var(--space-2); }
 }
