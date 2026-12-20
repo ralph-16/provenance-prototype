@@ -2,7 +2,7 @@
    UI state, filter controllers, writing runtime, replay player, lab
    ============================================================ */
 const ui = {
-  courses: { q: '' },
+  courses: { q: '', focusTab: false },
   students: { q: '' },
   assignments: { q: '', course: 'all' },
   integrity: { q: '', band: 'all' },

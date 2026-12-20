@@ -122,49 +122,6 @@ function openMonitorDetailsDialog(assignmentId) {
 /* ============================================================
    Course detail and course form (PG-03)
    ============================================================ */
-function openCourseDialog(courseId) {
-  const c = getCourse(courseId);
-  if (!c) return;
-  const role = currentRole();
-  const inst = courseInstructor(c);
-  const assignments = assignmentsForCourse(c.id);
-  const sessions = state.sessions.filter(s => s.courseId === c.id);
-  const rosterStudents = (c.roster || []).map(getUser).filter(Boolean);
-  const sec = courseSection(c);
-  const roleCanOpenAssignments = role !== 'Administrator';
-  const showEmail = role !== 'Student';
-  const rosterHTML = rosterStudents.length
-    ? '<div class="table-wrap mt-2" tabindex="0" role="region" aria-label="Students in ' + esc(c.code + ' ' + sec) + '"><table class="data-table"><thead><tr><th scope="col">Student</th>' + (showEmail ? '<th scope="col">Email</th>' : '') + '<th scope="col">Programme or year</th></tr></thead><tbody>' +
-      rosterStudents.map(st => '<tr><td><div class="avatar-name"><span class="avatar" aria-hidden="true">' + esc(initials(st.name)) + '</span><span class="name-stack"><span class="cell-main">' + esc(st.name) + '</span>' + (st.active ? '' : '<span class="small secondary cell-sub">Inactive account</span>') + '</span></div></td>' + (showEmail ? '<td>' + esc(st.email) + '</td>' : '') + '<td>' + esc(st.unit || '—') + '</td></tr>').join('') +
-      '</tbody></table></div>'
-    : '<p class="secondary mt-2">No students are enrolled in this section yet.</p>';
-  const body =
-    '<p class="secondary measure">' + esc(c.description) + '</p>' +
-    '<div class="course-context-line mt-3">' + chip(c.code, 'chip-outline') + chip(sec, 'chip-outline') + chip(c.term, 'chip-neutral') + '</div>' +
-    '<div class="detail-list mt-4">' +
-      '<div><dt>Subject</dt><dd>' + esc(courseSubject(c)) + '</dd></div>' +
-      '<div><dt>Section</dt><dd>' + esc(sec) + '</dd></div>' +
-      '<div><dt>Instructor</dt><dd>' + esc(inst ? inst.name + (inst.active ? '' : ' (inactive)') : 'Unassigned') + '</dd></div>' +
-      '<div><dt>Students</dt><dd>' + esc((c.roster || []).length + ' ' + plural((c.roster || []).length, 'student') + ' enrolled') + '</dd></div>' +
-    '</div>' +
-    '<h3 class="card-title mt-4">Students in this section</h3>' + rosterHTML +
-    '<h3 class="card-title mt-4">Assignments</h3>' +
-    (assignments.length ? '<div class="list-rows mt-2">' + assignments.map(a => {
-      const st = role === 'Student' ? assignmentStatusFor(a, state.session.userId) : assignmentStaffStatus(a);
-      return '<div class="list-row"><div class="row-main"><p class="cell-main">' + esc(a.title) + '</p><p class="small secondary">Due ' + esc(fmtDue(a.dueAt)) + ' · ' + monitorChip(!!a.monitor) + '</p></div><div class="row-side">' + flowStatusChip(st) + (roleCanOpenAssignments ? '<button type="button" class="btn btn-secondary btn-sm" data-action="open-assignment" data-id="' + esc(a.id) + '">View assignment</button>' : '') + '</div></div>';
-    }).join('') + '</div>' : '<p class="secondary mt-2">No assignments yet.</p>') +
-    '<h3 class="card-title mt-4">Sessions</h3>' +
-    (sessions.length ? '<div class="list-rows mt-2">' + sessions.map(s => '<div class="list-row"><div class="row-main"><p class="cell-main">' + esc(s.title) + '</p><p class="small secondary">' + s.steps.length + ' ' + plural(s.steps.length, 'step') + ' · ' + esc(s.duration) + ' · Recorded ' + esc(fmtDate(s.recordedAt)) + '</p></div><div class="row-side">' + (role === 'Student' ? '<button type="button" class="btn btn-secondary btn-sm" data-action="open-replay" data-id="' + esc(s.id) + '">Open replay</button>' : (role === 'Instructor' ? '<button type="button" class="btn btn-secondary btn-sm" data-action="open-checkpoints" data-id="' + esc(s.id) + '">View checkpoints</button>' : '')) + '</div></div>').join('') + '</div>' : '<p class="secondary mt-2">No recorded sessions yet.</p>') +
-    '<h3 class="card-title mt-4">Announcements</h3>' +
-    ((c.announcements || []).length ? '<ul class="list-plain mt-2">' + c.announcements.slice().sort((a, b) => new Date(b.at) - new Date(a.at)).map(a => '<li>' + icon('message', 'icon-sm') + '<span><span>' + esc(a.text) + '</span><br><span class="small secondary">' + esc(fmtShort(a.at)) + ' · Asia/Manila</span></span></li>').join('') + '</ul>' : '<p class="secondary mt-2">No announcements yet.</p>');
-  let footer;
-  if (role === 'Administrator' || role === 'Instructor') {
-    footer = closeFooter() + '<button type="button" class="btn btn-primary" data-action="course-edit" data-id="' + esc(c.id) + '">Edit course</button>';
-  } else if (sessions.length) {
-    footer = closeFooter() + '<button type="button" class="btn btn-primary" data-action="course-replay" data-id="' + esc(c.id) + '">Open Replay Library</button>';
-  } else footer = closeFooter();
-  openDialog({ id: 'course-detail', size: 'wide', title: c.code + ' · ' + c.title, subtitle: c.term, body: body, footer: footer });
-}
 function openCourseForm(courseId) {
   const role = currentRole();
   if (role !== 'Administrator' && role !== 'Instructor') return;
@@ -862,7 +819,7 @@ function chooseSearchResult(idx) {
   const r = searchState.results[idx];
   if (!r) return;
   closeSearch({ clear: true });
-  if (r.kind === 'course') openCourseDialog(r.id);
+  if (r.kind === 'course') go('/courses/' + encodeURIComponent(r.id));
   else if (r.kind === 'assignment') openAssignmentDialog(r.id);
   else if (r.kind === 'person') { openUserForm(r.id); go('/users'); }
   else if (r.kind === 'submission') { const parts = r.id.split('::'); openSubmissionDialog(parts[0], parts[1]); }
@@ -892,13 +849,11 @@ function openNotification(el) {
    Register dialog/action handlers
    ============================================================ */
 Object.assign(actions, {
-  'open-course': (el) => openCourseDialog(el.dataset.id),
+  'open-course': (el) => go('/courses/' + encodeURIComponent(el.dataset.id)),
+  'course-tab': (el) => { ui.courses.focusTab = true; go('/courses/' + encodeURIComponent(el.dataset.course) + (el.dataset.tab === 'posts' ? '' : '/' + el.dataset.tab)); },
   'course-new': () => openCourseForm(null),
-  'course-edit': (el) => { const top = dialogStack[dialogStack.length - 1]; if (top && top.dataset.dialogId === 'course-detail') closeDialog(top, true); openCourseForm(el.dataset.id); },
-  'course-replay': (el) => { const top = dialogStack[dialogStack.length - 1]; if (top && top.dataset.dialogId === 'course-detail') closeDialog(top, true); go('/replay'); },
+  'course-edit': (el) => openCourseForm(el.dataset.id),
   'open-assignment': (el) => {
-    const top = dialogStack[dialogStack.length - 1];
-    if (top && top.dataset.dialogId === 'course-detail') closeDialog(top, true);
     if (currentRole() === 'Student') { go('/assignments/' + el.dataset.id); return; }
     openAssignmentDialog(el.dataset.id);
   },
@@ -915,7 +870,7 @@ Object.assign(actions, {
   'user-deactivate-ask': (el) => askDeactivateUser(el),
   'user-reactivate-ask': (el) => askReactivateUser(el),
   'open-audit-event': (el) => openAuditEventDialog(el.dataset.id),
-  'open-checkpoints': (el) => { const top = dialogStack[dialogStack.length - 1]; if (top && top.dataset.dialogId === 'course-detail') closeDialog(top, true); openCheckpointsDialog(el.dataset.id); },
+  'open-checkpoints': (el) => openCheckpointsDialog(el.dataset.id),
   'recording-start': () => openStartRecordingDialog(),
   'checkpoint-capture': () => openCheckpointDialog(),
   'recording-finish': () => finishRecording(),

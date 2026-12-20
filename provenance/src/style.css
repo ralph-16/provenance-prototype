@@ -730,6 +730,14 @@ table { border-collapse: collapse; width: 100%; }
 .course-card-title { margin-top: var(--space-1); }
 .course-card-desc { margin-top: var(--space-3); color: var(--color-text-secondary); flex: 1 1 auto; }
 .course-card-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); margin-top: var(--space-4); color: var(--color-text-secondary); }
+.course-back { display: inline-flex; align-items: center; gap: var(--space-1); margin-bottom: var(--space-3); }
+.course-heading-desc { display: block; margin-top: var(--space-2); color: var(--color-text-secondary); }
+.course-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.course-tabs { margin-bottom: var(--space-4); }
+.course-panel { outline: none; }
+.course-panel:focus-visible { box-shadow: var(--focus-ring-light); border-radius: var(--radius-input); }
+.course-panel-intro { margin-bottom: 0; }
+.course-post .cell-main { margin: 0; }
 .code-view {
   background: var(--color-panel-bg); color: var(--color-panel-text); border: var(--border-width) solid var(--color-panel-border); border-radius: var(--radius-card);
   padding: var(--space-4); overflow: auto; font-family: var(--type-code-family);

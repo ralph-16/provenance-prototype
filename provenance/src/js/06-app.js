@@ -46,6 +46,16 @@ function resolveRoute(path, role) {
   if (path === '/') return { key: 'signin', title: 'Sign in', roles: null, page: 'signin' };
   if (path === '/overview') return { key: '/overview', title: 'Overview', roles: ALL_ROLES, page: 'overview' };
   if (path === '/courses') return { key: '/courses', title: role === 'Administrator' ? 'Courses' : 'My courses', roles: ALL_ROLES, page: 'courses' };
+  if (path.startsWith('/courses/')) {
+    const rest = path.slice('/courses/'.length).split('/');
+    let cid = '';
+    try { cid = decodeURIComponent(rest[0] || ''); } catch (err) { cid = ''; }
+    if (cid) {
+      const course = getCourse(cid);
+      const tab = ['posts', 'assignments', 'members'].includes(rest[1]) ? rest[1] : 'posts';
+      return { key: '/courses', title: course ? course.code + ' · ' + course.title : 'Course', roles: ALL_ROLES, page: 'course-detail', courseId: cid, courseTab: tab };
+    }
+  }
   if (path === '/students') return { key: '/students', title: role === 'Administrator' ? 'Students and instructors' : 'My students', roles: ['Administrator', 'Instructor'], page: 'students' };
   if (path === '/assignments') return { key: '/assignments', title: role === 'Student' ? 'My assignments' : 'Assignments', roles: ['Instructor', 'Student'], page: 'assignments' };
   if (path.startsWith('/assignments/')) {
@@ -285,6 +295,11 @@ function renderRoute(opts) {
       html = systemNotFoundPage();
     } else if (route.page === 'overview') html = overviewPage(u.role);
     else if (route.page === 'courses') html = coursesPage(u.role);
+    else if (route.page === 'course-detail') {
+      const course = getCourse(route.courseId);
+      const allowed = course && coursesForCurrentUser().some(x => x.id === course.id);
+      html = allowed ? courseDetailPage(course.id, route.courseTab) : courseMissingPage();
+    }
     else if (route.page === 'students') html = studentsPage(u.role);
     else if (route.page === 'assignments') html = assignmentsPage(u.role);
     else if (route.page === 'assignment-workspace') {
@@ -325,6 +340,13 @@ function renderRoute(opts) {
   if (main) main.classList.toggle('is-replay-page', page === 'replay-player' && !pastTerm && !accessDenied && !!(route.replayId && getReplay(route.replayId)));
   if (main) main.innerHTML = html;
   window.scrollTo(0, 0);
+  if (main && page === 'course-detail' && ui.courses.focusTab) {
+    const tabEl = $('.course-tabs [aria-selected="true"]');
+    if (tabEl) tabEl.focus({ preventScroll: true });
+    ui.courses.focusTab = false;
+  } else if (ui.courses.focusTab) {
+    ui.courses.focusTab = false;
+  }
   if (main) {
     if (page === 'access') {
       if (focusMain && !dialogStack.length) { const h = $('#access-title'); if (h) h.focus({ preventScroll: true }); }
@@ -335,6 +357,7 @@ function renderRoute(opts) {
   }
   try {
     if (page === 'courses') setupCoursesFilters();
+    else if (page === 'course-detail') setupWorkspaceTabs('.course-tabs');
     else if (page === 'students') setupStudentsFilters();
     else if (page === 'assignments') setupAssignmentsFilters();
     else if (page === 'integrity') setupIntegrityFilters();

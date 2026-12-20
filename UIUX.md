@@ -410,7 +410,7 @@ All dialogs share one structure:
 |---|---|---|
 | Slim | 480px | Confirmations |
 | Default | 640px | Forms and short details |
-| Wide | 840px | Course, assignment and case detail; checkpoint lists; previews |
+| Wide | 840px | Assignment and case detail; checkpoint lists; previews |
 
 On phones, every dialog becomes a bottom sheet with full-width footer buttons.
 
@@ -420,7 +420,6 @@ On phones, every dialog becomes a bottom sheet with full-width footer buttons.
 
 | Dialog | Purpose | Size |
 |---|---|---|
-| Course detail | Subject, section, instructor, students table, assignments, sessions, announcements | Wide |
 | Course form | Create or edit a course, including its section. New courses use the term in the top dropdown; no term field | Default |
 | Assignment detail | Type chip, instructions, due date, monitor disclosure, submissions | Wide |
 | Assignment form | Create or edit, including the type (Essay, Coding, Other) and the monitor switch | Default |
@@ -498,6 +497,7 @@ Every list uses the same filter pattern: a search box and one or more dropdowns,
 | PG-01 | Sign in | `#/` | Everyone | Choose a demo account or sign in with email and password |
 | PG-02 | Overview | `#/overview` | All roles | Role-specific summary and next actions; for Administrators, KPI cards, term charts, review queue, next actions and recent audit events |
 | PG-03 | Courses | `#/courses` | All roles | Browse course sections for the selected term, including past semesters; create or edit courses |
+| PG-03b | Course page | `#/courses/<id>`, `#/courses/<id>/assignments`, `#/courses/<id>/members` | All roles | One course with Posts, Assignments and Members tabs. Opens from My courses in place of the old course detail dialog. Edit course opens the course form |
 | PG-03a | Students and instructors | `#/students` | Administrator, Instructor | Subject, section, instructor and students per section for the selected term; past semesters open from the top term dropdown |
 | PG-04 | Assignments / My assignments | `#/assignments` | Instructor, Student | Assignments with type chip, due dates and monitor status for the selected term. For Students, opening an assignment goes to `#/assignments/<id>` |
 | PG-05 | Essay workspace | `#/assignments/<id>` (Essay) | Student | Write, save, preview and submit; see the signal and events. Old `#/writing` redirects to `#/assignments` |

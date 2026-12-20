@@ -265,6 +265,83 @@ function courseCardsHTML() {
 function canCreateCourse() { const r = currentRole(); return r === 'Administrator' || r === 'Instructor'; }
 
 /* ============================================================
+   Course page (PG-03a) — opens from My courses, with Posts,
+   Assignments and Members tabs
+   ============================================================ */
+function courseDetailPage(courseId, tab) {
+  const c = getCourse(courseId);
+  if (!c) return courseMissingPage();
+  const role = currentRole();
+  const canEdit = role === 'Administrator' || role === 'Instructor';
+  const inst = courseInstructor(c);
+  const sec = courseSection(c);
+  const roster = (c.roster || []).map(getUser).filter(Boolean);
+  const assignments = assignmentsForCourse(c.id);
+  const sessions = state.sessions.filter(s => s.courseId === c.id);
+  const tabs = [['posts', 'Posts'], ['assignments', 'Assignments'], ['members', 'Members']];
+  const active = tabs.some(t => t[0] === tab) ? tab : 'posts';
+  const tabList = '<div class="tabs course-tabs" role="tablist" aria-label="Course sections">' + tabs.map(t => {
+    const on = t[0] === active;
+    return '<button type="button" class="tab" role="tab" id="course-tab-' + t[0] + '" aria-selected="' + (on ? 'true' : 'false') + '" aria-controls="course-panel-' + t[0] + '" tabindex="' + (on ? '0' : '-1') + '" data-action="course-tab" data-course="' + esc(c.id) + '" data-tab="' + t[0] + '">' + t[1] + '</button>';
+  }).join('') + '</div>';
+  const panels = { posts: coursePostsHTML(c), assignments: courseAssignmentsHTML(c, assignments, sessions), members: courseMembersHTML(inst, roster) };
+  const panel = '<div class="course-panel" id="course-panel-' + active + '" role="tabpanel" aria-labelledby="course-tab-' + active + '" tabindex="0">' + panels[active] + '</div>';
+  const actions = canEdit ? '<button type="button" class="btn btn-primary" data-action="course-edit" data-id="' + esc(c.id) + '">Edit course</button>' : '';
+  const desc = '<span class="label secondary">' + esc(c.code + ' · ' + sec) + '</span><span class="course-heading-desc">' + esc(c.description) + '</span>';
+  const backLabel = role === 'Administrator' ? 'Back to Courses' : 'Back to My courses';
+  return '<div class="page-stack">' +
+    '<a class="text-link small course-back" href="#/courses">' + icon('arrow-left', 'icon-sm') + '<span>' + backLabel + '</span></a>' +
+    pageHeading(c.title, desc, actions, 'course-title') +
+    '<div class="card-pad card course-meta">' + chip(c.code, 'chip-outline') + chip(sec, 'chip-outline') + chip(c.term, 'chip-neutral') +
+      chip(inst ? inst.name : 'Unassigned', 'chip-neutral', 'user') + chip(roster.length + ' ' + plural(roster.length, 'student'), 'chip-neutral', 'users') + '</div>' +
+    '<section class="card"><div class="card-pad">' + tabList + panel + '</div></section>' +
+    '</div>';
+}
+function coursePostsHTML(c) {
+  const inst = courseInstructor(c);
+  const posts = (c.announcements || []).slice().sort((a, b) => new Date(b.at) - new Date(a.at));
+  if (!posts.length) {
+    return '<div class="empty-state">' + icon('message') + '<h3 class="card-title">No posts yet</h3><p>Announcements from the instructor will appear here.</p></div>';
+  }
+  return '<p class="small secondary course-panel-intro">' + posts.length + ' ' + plural(posts.length, 'post') + ' in this course. Newest first.</p>' +
+    '<div class="list-rows mt-3">' + posts.map(p => '<div class="list-row course-post"><div class="row-main"><p class="cell-main">' + esc(p.text) + '</p><p class="small secondary">' + esc(inst ? inst.name : 'Instructor') + ' · ' + esc(fmtShort(p.at)) + ' · Asia/Manila</p></div></div>').join('') + '</div>';
+}
+function courseAssignmentsHTML(c, assignments, sessions) {
+  const role = currentRole();
+  const isStudent = role === 'Student';
+  const uid = state.session.userId;
+  let html = '<p class="small secondary course-panel-intro">' + assignments.length + ' ' + plural(assignments.length, 'assignment') + ' in this course.</p>';
+  html += assignments.length
+    ? '<div class="list-rows mt-3">' + assignments.map(a => {
+      const st = isStudent ? assignmentStatusFor(a, uid) : assignmentStaffStatus(a);
+      return '<div class="list-row"><div class="row-main"><p class="cell-main">' + esc(a.title) + '</p><p class="small secondary">Due ' + esc(fmtDue(a.dueAt)) + ' · ' + monitorChip(!!a.monitor) + '</p></div><div class="row-side">' + flowStatusChip(st) + (role !== 'Administrator' ? '<button type="button" class="btn btn-secondary btn-sm" data-action="open-assignment" data-id="' + esc(a.id) + '">View assignment</button>' : '') + '</div></div>';
+    }).join('') + '</div>'
+    : '<div class="empty-state">' + icon('file-text') + '<h3 class="card-title">No assignments yet</h3><p>Work set for this course will appear here.</p></div>';
+  if (sessions.length) {
+    html += '<h2 class="card-title mt-4">Recorded sessions</h2><div class="list-rows mt-3">' + sessions.map(s =>
+      '<div class="list-row"><div class="row-main"><p class="cell-main">' + esc(s.title) + '</p><p class="small secondary">' + s.steps.length + ' ' + plural(s.steps.length, 'step') + ' · ' + esc(s.duration) + ' · Recorded ' + esc(fmtDate(s.recordedAt)) + '</p></div><div class="row-side">' +
+        (isStudent ? '<button type="button" class="btn btn-secondary btn-sm" data-action="open-replay" data-id="' + esc(s.id) + '">Open replay</button>' : (role === 'Instructor' ? '<button type="button" class="btn btn-secondary btn-sm" data-action="open-checkpoints" data-id="' + esc(s.id) + '">View checkpoints</button>' : '')) +
+      '</div></div>').join('') + '</div>';
+  }
+  return html;
+}
+function courseMembersHTML(inst, roster) {
+  const staff = currentRole() !== 'Student';
+  const instructorRow = '<div class="list-row"><div class="row-main"><div class="avatar-name"><span class="avatar" aria-hidden="true">' + esc(initials(inst ? inst.name : 'U')) + '</span><span class="name-stack"><span class="cell-main">' + esc(inst ? inst.name : 'Unassigned') + '</span><span class="small secondary cell-sub">' + esc(staff && inst ? inst.email : 'Course instructor') + '</span></span></div></div><div class="row-side">' + chip('Instructor', 'chip-neutral', 'user') + (inst && !inst.active ? chip('Inactive', 'chip-amber', 'alert-triangle') : '') + '</div></div>';
+  const table = roster.length
+    ? '<div class="table-wrap mt-3" tabindex="0" role="region" aria-label="Students in this course"><table class="data-table"><thead><tr><th scope="col">Student</th>' + (staff ? '<th scope="col">Email</th>' : '') + '<th scope="col">Programme or year</th></tr></thead><tbody>' +
+      roster.map(st => '<tr><td><div class="avatar-name"><span class="avatar" aria-hidden="true">' + esc(initials(st.name)) + '</span><span class="name-stack"><span class="cell-main">' + esc(st.name) + '</span>' + (st.active ? '' : '<span class="small secondary cell-sub">Inactive account</span>') + '</span></div></td>' + (staff ? '<td>' + esc(st.email) + '</td>' : '') + '<td>' + esc(st.unit || '—') + '</td></tr>').join('') +
+      '</tbody></table></div>'
+    : '<div class="empty-state">' + icon('users') + '<h3 class="card-title">No students enrolled</h3><p>Students added to this section will appear here.</p></div>';
+  return '<h2 class="card-title">Instructor</h2><div class="list-rows mt-3">' + instructorRow + '</div>' +
+    '<h2 class="card-title mt-4">Students</h2><p class="small secondary course-panel-intro">' + roster.length + ' ' + plural(roster.length, 'student') + ' enrolled in this section.</p>' + table;
+}
+function courseMissingPage() {
+  return pageHeading('Course not found', 'This course is not open for the selected term, or your account is not part of it.', '', 'course-missing-title') +
+    '<div class="page-stack"><div class="card system-card">' + icon('book-open') + '<h2 class="section-title">This course is not open</h2><p>Go back to the course list for the selected term and open another course.</p><a class="btn btn-primary" href="#/courses">Back to courses</a></div></div>';
+}
+
+/* ============================================================
    Students and instructors by section (Administrator and Instructor)
    ============================================================ */
 function studentsPage(role) {
