@@ -9,6 +9,8 @@ colors:
   amber: "#f5ab29"
   amber-hover: "#E0991F"
   amber-tint: "#FEF3DC"
+  red: "#B71C1C"
+  red-hover: "#8E1414"
   crimson: "#a60212"
   crimson-tint: "#FBEAEA"
   canvas: "#F9FAFB"
@@ -105,15 +107,15 @@ layout:
     lab-preview: "1240px"
 components:
   button-primary:
-    backgroundColor: "{colors.amber}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.red}"
+    textColor: "{colors.white}"
     typography: "{typography.button}"
     rounded: "{rounded.button}"
     padding: "0 16px"
     height: "40px"
   button-primary-hover:
-    backgroundColor: "{colors.amber-hover}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.red-hover}"
+    textColor: "{colors.white}"
     rounded: "{rounded.button}"
   button-secondary:
     backgroundColor: "{colors.white}"
@@ -180,13 +182,13 @@ components:
 
 **Creative North Star: "The Marked Paper"**
 
-Provenance is a workspace where people finish work: review a case, write an essay, record a session, manage accounts. The screen is a page that someone has marked with a pencil. Ink carries the reading, amber carries the next action, and crimson marks the one thing that needs a person now. Nothing else decorates the page.
+Provenance is a workspace where people finish work: review a case, write an essay, record a session, manage accounts. The screen is a page that someone has marked with a pencil. Ink carries the reading, red carries the next action, amber marks a warning, and crimson marks the one thing that needs a person now. Nothing else decorates the page.
 
 Mode is **Operate**. Scanability, consistency and the real usage scene lead. Ambition shows as precision and restraint, not ornament. The product rule shapes the look: a writing signal is advisory. It never changes a grade, blocks a submission or creates a finding on its own. The interface must look like a helper, never like a judge.
 
 **Key characteristics**
 
-- Ink and white do most of the work. Amber marks the action. Crimson marks danger and elevated signals, and nothing else.
+- Ink and white do most of the work. Red marks the action. Amber marks a warning. Crimson marks danger and elevated signals, and nothing else.
 - Instrument Sans for headings, Geist for body and UI, Geist Mono for code. Both main fonts are sans-serif, so weight, size and tracking carry the hierarchy.
 - White on white in the default light theme: white cards on a white canvas, thin borders, soft ink-tinted shadow. Dark mode is an opt-in theme on ink and gray surfaces.
 - Sentence case everywhere. No all-caps labels, no eyebrow text.
@@ -196,12 +198,14 @@ Mode is **Operate**. Scanability, consistency and the real usage scene lead. Amb
 
 ## Colors
 
-A four-color brand on near-white paper: ink, amber, white and crimson. The neutrals and tints between them are derived, and are not part of the brand palette.
+A five-color brand on near-white paper: ink, amber, red, white and crimson. The neutrals and tints between them are derived, and are not part of the brand palette.
 
 ### Primary
 
-- **Amber** (`#f5ab29`): the primary action fill, the active navigation marker and warning chips. Amber is a fill, never text or an outline on white. Ink text sits on it at 9.2:1.
-- **Amber hover** (`#E0991F`): the primary button on hover. Ink text on it is 8.4:1.
+- **Red** (`#B71C1C`): the primary action fill, on buttons only. White text sits on it at 6.6:1.
+- **Red hover** (`#8E1414`): the primary button on hover. White text sits on it at 9.3:1.
+- **Amber** (`#f5ab29`): the active navigation marker and warning chips. Amber is a fill, never text or an outline on white. Ink text sits on it at 9.2:1.
+- **Amber hover** (`#E0991F`): the amber fill on hover. Ink text on it is 8.4:1.
 
 ### Neutral
 
@@ -233,7 +237,7 @@ A four-color brand on near-white paper: ink, amber, white and crimson. The neutr
 Why: the user wants an all-white light mode that keeps the brand palette.
 <!-- 2026-12-19: "turn it into white no more dark colors on the light mode but gave a theme button if i wanr dark mode same bramding same colors" -->
 
-**The Theme Button Rule.** A theme button in the top bar, and one in the top-right corner of the sign-in page, switches between light and dark. Dark mode is the `html[data-theme="dark"]` block in `provenance/src/style.css` and keeps the same brand colors: ink, amber, white and crimson. The choice stays in page memory and is not written to `localStorage`. JavaScript sets `theme-color` and `color-scheme` on each switch; `color-scheme: light` sits on `:root` for the first paint.
+**The Theme Button Rule.** A theme button in the top bar, and one in the top-right corner of the sign-in page, switches between light and dark. Dark mode is the `html[data-theme="dark"]` block in `provenance/src/style.css` and keeps the same brand colors: ink, amber, red, white and crimson. In dark mode the primary button keeps the brand red `#B71C1C` and hovers to the lighter `#C62828`, so the hover stays visible on the ink surface. The choice stays in page memory and is not written to `localStorage`. JavaScript sets `theme-color` and `color-scheme` on each switch; `color-scheme: light` sits on `:root` for the first paint.
 Why: the user wants dark mode on demand while light stays the default; project storage rules limit what may be saved in the browser.
 <!-- 2026-12-19: same user request -->
 
@@ -336,7 +340,7 @@ The logo is the Provenance mark: a crimson left half and an amber right top quar
 
 ## Components
 
-**Buttons** are quiet by default and amber only once per section. Primary: amber fill, ink text, 8px radius, 40px tall on desktop and 44px on phone. Secondary: white fill, ink text, control border. Ghost: no border, ink-soft text. Danger: crimson fill, white text, always confirmed first. Icon: 40px square on desktop and 44px on phone. Hover darkens primary to `#E0991F` and gives secondary a surface-muted fill. Pressed responds on pointer down with `scale(0.97)` for 100ms. Disabled is 40% opacity with no pointer events, and the reason is written nearby, so the disabled state is never the only signal.
+**Buttons** are quiet by default and red only once per section. Primary: red fill, white text, 8px radius, 40px tall on desktop and 44px on phone. Secondary: white fill, ink text, control border. Ghost: no border, ink-soft text. Danger: crimson fill, white text, always confirmed first. Icon: 40px square on desktop and 44px on phone. Hover darkens primary to `#8E1414` and gives secondary a surface-muted fill. Pressed responds on pointer down with `scale(0.97)` for 100ms. Disabled is 40% opacity with no pointer events, and the reason is written nearby, so the disabled state is never the only signal.
 
 **Chips** carry every status, always with a word. Advisory bands: low (0 to 29) is surface muted with ink-soft text, "Low signal"; review suggested (30 to 59) is amber with ink text; elevated (60 to 100) is crimson tint with crimson text, "Elevated signal". Review states: "No review yet" and "Awaiting review" neutral, "Needs context" amber, "Explanation received" neutral with an info icon, "Cleared" an ink chip with white text and a check icon, "Follow-up required" crimson with white text.
 

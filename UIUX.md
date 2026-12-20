@@ -9,7 +9,7 @@ A guide to the look, structure, flows, responsive behavior and accessibility of 
 ## 0. Design direction
 
 - **Mode: Operate.** Provenance is a workspace where people complete tasks: review cases, write, record, manage accounts. Scanability, consistency and the real usage scene come first. Ambition shows as precision and restraint.
-- **One memorable element.** The amber primary button, set against ink and white, is the single strong visual move. Everything else stays quiet.
+- **One memorable element.** The red primary button, set against ink and white, is the single strong visual move. Everything else stays quiet.
 - **Font pairing.** Instrument Sans and Geist are both sans-serif. They must be told apart by weight, size and tracking, not by style.
 - **Advisory, never accusatory.** Every writing signal is a helper, never a verdict.
 
@@ -42,7 +42,7 @@ Each role sees only its own navigation and data. Access is checked in the interf
 3. **Human decides.** Instructors make review decisions. Student explanations stay on the record.
 4. **Honest about demo status.** A visible demo badge and clear notices mark simulated features.
 5. **Role-scoped by default.** Navigation, search and data all filter by role.
-6. **Restrained color.** Ink and white do most of the work. Amber marks the action. Crimson marks danger, and nothing else.
+6. **Restrained color.** Ink and white do most of the work. Red marks the action. Amber marks a warning. Crimson marks danger, and nothing else.
 7. **Accessible by construction.** Visible focus, labelled controls, semantic landmarks, reduced-motion support and 44px phone targets.
 
 ---
@@ -56,7 +56,8 @@ Each role sees only its own navigation and data. Access is checked in the interf
 | Name | Hex | Role | Text use |
 |---|---|---|---|
 | Ink | `#171717` | Primary text, dark surfaces (sidebar, code editor, terminal, replay player, sign-in brand panel) | Text on white and amber |
-| Amber | `#f5ab29` | Primary action fill, active navigation marker, warning chips | Never as text on white. Fill only, with ink text |
+| Red | `#B71C1C` | Primary action fill, on buttons only | White text on red at 6.6:1. Never red text on white |
+| Amber | `#f5ab29` | Active navigation marker, warning chips | Never as text on white. Fill only, with ink text |
 | White | `#ffffff` | Cards, dialogs, inputs, text on ink and crimson | Body text on light surfaces |
 | Crimson | `#a60212` | Errors, destructive actions, elevated signal, follow-up required | Text on white and tints. Never on ink |
 
@@ -72,13 +73,14 @@ Each role sees only its own navigation and data. Access is checked in the interf
 | Control border | `#6B7280` | Input, checkbox and switch outlines |
 | Amber tint | `#FEF3DC` | Active navigation background, info banners |
 | Crimson tint | `#FBEAEA` | Error banners, elevated-signal chip background |
-| Accent hover | `#E0991F` | Primary button hover. Keeps ink text |
+| Accent hover | `#E0991F` | Amber hover for the active marker and warning chips. Keeps ink text |
+| Red hover | `#8E1414` | Primary button hover. Keeps white text |
 
 **How colors map to meaning**
 
 | Meaning | Treatment |
 |---|---|
-| Primary action | Amber fill, ink text |
+| Primary action | Red fill, white text |
 | Secondary action | White fill, ink text, control border |
 | Danger | Crimson fill with white text, or crimson text on white |
 | Warning | Amber chip with ink text |
@@ -94,6 +96,7 @@ Status is never shown by color alone. Every chip and banner also has a text labe
 **Contrast rules**
 
 - Amber is a fill, never a text or outline color on white. Amber on white is about 2:1.
+- Red is a button fill only, always with white text at 6.6:1. Red never sets small text on white. Crimson carries danger text.
 - Crimson is text or fill on white and tints, never on ink. Crimson on ink is about 2.5:1.
 - Muted `#6B7280` is for white and canvas only. On the amber tint it falls below 4.5:1. Use ink soft on any tinted surface.
 - `#E5E7EB` and `#9CA3AF` are not for controls or icons on white. They fall below 3:1. Use them only for decoration, and use the control border for anything the person has to find or operate.
@@ -116,6 +119,9 @@ Components use these names, not raw hex values.
 | `--color-action` | `#f5ab29` | Amber |
 | `--color-action-hover` | `#E0991F` | Accent hover |
 | `--color-action-text` | `#171717` | Ink on amber |
+| `--color-action-solid` | `#B71C1C` | Red (primary button fill) |
+| `--color-action-solid-hover` | `#8E1414` | Red hover |
+| `--color-action-solid-text` | `#ffffff` | White on red |
 | `--color-accent-tint` | `#FEF3DC` | Amber tint |
 | `--color-danger` | `#a60212` | Crimson |
 | `--color-danger-tint` | `#FBEAEA` | Crimson tint |
@@ -335,7 +341,7 @@ Test at 375px, 768px, 1024px and 1440px, in portrait and landscape on phones.
 
 | Type | Look | Use |
 |---|---|---|
-| Primary | Amber fill, ink text | The main action in a section or dialog |
+| Primary | Red fill, white text | The main action in a section or dialog |
 | Secondary | White fill, ink text, control border | Cancel, Close, other actions |
 | Ghost | No border, ink-soft text | Low-emphasis actions |
 | Danger | Crimson fill, white text | Destructive actions, always confirmed first |
@@ -530,7 +536,7 @@ Every list uses the same filter pattern: a search box and one or more dropdowns,
 
 ### 10.3 Essay workspace (PG-05, assignment type Essay)
 
-- **Left column:** a document editor with an assignment selector, a draft title field, a toolbar (bold, italic, underline, heading, bulleted list, undo, redo), a writing area, and a footer with word count, last saved draft, Preview draft, Save draft and Submit writing. Submit is the amber primary action. Assignment details sit below the editor.
+- **Left column:** a document editor with an assignment selector, a draft title field, a toolbar (bold, italic, underline, heading, bulleted list, undo, redo), a writing area, and a footer with word count, last saved draft, Preview draft, Save draft and Submit writing. Submit is the red primary action. Assignment details sit below the editor.
 - **Right column:** the advisory signal (score out of 100, band chip, reasons), a "How this works" link, a drafting timeline with counts and times, and the student explanation card.
 - **At 980px and wider:** the side column sits beside the editor, 280px wide at 980–1079px and 320px at 1080px and wider.
 - **Below 980px:** the side column stacks below the editor and assignment details. The page description says "The advisory signal is simulated and advisory." and does not promise "beside".

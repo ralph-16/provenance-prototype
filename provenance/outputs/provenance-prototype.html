@@ -43,6 +43,9 @@
   --color-action: #f5ab29;
   --color-action-hover: #E0991F;
   --color-action-text: #171717;
+  --color-action-solid: #B71C1C;
+  --color-action-solid-hover: #8E1414;
+  --color-action-solid-text: #ffffff;
   --color-accent-tint: #FEF3DC;
   --color-danger: #a60212;
   --color-danger-solid: #a60212;
@@ -223,6 +226,9 @@ html[data-theme="dark"] {
   --color-danger-solid: #DC2626;
   --color-danger-solid-hover: #B91C1C;
   --color-danger-tint: #3B1214;
+  /* Primary button red: same brand red, with a lighter hover so it stays visible on the ink surface */
+  --color-action-solid: #B71C1C;
+  --color-action-solid-hover: #C62828;
   --color-focus-light: #f5ab29;
   --focus-ring-light: 0 0 0 2px var(--color-canvas), 0 0 0 4px var(--color-action);
   --scrim: rgba(0, 0, 0, 0.6);
@@ -334,8 +340,8 @@ table { border-collapse: collapse; width: 100%; }
 .btn svg { width: var(--icon-size-sm); height: var(--icon-size-sm); }
 .btn:active { transform: scale(var(--press-scale)); transition-duration: 0s; }
 .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.4; pointer-events: none; }
-.btn-primary { background: var(--color-action); color: var(--color-action-text); }
-.btn-primary:hover { background: var(--color-action-hover); }
+.btn-primary { background: var(--color-action-solid); color: var(--color-action-solid-text); }
+.btn-primary:hover { background: var(--color-action-solid-hover); }
 .btn-secondary { background: var(--color-surface); color: var(--color-text); border-color: var(--color-border-control); }
 .btn-secondary:hover { background: var(--color-surface-muted); }
 .btn-ghost { background: transparent; color: var(--color-text-secondary); }
@@ -1025,7 +1031,7 @@ table { border-collapse: collapse; width: 100%; }
 .replay-time-display { color: var(--color-panel-text); font-family: var(--type-code-family); font-size: var(--type-code-size); line-height: var(--type-code-line); white-space: nowrap; flex: none; }
 .replay-player .btn-secondary { background: transparent; color: var(--color-panel-text); border-color: var(--color-panel-muted); }
 .replay-player .btn-secondary:hover { background: var(--color-panel-hover); }
-.replay-player .btn-primary { border-color: transparent; color: var(--color-action-text); }
+.replay-player .btn-primary { border-color: transparent; color: var(--color-action-solid-text); }
 .replay-timeline { position: relative; flex: 1 1 auto; min-width: 0; height: var(--control-height-phone); margin: 0; }
 .replay-progress-line { position: absolute; left: 0; right: 0; top: 50%; height: var(--space-1); transform: translateY(-50%); background: var(--color-panel-border); border-radius: var(--radius-chip); }
 .replay-progress-fill { display: block; height: 100%; background: var(--color-action); border-radius: var(--radius-chip); }
