@@ -47,7 +47,7 @@ function writingTimelineHTML(draft) {
   if (!draft.timeline || !draft.timeline.length) {
     return '<div class="empty-state">' + icon('clock') + '<h3 class="card-title">No drafts saved yet</h3><p>Save a draft to add a word count and time to this timeline. The text is never written to storage.</p></div>';
   }
-  const items = draft.timeline.slice().reverse().map(t => ({ title: 'Draft saved at ' + t.words + ' ' + plural(t.words, 'word'), meta: fmtShort(t.at) + ' · Asia/Manila', tone: '' }));
+  const items = draft.timeline.slice().reverse().map(t => ({ title: 'Draft saved at ' + t.words + ' ' + plural(t.words, 'word'), meta: fmtShort(t.at), tone: '' }));
   return timelineHTML(items);
 }
 function writingDetailsHTML(a) {
@@ -69,7 +69,7 @@ function writingExplanationHTML(uid, assignmentId) {
   }
   let html = '<div class="subheading">' + reviewChip(c.state) + '</div>';
   if (c.explanation) {
-    html += '<div class="explanation-box"><p>' + esc(c.explanation.text) + '</p><p class="small secondary mt-2">Added ' + esc(fmtShort(c.explanation.at)) + ' · Asia/Manila</p></div>';
+    html += '<div class="explanation-box"><p>' + esc(c.explanation.text) + '</p><p class="small secondary mt-2">Added ' + esc(fmtShort(c.explanation.at)) + '</p></div>';
   } else {
     html += '<p class="secondary mt-2">No context added yet. Your explanation stays on the record and your instructor can read it.</p>';
   }
@@ -247,7 +247,7 @@ function usersTableHTML() {
    ============================================================ */
 function auditPage() {
   const action = '<button type="button" class="btn btn-primary" id="audit-export" data-action="export-audit">' + icon('download', 'icon-sm') + 'Export audit CSV</button>';
-  const heading = pageHeading('Audit log', 'Search the activity history and export the events that match your filters. All times show Asia/Manila.', action, 'audit-title');
+  const heading = pageHeading('Audit log', 'Search the activity history and export the events that match your filters. All times use Philippine time.', action, 'audit-title');
   const roles = ['Administrator', 'Instructor', 'Student', 'System'];
   const cats = ['Account', 'Review', 'Privacy', 'Submission', 'Course', 'Recording', 'Assignment'];
   return heading + '<div class="page-stack"><div class="card">' +
@@ -273,8 +273,8 @@ function auditTableHTML() {
   if (!list.length) {
     return '<div class="empty-state">' + icon('list') + '<h2 class="card-title">No audit events match these filters.</h2><p>Clear the search or choose another role or action area to see more events.</p><button type="button" class="btn btn-secondary" data-action="audit-clear-filters">Clear filters</button></div>';
   }
-  return '<div class="table-wrap" tabindex="0" role="region" aria-label="Audit events table"><table class="data-table"><thead><tr><th scope="col">Time (Asia/Manila)</th><th scope="col">Event ID</th><th scope="col">Term</th><th scope="col">Actor</th><th scope="col">Action</th><th scope="col">Target</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody>' +
-    list.map(e => '<tr><td class="cell-nowrap"><span class="cell-main">' + esc(fmtDateTime(e.at)) + '</span><br><span class="small secondary">Asia/Manila</span></td>' +
+  return '<div class="table-wrap" tabindex="0" role="region" aria-label="Audit events table"><table class="data-table"><thead><tr><th scope="col">Time</th><th scope="col">Event ID</th><th scope="col">Term</th><th scope="col">Actor</th><th scope="col">Action</th><th scope="col">Target</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody>' +
+    list.map(e => '<tr><td class="cell-nowrap"><span class="cell-main">' + esc(fmtDateTime(e.at)) + '</span></td>' +
       '<td class="mono cell-nowrap">' + esc(e.id) + '</td>' +
       '<td>' + esc(termLabel(termById(e.termId))) + '</td>' +
       '<td><p class="cell-main">' + esc(e.actor) + '</p><p class="small cell-sub">' + esc(e.role) + '</p></td>' +

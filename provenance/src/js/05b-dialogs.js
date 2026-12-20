@@ -112,7 +112,7 @@ function openMonitorDetailsDialog(assignmentId) {
     body: '<div class="subheading">' + monitorChip(!!a.monitor) + flowStatusChip(assignmentStaffStatus(a)) + '</div>' +
       '<p class="secondary mt-3">' + (a.monitor ? 'Advisory monitoring is on for this assignment. The writing workspace calculates an advisory signal from counts and timing only.' : 'Advisory monitoring is off for this assignment. The workspace still counts words, but no advisory signal is calculated.') + '</p>' +
       '<hr class="divider-line"><div class="grid-2">' +
-      '<div><h3 class="card-title">What is recorded</h3><ul class="list-plain mt-2"><li>' + icon('check', 'icon-sm') + '<span>Word count when a draft is saved.</span></li><li>' + icon('check', 'icon-sm') + '<span>Time of the save, shown in Asia/Manila.</span></li><li>' + icon('check', 'icon-sm') + '<span>Counts of pasted words, copy events, deletions and active typing time.</span></li></ul></div>' +
+      '<div><h3 class="card-title">What is recorded</h3><ul class="list-plain mt-2"><li>' + icon('check', 'icon-sm') + '<span>Word count when a draft is saved.</span></li><li>' + icon('check', 'icon-sm') + '<span>Time of the save, in Philippine time.</span></li><li>' + icon('check', 'icon-sm') + '<span>Counts of pasted words, copy events, deletions and active typing time.</span></li></ul></div>' +
       '<div><h3 class="card-title">What is not recorded</h3><ul class="list-plain mt-2"><li>' + icon('lock', 'icon-sm') + '<span>Typed, pasted or copied text in browser storage.</span></li><li>' + icon('lock', 'icon-sm') + '<span>Keystrokes, cursor movement or time spent away from the page.</span></li><li>' + icon('lock', 'icon-sm') + '<span>Grades. The signal never changes a grade.</span></li></ul></div></div>' +
       '<div class="banner banner-neutral mt-4">' + icon('info') + '<p>The signal is advisory. It is not a detector and not evidence of misconduct. A person reviews it, and the student can respond.</p></div>',
     footer: closeFooter()
@@ -214,7 +214,7 @@ function openAssignmentDialog(id) {
     }
   } else {
     const subs = a.submissions || [];
-    submissionsHTML = subs.length ? '<div class="table-wrap mt-2" tabindex="0" role="region" aria-label="Submissions for this assignment"><table class="data-table"><thead><tr><th scope="col">Student</th><th scope="col">Submitted (Asia/Manila)</th><th scope="col">Words</th><th scope="col">Review</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody>' +
+    submissionsHTML = subs.length ? '<div class="table-wrap mt-2" tabindex="0" role="region" aria-label="Submissions for this assignment"><table class="data-table"><thead><tr><th scope="col">Student</th><th scope="col">Submitted</th><th scope="col">Words</th><th scope="col">Review</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody>' +
       subs.map(s => {
         const st = getUser(s.studentId); const sc = s.caseId ? getCase(s.caseId) : null;
         return '<tr><td class="cell-main">' + esc(st ? st.name : 'Student') + '</td><td class="cell-nowrap">' + esc(fmtDateTime(s.submittedAt)) + '</td><td>' + s.words + '</td><td>' + (sc ? reviewChip(sc.state) : chip('No review yet', 'chip-neutral')) + '</td><td><div class="cell-actions">' + (sc && casesForCurrentRole().some(x => x.id === sc.id) ? '<button type="button" class="btn btn-secondary btn-sm" data-action="assignment-case" data-case="' + esc(sc.id) + '">Open case</button>' : '') + '</div></td></tr>';
@@ -258,7 +258,7 @@ function openAssignmentForm(id) {
         selectField({ name: 'courseId', label: 'Course', required: true, value: selectedCourse, options: myCourses.map(c => ({ value: c.id, label: c.code + ' · ' + c.title + ' · ' + courseSection(c) })) }) +
         selectField({ name: 'type', label: 'Assignment type', required: true, value: typeValue, options: [{ value: 'Essay', label: 'Essay' }, { value: 'Coding', label: 'Coding' }, { value: 'Other', label: 'Other' }], help: 'Students open the matching workspace from My assignments.' }) +
       '</div>' +
-      inputField({ name: 'dueAt', label: 'Due date and time (Asia/Manila)', type: 'datetime-local', required: true, value: defaultDue, help: 'Deadlines show Asia/Manila. Required.' }) +
+      inputField({ name: 'dueAt', label: 'Due date and time', type: 'datetime-local', required: true, value: defaultDue, help: 'Deadlines use Philippine time. Required.' }) +
       inputField({ name: 'instructions', label: 'Instructions', type: 'textarea', required: true, value: editing ? a.instructions : '', rows: 4, placeholder: 'Tell students what to do and what to bring.' }) +
       '<div class="field"><label class="switch"><input type="checkbox" role="switch" name="monitor" id="f-monitor"' + (monitorOn ? ' checked' : '') + '><span class="switch-track" aria-hidden="true"></span><span class="switch-text"><span class="label">Advisory monitoring on</span><span class="small secondary">On by default for new assignments. The signal is advisory.</span></span></label></div>' +
     '</div></form>';
@@ -274,7 +274,7 @@ function openAssignmentForm(id) {
         const errors = {};
         if (!form.elements.title.value.trim()) errors.title = 'Add an assignment title so students know what the work is.';
         if (!form.elements.instructions.value.trim()) errors.instructions = 'Add instructions so students know what to do.';
-        if (!form.elements.dueAt.value) errors.dueAt = 'Choose a due date and time in Asia/Manila.';
+        if (!form.elements.dueAt.value) errors.dueAt = 'Choose a due date and time.';
         if (!form.elements.courseId.value) errors.courseId = 'Choose a course for this assignment.';
         return errors;
       }, () => {
@@ -317,10 +317,10 @@ function openCaseDialog(caseId) {
       '<section class="notice-card"><div class="card-head"><div><h3 class="card-title">Advisory signal</h3><p class="small secondary">Advisory only. Not a detector. Not evidence of misconduct.</p></div><a class="text-link small" href="#" data-action="open-how-signals">How this works</a></div>' +
         '<div class="signal-score-row"><div class="signal-score"><span class="kpi-value">' + c.score + '</span><span class="secondary">/ 100</span></div>' + bandChip(c.score) + '</div>' +
         '<ul class="signal-reasons">' + c.reasons.map(r => '<li>' + icon('info', 'icon-sm') + '<span>' + esc(r) + '</span></li>').join('') + '</ul></section>' +
-      '<section class="notice-card"><div class="card-head"><h3 class="card-title">Drafting events</h3></div>' + timelineHTML((c.events || []).slice().reverse().map(e => ({ title: e.text, meta: fmtShort(e.at) + ' · Asia/Manila', tone: '' }))) + '</section>' +
+      '<section class="notice-card"><div class="card-head"><h3 class="card-title">Drafting events</h3></div>' + timelineHTML((c.events || []).slice().reverse().map(e => ({ title: e.text, meta: fmtShort(e.at), tone: '' }))) + '</section>' +
     '</div>' +
     '<section class="notice-card mt-4"><div class="card-head"><h3 class="card-title">Student explanation</h3>' + (c.explanation ? chip('On the record', 'chip-neutral', 'info') : chip('Not added yet', 'chip-neutral')) + '</div>' +
-      (c.explanation ? '<p class="measure">' + esc(c.explanation.text) + '</p><p class="small secondary mt-2">Added ' + esc(fmtShort(c.explanation.at)) + ' · Asia/Manila</p>' : '<p class="secondary measure">The student has not added context yet. You can still record a decision, or wait for the student to respond.</p>') +
+      (c.explanation ? '<p class="measure">' + esc(c.explanation.text) + '</p><p class="small secondary mt-2">Added ' + esc(fmtShort(c.explanation.at)) + '</p>' : '<p class="secondary measure">The student has not added context yet. You can still record a decision, or wait for the student to respond.</p>') +
     '</section>' +
     '<form id="' + formId + '" class="mt-4" novalidate>' + errorSummaryHTML() +
       '<fieldset class="fieldset"><legend class="field-label">Review decision' + reqMark(true) + '</legend>' +
@@ -637,14 +637,14 @@ function openAuditEventDialog(id) {
   if (!e) return;
   const body = '<dl class="detail-list">' +
     '<div><dt>Event ID</dt><dd class="mono">' + esc(e.id) + '</dd></div>' +
-    '<div><dt>Time (Asia/Manila)</dt><dd>' + esc(fmtDue(e.at)) + '</dd></div>' +
+    '<div><dt>Time</dt><dd>' + esc(fmtDue(e.at)) + '</dd></div>' +
     '<div><dt>Actor</dt><dd>' + esc(e.actor) + ' · ' + esc(e.role) + '</dd></div>' +
     '<div><dt>Action area</dt><dd>' + esc(e.category) + '</dd></div>' +
     '<div><dt>Action</dt><dd>' + esc(e.action) + '</dd></div>' +
     '<div><dt>Target</dt><dd>' + esc(e.target) + '</dd></div>' +
     '<div><dt>Details</dt><dd>' + esc(e.detail) + '</dd></div>' +
     '</dl><p class="small secondary mt-4">Exporting the audit CSV does not create another audit entry.</p>';
-  openDialog({ id: 'audit-event', size: 'default', title: 'Audit event', subtitle: e.id + ' · ' + fmtDateTime(e.at) + ' (Asia/Manila)', body: body, footer: closeFooter() });
+  openDialog({ id: 'audit-event', size: 'default', title: 'Audit event', subtitle: e.id + ' · ' + fmtDateTime(e.at), body: body, footer: closeFooter() });
 }
 function openCheckpointsDialog(id) {
   const s = getReplay(id);
@@ -653,7 +653,7 @@ function openCheckpointsDialog(id) {
   const body = '<div class="subheading">' + chip(s.duration, 'chip-neutral', 'clock') + chip(s.steps.length + ' ' + plural(s.steps.length, 'step'), 'chip-neutral', 'flag') + '</div>' +
     '<p class="secondary mt-3 measure">' + esc(s.summary) + '</p>' +
     '<div class="timeline mt-4">' + s.steps.map((st, i) => '<div class="timeline-item"><span class="timeline-dot" aria-hidden="true"></span><p class="cell-main">' + (i + 1) + '. ' + esc(st.title) + '</p><p class="small secondary">' + esc(st.type) + ' · ' + esc(st.note) + '</p>' + codeViewHTML(st.code) + '</div>').join('') + '</div>';
-  openDialog({ id: 'session-checkpoints', size: 'wide', title: s.title, subtitle: (c ? c.code + ' · ' : '') + 'Recorded ' + fmtDateTime(s.recordedAt) + ' (Asia/Manila)', body: body, footer: closeFooter() });
+  openDialog({ id: 'session-checkpoints', size: 'wide', title: s.title, subtitle: (c ? c.code + ' · ' : '') + 'Recorded ' + fmtDateTime(s.recordedAt), body: body, footer: closeFooter() });
 }
 function finishRecording() {
   const rec = state.recording;
@@ -802,7 +802,7 @@ function openSubmissionDialog(assignmentId, studentId) {
     '<div><dt>Student</dt><dd>' + esc(st ? st.name : 'Student') + '</dd></div>' +
     '<div><dt>Assignment</dt><dd>' + esc(a.title) + '</dd></div>' +
     '<div><dt>Course</dt><dd>' + esc(c ? c.code + ' · ' + c.title : '') + '</dd></div>' +
-    '<div><dt>Submitted (Asia/Manila)</dt><dd>' + esc(fmtDue(sub.submittedAt)) + '</dd></div>' +
+    '<div><dt>Submitted</dt><dd>' + esc(fmtDue(sub.submittedAt)) + '</dd></div>' +
     '<div><dt>Word count</dt><dd>' + sub.words + ' ' + plural(sub.words, 'word') + '</dd></div>' +
     '<div><dt>Review case</dt><dd>' + (sc ? '<div class="subheading">' + bandChip(sc.score) + reviewChip(sc.state) + '</div><p class="small secondary mt-2">' + esc(sc.score) + ' / 100 · Advisory only. Not a detector. Not evidence of misconduct.</p>' : 'No review case opened.') + '</dd></div>' +
     '</dl><p class="small secondary mt-4">The submitted text is not stored. Only the word count and submission time are shown.</p>';
@@ -903,7 +903,7 @@ function openTermForm(termId) {
       inputField({ name: 'academicYear', label: 'Academic year', required: true, value: editing ? t.academicYear : '2026–2027', placeholder: 'For example 2026–2027' }) +
       '<div class="field"><label for="f-semester">Semester' + reqMark(true) + '</label><input class="input" id="f-semester" name="semester" type="text" list="semester-options" value="' + esc(editing ? t.semester : '1st semester') + '" placeholder="For example 1st semester" required><datalist id="semester-options">' + SEMESTER_OPTIONS.map(s => '<option value="' + esc(s) + '"></option>').join('') + '</datalist><p class="small help" id="help-semester">Choose a seeded semester or type a new one.</p>' + fieldErrorHTML('semester') + '</div>' +
       '<div class="form-row">' +
-        inputField({ name: 'startDate', label: 'Start date', type: 'date', required: true, value: editing ? t.startDate : manilaTodayStr(0), help: 'Dates use Asia/Manila.' }) +
+        inputField({ name: 'startDate', label: 'Start date', type: 'date', required: true, value: editing ? t.startDate : manilaTodayStr(0), help: 'Dates use Philippine time.' }) +
         inputField({ name: 'endDate', label: 'End date', type: 'date', required: true, value: editing ? t.endDate : manilaTodayStr(120) }) +
       '</div>' +
     '</div></form>';
@@ -955,7 +955,7 @@ function askCloseTerm(el) {
   if (!t) return;
   openConfirm({
     title: 'Close this term?',
-    message: 'Close ' + termLabel(t) + '? Its end date becomes yesterday in Asia/Manila, so its records become past and read-only. You can edit the dates later.',
+    message: 'Close ' + termLabel(t) + '? Its end date becomes yesterday in Philippine time, so its records become past and read-only. You can edit the dates later.',
     confirmLabel: 'Close term', cancelLabel: 'Keep term open', danger: true,
     onConfirm: () => {
       t.endDate = manilaTodayStr(-1);

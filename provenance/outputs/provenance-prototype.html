@@ -1554,6 +1554,7 @@ const motion = () => lastInputWasKeyboard ? ' no-motion' : '';
    Lucide inline SVG icon family: 24px grid, 1.6 stroke, rounded ends
    ============================================================ */
 /* Lucide icons v1.94.0 (https://lucide.dev), ISC License. Paths trimmed to the inner SVG. */
+/* Lucide icons v1.94.0 (https://lucide.dev), ISC License. Paths trimmed to the inner SVG. */
 const ICONS = {
   "menu": '<path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/>',
   "x": '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
@@ -1621,7 +1622,7 @@ function logoMark() {
 }
 
 /* ============================================================
-   Dates (all displayed deadlines use Asia/Manila)
+   Dates (all displayed times use Philippine time)
    ============================================================ */
 function manilaOffsetIso(days, hour, minute) {
   const manilaNow = new Date(Date.now() + 8 * 3600 * 1000);
@@ -1629,7 +1630,7 @@ function manilaOffsetIso(days, hour, minute) {
   return new Date(Date.UTC(y, m, d + days, hour - 8, minute || 0, 0)).toISOString();
 }
 function fmtDue(iso) {
-  return new Intl.DateTimeFormat('en-US', { timeZone: TZ, month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }).format(new Date(iso)) + ' (Asia/Manila)';
+  return new Intl.DateTimeFormat('en-US', { timeZone: TZ, month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }).format(new Date(iso));
 }
 function fmtDateTime(iso) {
   return new Intl.DateTimeFormat('en-US', { timeZone: TZ, month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }).format(new Date(iso));
@@ -2250,7 +2251,7 @@ function notificationItems() {
   if (role === 'Student') return keep([
     { id: 'st1', termId: 't1', text: 'A new replay is ready: Debugging a citation parser.', meta: 'DIG 140 · 2 days ago', page: '/replay', replayId: 'rs103' },
     { id: 'st2', termId: 't1', text: 'Your context note is waiting on IN-2040.', meta: 'LIT 305 · Needs context', page: '/assignments/a2', assignmentId: 'a2' },
-    { id: 'st3', termId: 't1', text: 'The critical reading essay is due in 4 days.', meta: 'LIT 201 · Asia/Manila', page: '/assignments' }
+    { id: 'st3', termId: 't1', text: 'The critical reading essay is due in 4 days.', meta: 'LIT 201', page: '/assignments' }
   ]);
   return [];
 }
@@ -3087,7 +3088,7 @@ function overviewPage(role) {
     '<div class="card kpi-card"><span class="label kpi-label">' + icon('activity', 'icon-sm') + 'Advisory signal</span><span>' + chip(band.label, band.cls, band.icon) + '</span><span class="small">Advisory · ' + sig.score + ' / 100</span></div>' +
   '</div>';
   const work = due.slice(0, 4);
-  const left = '<section class="card"><div class="card-head"><div><h2 class="card-title">Upcoming work</h2><p class="small secondary">Deadlines show Asia/Manila time.</p></div><a class="text-link small" href="#/assignments">Open My assignments</a></div>' +
+  const left = '<section class="card"><div class="card-head"><div><h2 class="card-title">Upcoming work</h2><p class="small secondary">Deadlines use Philippine time.</p></div><a class="text-link small" href="#/assignments">Open My assignments</a></div>' +
     (work.length ? '<div class="list-rows">' + work.map(a => { const c = getCourse(a.courseId); return '<div class="list-row"><div class="row-main"><p class="cell-main">' + esc(a.title) + '</p><p class="small secondary">' + esc(c ? c.code : '') + ' · Due ' + esc(fmtDue(a.dueAt)) + '</p></div><div class="row-side">' + flowStatusChip(assignmentStatusFor(a, uid)) + '<button type="button" class="btn btn-secondary btn-sm" data-action="open-assignment" data-id="' + esc(a.id) + '">View assignment</button></div></div>'; }).join('') + '</div>' : '<div class="empty-state">' + icon('calendar') + '<h3 class="card-title">No open assignments</h3><p>New work will appear here when your instructor publishes it.</p></div>') +
   '</section>';
   return heading + '<div class="page-stack">' + kpis + left + '</div>';
@@ -3195,7 +3196,7 @@ function coursePostsHTML(c) {
     return '<div class="empty-state">' + icon('message') + '<h3 class="card-title">No posts yet</h3><p>Announcements from the instructor will appear here.</p></div>';
   }
   return '<p class="small secondary course-panel-intro">' + posts.length + ' ' + plural(posts.length, 'post') + ' in this course. Newest first.</p>' +
-    '<div class="list-rows mt-3">' + posts.map(p => '<div class="list-row course-post"><div class="row-main"><p class="cell-main">' + esc(p.text) + '</p><p class="small secondary">' + esc(inst ? inst.name : 'Instructor') + ' · ' + esc(fmtShort(p.at)) + ' · Asia/Manila</p></div></div>').join('') + '</div>';
+    '<div class="list-rows mt-3">' + posts.map(p => '<div class="list-row course-post"><div class="row-main"><p class="cell-main">' + esc(p.text) + '</p><p class="small secondary">' + esc(inst ? inst.name : 'Instructor') + ' · ' + esc(fmtShort(p.at)) + '</p></div></div>').join('') + '</div>';
 }
 function courseAssignmentRowHTML(a, c, role, uid) {
   const st = role === 'Student' ? assignmentStatusFor(a, uid) : assignmentStaffStatus(a);
@@ -3301,7 +3302,7 @@ function studentsListHTML() {
 function assignmentsPage(role) {
   const isStudent = role === 'Student';
   const title = isStudent ? 'My assignments' : 'Assignments';
-  const desc = isStudent ? 'Assignments from your courses, sorted into upcoming work by due date, past due work and completed work. All times show Asia/Manila.' : 'Set work and due dates, switch advisory monitoring on or off, and open each assignment.';
+  const desc = isStudent ? 'Assignments from your courses, sorted into upcoming work by due date, past due work and completed work. All times use Philippine time.' : 'Set work and due dates, switch advisory monitoring on or off, and open each assignment.';
   const actions = isStudent
     ? ''
     : '<button type="button" class="btn btn-primary" data-action="assignment-new">' + icon('plus', 'icon-sm') + 'Create assignment</button>';
@@ -3454,7 +3455,7 @@ function assignmentTableHTML(listArg) {
     return '<div class="empty-state">' + icon('file-text') + '<h2 class="card-title">No assignments match these filters.</h2><p>Clear the search or choose another course to see more work.</p><button type="button" class="btn btn-secondary" data-action="assignment-clear-filters">Clear filters</button></div>';
   }
   return '<div class="table-wrap" tabindex="0" role="region" aria-label="Assignments table">' +
-    '<table class="data-table"><thead><tr><th scope="col">Assignment</th><th scope="col">Type</th><th scope="col">Course</th><th scope="col">Section</th><th scope="col">Due (Asia/Manila)</th><th scope="col">Status</th><th scope="col">Advisory monitoring</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody>' +
+    '<table class="data-table"><thead><tr><th scope="col">Assignment</th><th scope="col">Type</th><th scope="col">Course</th><th scope="col">Section</th><th scope="col">Due</th><th scope="col">Status</th><th scope="col">Advisory monitoring</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody>' +
     list.map(a => {
       const c = getCourse(a.courseId);
       const status = role === 'Student' ? assignmentStatusFor(a, uid) : assignmentStaffStatus(a);
@@ -3521,7 +3522,7 @@ function writingTimelineHTML(draft) {
   if (!draft.timeline || !draft.timeline.length) {
     return '<div class="empty-state">' + icon('clock') + '<h3 class="card-title">No drafts saved yet</h3><p>Save a draft to add a word count and time to this timeline. The text is never written to storage.</p></div>';
   }
-  const items = draft.timeline.slice().reverse().map(t => ({ title: 'Draft saved at ' + t.words + ' ' + plural(t.words, 'word'), meta: fmtShort(t.at) + ' · Asia/Manila', tone: '' }));
+  const items = draft.timeline.slice().reverse().map(t => ({ title: 'Draft saved at ' + t.words + ' ' + plural(t.words, 'word'), meta: fmtShort(t.at), tone: '' }));
   return timelineHTML(items);
 }
 function writingDetailsHTML(a) {
@@ -3543,7 +3544,7 @@ function writingExplanationHTML(uid, assignmentId) {
   }
   let html = '<div class="subheading">' + reviewChip(c.state) + '</div>';
   if (c.explanation) {
-    html += '<div class="explanation-box"><p>' + esc(c.explanation.text) + '</p><p class="small secondary mt-2">Added ' + esc(fmtShort(c.explanation.at)) + ' · Asia/Manila</p></div>';
+    html += '<div class="explanation-box"><p>' + esc(c.explanation.text) + '</p><p class="small secondary mt-2">Added ' + esc(fmtShort(c.explanation.at)) + '</p></div>';
   } else {
     html += '<p class="secondary mt-2">No context added yet. Your explanation stays on the record and your instructor can read it.</p>';
   }
@@ -3721,7 +3722,7 @@ function usersTableHTML() {
    ============================================================ */
 function auditPage() {
   const action = '<button type="button" class="btn btn-primary" id="audit-export" data-action="export-audit">' + icon('download', 'icon-sm') + 'Export audit CSV</button>';
-  const heading = pageHeading('Audit log', 'Search the activity history and export the events that match your filters. All times show Asia/Manila.', action, 'audit-title');
+  const heading = pageHeading('Audit log', 'Search the activity history and export the events that match your filters. All times use Philippine time.', action, 'audit-title');
   const roles = ['Administrator', 'Instructor', 'Student', 'System'];
   const cats = ['Account', 'Review', 'Privacy', 'Submission', 'Course', 'Recording', 'Assignment'];
   return heading + '<div class="page-stack"><div class="card">' +
@@ -3747,8 +3748,8 @@ function auditTableHTML() {
   if (!list.length) {
     return '<div class="empty-state">' + icon('list') + '<h2 class="card-title">No audit events match these filters.</h2><p>Clear the search or choose another role or action area to see more events.</p><button type="button" class="btn btn-secondary" data-action="audit-clear-filters">Clear filters</button></div>';
   }
-  return '<div class="table-wrap" tabindex="0" role="region" aria-label="Audit events table"><table class="data-table"><thead><tr><th scope="col">Time (Asia/Manila)</th><th scope="col">Event ID</th><th scope="col">Term</th><th scope="col">Actor</th><th scope="col">Action</th><th scope="col">Target</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody>' +
-    list.map(e => '<tr><td class="cell-nowrap"><span class="cell-main">' + esc(fmtDateTime(e.at)) + '</span><br><span class="small secondary">Asia/Manila</span></td>' +
+  return '<div class="table-wrap" tabindex="0" role="region" aria-label="Audit events table"><table class="data-table"><thead><tr><th scope="col">Time</th><th scope="col">Event ID</th><th scope="col">Term</th><th scope="col">Actor</th><th scope="col">Action</th><th scope="col">Target</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody>' +
+    list.map(e => '<tr><td class="cell-nowrap"><span class="cell-main">' + esc(fmtDateTime(e.at)) + '</span></td>' +
       '<td class="mono cell-nowrap">' + esc(e.id) + '</td>' +
       '<td>' + esc(termLabel(termById(e.termId))) + '</td>' +
       '<td><p class="cell-main">' + esc(e.actor) + '</p><p class="small cell-sub">' + esc(e.role) + '</p></td>' +
@@ -3888,7 +3889,7 @@ function sessionsTableHTML() {
   if (!list.length) {
     return '<div class="empty-state">' + icon('monitor') + '<h2 class="card-title">No sessions match these filters.</h2><p>Clear the search or choose another course to see more recordings.</p><button type="button" class="btn btn-secondary" data-action="sessions-clear-filters">Clear filters</button></div>';
   }
-  return '<div class="table-wrap" tabindex="0" role="region" aria-label="Coding sessions table"><table class="data-table"><thead><tr><th scope="col">Session</th><th scope="col">Course</th><th scope="col">Recorded (Asia/Manila)</th><th scope="col">Steps</th><th scope="col">Length</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody>' +
+  return '<div class="table-wrap" tabindex="0" role="region" aria-label="Coding sessions table"><table class="data-table"><thead><tr><th scope="col">Session</th><th scope="col">Course</th><th scope="col">Recorded</th><th scope="col">Steps</th><th scope="col">Length</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody>' +
     list.map(s => { const c = getCourse(s.courseId); return '<tr><td class="cell-main">' + esc(s.title) + '</td><td>' + esc(c ? c.code : '') + '</td><td class="cell-nowrap">' + esc(fmtDateTime(s.recordedAt)) + '</td><td>' + s.steps.length + '</td><td>' + esc(s.duration) + '</td><td><div class="cell-actions"><button type="button" class="btn btn-secondary btn-sm" data-action="open-checkpoints" data-id="' + esc(s.id) + '">View checkpoints</button></div></td></tr>'; }).join('') +
     '</tbody></table></div><p class="small table-hint">' + icon('arrow-right', 'icon-sm') + 'Scroll sideways to see all columns.</p>';
 }
@@ -4128,8 +4129,8 @@ function reportsPage() {
     '<div class="legend mt-4"><span class="legend-item"><span class="legend-swatch" aria-hidden="true"></span>Low</span><span class="legend-item"><span class="legend-swatch is-amber" aria-hidden="true"></span>Review suggested</span><span class="legend-item"><span class="legend-swatch is-crimson" aria-hidden="true"></span>Elevated</span></div>' +
     '<p class="small secondary mt-3">A band is a reading aid, not a verdict. It never changes a grade, blocks a submission or creates a finding on its own.</p></section>';
   const rows = myAssignments.slice().sort((a, b) => new Date(a.dueAt) - new Date(b.dueAt));
-  const tableCard = '<section class="card"><div class="card-head"><div><h2 class="card-title">Per-assignment summary</h2><p class="small secondary">' + esc(selectedTermLabel()) + ' · deadlines in Asia/Manila</p></div></div>' +
-    (rows.length ? '<div class="table-wrap" tabindex="0" role="region" aria-label="Per-assignment summary table"><table class="data-table"><thead><tr><th scope="col">Assignment</th><th scope="col">Course</th><th scope="col">Due (Asia/Manila)</th><th scope="col">Submitted</th><th scope="col">Advisory cases</th><th scope="col">Follow-up required</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody>' +
+  const tableCard = '<section class="card"><div class="card-head"><div><h2 class="card-title">Per-assignment summary</h2><p class="small secondary">' + esc(selectedTermLabel()) + ' · deadlines in Philippine time</p></div></div>' +
+    (rows.length ? '<div class="table-wrap" tabindex="0" role="region" aria-label="Per-assignment summary table"><table class="data-table"><thead><tr><th scope="col">Assignment</th><th scope="col">Course</th><th scope="col">Due</th><th scope="col">Submitted</th><th scope="col">Advisory cases</th><th scope="col">Follow-up required</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody>' +
       rows.map(a => { const c = getCourse(a.courseId); const ac = state.cases.filter(x => x.assignmentId === a.id); const fu = myCases.filter(x => x.assignmentId === a.id && x.state === 'Follow-up required').length; return '<tr><td class="cell-main">' + esc(a.title) + '</td><td>' + esc(c ? c.code : '') + '</td><td class="cell-nowrap">' + esc(fmtDue(a.dueAt)) + '</td><td>' + (a.submissions || []).length + ' of ' + (c ? (c.roster || []).length : 0) + '</td><td>' + ac.length + '</td><td>' + fu + '</td><td><div class="cell-actions"><button type="button" class="btn btn-secondary btn-sm" data-action="open-assignment" data-id="' + esc(a.id) + '">Open assignment</button></div></td></tr>'; }).join('') +
       '</tbody></table></div><p class="small table-hint">' + icon('arrow-right', 'icon-sm') + 'Scroll sideways to see all columns.</p>' : '<div class="empty-state">' + icon('bar-chart') + '<h3 class="card-title">No assignments yet</h3><p>Create an assignment to see it summarised here.</p></div>') +
   '</section>';
@@ -4159,7 +4160,7 @@ function activityPage(role) {
     const dist = '<section class="card"><div class="card-head"><div><h2 class="card-title">Activity by course</h2><p class="small secondary">Share of writing events</p></div></div>' +
       byCourse.map(d => '<div class="dist-row"><div class="progress-row"><span>' + esc(d.label) + '</span><span class="small secondary">' + d.value + ' · ' + d.pct + '%</span></div><div class="progress" role="progressbar" aria-label="' + esc(d.label) + ' activity share" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + d.pct + '" aria-valuetext="' + d.pct + '% of writing events"><span style="width:' + d.pct + '%"></span></div></div>').join('') +
       '<p class="small secondary mt-3">Amber fill on a light track, with the percentage written in text.</p></section>';
-    const recent = '<section class="card"><div class="card-head"><div><h2 class="card-title">Recent audit events</h2><p class="small secondary">Latest five entries · Asia/Manila</p></div><a class="text-link small" href="#/audit">Open audit log</a></div>' + timelineHTML(termAudit().slice(0, 5).map(e => ({ title: e.action, meta: e.actor + ' · ' + fmtShort(e.at) + ' · ' + e.target, tone: 'is-ink' }))) + '</section>';
+    const recent = '<section class="card"><div class="card-head"><div><h2 class="card-title">Recent audit events</h2><p class="small secondary">Latest five entries</p></div><a class="text-link small" href="#/audit">Open audit log</a></div>' + timelineHTML(termAudit().slice(0, 5).map(e => ({ title: e.action, meta: e.actor + ' · ' + fmtShort(e.at) + ' · ' + e.target, tone: 'is-ink' }))) + '</section>';
     return heading + '<div class="page-stack">' + kpis + '<div class="grid-2">' + trend + dist + '</div>' + recent + '</div>';
   }
   // Student
@@ -4184,7 +4185,7 @@ function activityPage(role) {
     kpiCard('Replays started', started, 'label', termSessions().length + ' replays available', 'play') +
     kpiCard('Context notes on record', explained, 'label', 'Explanations stay on the record', 'message') +
   '</div>';
-  const left = '<section class="card"><div class="card-head"><div><h2 class="card-title">Your timeline</h2><p class="small secondary">All times show Asia/Manila</p></div></div>' + (items.length ? timelineHTML(items.slice(0, 8)) : '<div class="empty-state">' + icon('activity') + '<h3 class="card-title">No activity yet</h3><p>Save a draft, submit writing or add context and it will appear here.</p></div>') + '</section>';
+  const left = '<section class="card"><div class="card-head"><div><h2 class="card-title">Your timeline</h2><p class="small secondary">All times use Philippine time</p></div></div>' + (items.length ? timelineHTML(items.slice(0, 8)) : '<div class="empty-state">' + icon('activity') + '<h3 class="card-title">No activity yet</h3><p>Save a draft, submit writing or add context and it will appear here.</p></div>') + '</section>';
   const right = '<div class="section-stack"><section class="card"><div class="card-head"><div><h2 class="card-title">Replay progress</h2><p class="small secondary">Saved only while replay saving is on</p></div></div>' +
     termSessions().map(s => { const idx = savedReplayStep(s.id); const pct = replayProgressPct(s, idx); return '<div class="dist-row"><div class="progress-row"><span>' + esc(s.title) + '</span><span class="small secondary">' + (idx >= 0 ? 'Step ' + (idx + 1) + ' of ' + s.steps.length : 'Not started') + '</span></div><div class="progress" role="progressbar" aria-label="Replay progress for ' + esc(s.title) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-valuetext="' + (idx >= 0 ? 'Step ' + (idx + 1) + ' of ' + s.steps.length : 'Not started') + '"><span style="width:' + pct + '%"></span></div></div>'; }).join('') +
     '<div class="btn-row mt-4"><a class="btn btn-secondary btn-sm" href="#/replay">Open Replay Library</a></div></section>' +
@@ -4209,7 +4210,7 @@ function academicTermsCardHTML() {
       (st !== 'Past' ? '<button type="button" class="btn btn-secondary btn-sm" data-action="term-close-ask" data-id="' + esc(t.id) + '">Close term</button>' : '') +
       '</div></div>';
   }).join('');
-  return '<section class="card" aria-labelledby="terms-heading"><div class="card-head"><div><h2 class="card-title" id="terms-heading">Academic terms</h2><p class="small secondary">The current term comes from today\'s date in Asia/Manila, unless an administrator sets it.</p></div><button type="button" class="btn btn-primary btn-sm" data-action="term-new">' + icon('plus', 'icon-sm') + 'Create term</button></div>' +
+  return '<section class="card" aria-labelledby="terms-heading"><div class="card-head"><div><h2 class="card-title" id="terms-heading">Academic terms</h2><p class="small secondary">The current term comes from today\'s date in Philippine time, unless an administrator sets it.</p></div><button type="button" class="btn btn-primary btn-sm" data-action="term-new">' + icon('plus', 'icon-sm') + 'Create term</button></div>' +
     '<div class="list-rows">' + (rows || '<p class="secondary">No terms yet.</p>') + '</div></section>';
 }
 function settingsPage() {
@@ -4486,7 +4487,7 @@ function setupAuditFilters() {
     list.innerHTML = auditTableHTML();
     enhanceTables(list);
     const shown = filteredAudit().length, total = termAudit().length;
-    const count = $('#audit-count'); if (count) count.textContent = 'Showing ' + shown + ' of ' + total + ' ' + plural(total, 'event') + '. Times show Asia/Manila.';
+    const count = $('#audit-count'); if (count) count.textContent = 'Showing ' + shown + ' of ' + total + ' ' + plural(total, 'event') + '. Times use Philippine time.';
     const clear = $('#audit-clear'); if (clear) clear.hidden = !(ui.audit.q || ui.audit.role !== 'all' || ui.audit.category !== 'all');
     const exp = $('#audit-export'), note = $('#audit-export-note');
     if (exp) exp.disabled = shown === 0;
@@ -5251,9 +5252,9 @@ Object.assign(actions, {
   'export-audit': () => {
     const rows = filteredAudit();
     if (!rows.length) { showToast('No audit events match these filters. Clear the filters to export.', { tone: 'info' }); return; }
-    const csv = [['Event ID', 'Time (Asia/Manila)', 'Academic year', 'Semester', 'Actor', 'Role', 'Action area', 'Action', 'Target', 'Details']].concat(rows.map(e => {
+    const csv = [['Event ID', 'Time', 'Academic year', 'Semester', 'Actor', 'Role', 'Action area', 'Action', 'Target', 'Details']].concat(rows.map(e => {
       const t = termById(e.termId) || selectedTerm();
-      return [e.id, fmtDateTime(e.at) + ' Asia/Manila', t ? t.academicYear : '', t ? t.semester : '', e.actor, e.role, e.category, e.action, e.target, e.detail];
+      return [e.id, fmtDateTime(e.at), t ? t.academicYear : '', t ? t.semester : '', e.actor, e.role, e.category, e.action, e.target, e.detail];
     }));
     downloadFile('provenance-audit-log.csv', toCSV(csv), 'text/csv;charset=utf-8');
     showToast('Audit CSV exported.');
@@ -5261,7 +5262,7 @@ Object.assign(actions, {
   'export-reports': () => {
     const rows = assignmentsForCurrentUser().slice().sort((a, b) => new Date(a.dueAt) - new Date(b.dueAt));
     const myCases = casesForCurrentRole();
-    const csv = [['Assignment', 'Type', 'Course', 'Section', 'Academic year', 'Semester', 'Due (Asia/Manila)', 'Submitted', 'Roster', 'Advisory cases', 'Follow-up required']].concat(rows.map(a => {
+    const csv = [['Assignment', 'Type', 'Course', 'Section', 'Academic year', 'Semester', 'Due', 'Submitted', 'Roster', 'Advisory cases', 'Follow-up required']].concat(rows.map(a => {
       const c = getCourse(a.courseId);
       const t = termById(a.termId) || selectedTerm();
       return [a.title, a.type || 'Essay', c ? c.code : '', c ? courseSection(c) : '', t ? t.academicYear : '', t ? t.semester : '', fmtDue(a.dueAt), (a.submissions || []).length, c ? (c.roster || []).length : 0, state.cases.filter(x => x.assignmentId === a.id).length, myCases.filter(x => x.assignmentId === a.id && x.state === 'Follow-up required').length];
@@ -5403,7 +5404,7 @@ function openMonitorDetailsDialog(assignmentId) {
     body: '<div class="subheading">' + monitorChip(!!a.monitor) + flowStatusChip(assignmentStaffStatus(a)) + '</div>' +
       '<p class="secondary mt-3">' + (a.monitor ? 'Advisory monitoring is on for this assignment. The writing workspace calculates an advisory signal from counts and timing only.' : 'Advisory monitoring is off for this assignment. The workspace still counts words, but no advisory signal is calculated.') + '</p>' +
       '<hr class="divider-line"><div class="grid-2">' +
-      '<div><h3 class="card-title">What is recorded</h3><ul class="list-plain mt-2"><li>' + icon('check', 'icon-sm') + '<span>Word count when a draft is saved.</span></li><li>' + icon('check', 'icon-sm') + '<span>Time of the save, shown in Asia/Manila.</span></li><li>' + icon('check', 'icon-sm') + '<span>Counts of pasted words, copy events, deletions and active typing time.</span></li></ul></div>' +
+      '<div><h3 class="card-title">What is recorded</h3><ul class="list-plain mt-2"><li>' + icon('check', 'icon-sm') + '<span>Word count when a draft is saved.</span></li><li>' + icon('check', 'icon-sm') + '<span>Time of the save, in Philippine time.</span></li><li>' + icon('check', 'icon-sm') + '<span>Counts of pasted words, copy events, deletions and active typing time.</span></li></ul></div>' +
       '<div><h3 class="card-title">What is not recorded</h3><ul class="list-plain mt-2"><li>' + icon('lock', 'icon-sm') + '<span>Typed, pasted or copied text in browser storage.</span></li><li>' + icon('lock', 'icon-sm') + '<span>Keystrokes, cursor movement or time spent away from the page.</span></li><li>' + icon('lock', 'icon-sm') + '<span>Grades. The signal never changes a grade.</span></li></ul></div></div>' +
       '<div class="banner banner-neutral mt-4">' + icon('info') + '<p>The signal is advisory. It is not a detector and not evidence of misconduct. A person reviews it, and the student can respond.</p></div>',
     footer: closeFooter()
@@ -5505,7 +5506,7 @@ function openAssignmentDialog(id) {
     }
   } else {
     const subs = a.submissions || [];
-    submissionsHTML = subs.length ? '<div class="table-wrap mt-2" tabindex="0" role="region" aria-label="Submissions for this assignment"><table class="data-table"><thead><tr><th scope="col">Student</th><th scope="col">Submitted (Asia/Manila)</th><th scope="col">Words</th><th scope="col">Review</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody>' +
+    submissionsHTML = subs.length ? '<div class="table-wrap mt-2" tabindex="0" role="region" aria-label="Submissions for this assignment"><table class="data-table"><thead><tr><th scope="col">Student</th><th scope="col">Submitted</th><th scope="col">Words</th><th scope="col">Review</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody>' +
       subs.map(s => {
         const st = getUser(s.studentId); const sc = s.caseId ? getCase(s.caseId) : null;
         return '<tr><td class="cell-main">' + esc(st ? st.name : 'Student') + '</td><td class="cell-nowrap">' + esc(fmtDateTime(s.submittedAt)) + '</td><td>' + s.words + '</td><td>' + (sc ? reviewChip(sc.state) : chip('No review yet', 'chip-neutral')) + '</td><td><div class="cell-actions">' + (sc && casesForCurrentRole().some(x => x.id === sc.id) ? '<button type="button" class="btn btn-secondary btn-sm" data-action="assignment-case" data-case="' + esc(sc.id) + '">Open case</button>' : '') + '</div></td></tr>';
@@ -5549,7 +5550,7 @@ function openAssignmentForm(id) {
         selectField({ name: 'courseId', label: 'Course', required: true, value: selectedCourse, options: myCourses.map(c => ({ value: c.id, label: c.code + ' · ' + c.title + ' · ' + courseSection(c) })) }) +
         selectField({ name: 'type', label: 'Assignment type', required: true, value: typeValue, options: [{ value: 'Essay', label: 'Essay' }, { value: 'Coding', label: 'Coding' }, { value: 'Other', label: 'Other' }], help: 'Students open the matching workspace from My assignments.' }) +
       '</div>' +
-      inputField({ name: 'dueAt', label: 'Due date and time (Asia/Manila)', type: 'datetime-local', required: true, value: defaultDue, help: 'Deadlines show Asia/Manila. Required.' }) +
+      inputField({ name: 'dueAt', label: 'Due date and time', type: 'datetime-local', required: true, value: defaultDue, help: 'Deadlines use Philippine time. Required.' }) +
       inputField({ name: 'instructions', label: 'Instructions', type: 'textarea', required: true, value: editing ? a.instructions : '', rows: 4, placeholder: 'Tell students what to do and what to bring.' }) +
       '<div class="field"><label class="switch"><input type="checkbox" role="switch" name="monitor" id="f-monitor"' + (monitorOn ? ' checked' : '') + '><span class="switch-track" aria-hidden="true"></span><span class="switch-text"><span class="label">Advisory monitoring on</span><span class="small secondary">On by default for new assignments. The signal is advisory.</span></span></label></div>' +
     '</div></form>';
@@ -5565,7 +5566,7 @@ function openAssignmentForm(id) {
         const errors = {};
         if (!form.elements.title.value.trim()) errors.title = 'Add an assignment title so students know what the work is.';
         if (!form.elements.instructions.value.trim()) errors.instructions = 'Add instructions so students know what to do.';
-        if (!form.elements.dueAt.value) errors.dueAt = 'Choose a due date and time in Asia/Manila.';
+        if (!form.elements.dueAt.value) errors.dueAt = 'Choose a due date and time.';
         if (!form.elements.courseId.value) errors.courseId = 'Choose a course for this assignment.';
         return errors;
       }, () => {
@@ -5608,10 +5609,10 @@ function openCaseDialog(caseId) {
       '<section class="notice-card"><div class="card-head"><div><h3 class="card-title">Advisory signal</h3><p class="small secondary">Advisory only. Not a detector. Not evidence of misconduct.</p></div><a class="text-link small" href="#" data-action="open-how-signals">How this works</a></div>' +
         '<div class="signal-score-row"><div class="signal-score"><span class="kpi-value">' + c.score + '</span><span class="secondary">/ 100</span></div>' + bandChip(c.score) + '</div>' +
         '<ul class="signal-reasons">' + c.reasons.map(r => '<li>' + icon('info', 'icon-sm') + '<span>' + esc(r) + '</span></li>').join('') + '</ul></section>' +
-      '<section class="notice-card"><div class="card-head"><h3 class="card-title">Drafting events</h3></div>' + timelineHTML((c.events || []).slice().reverse().map(e => ({ title: e.text, meta: fmtShort(e.at) + ' · Asia/Manila', tone: '' }))) + '</section>' +
+      '<section class="notice-card"><div class="card-head"><h3 class="card-title">Drafting events</h3></div>' + timelineHTML((c.events || []).slice().reverse().map(e => ({ title: e.text, meta: fmtShort(e.at), tone: '' }))) + '</section>' +
     '</div>' +
     '<section class="notice-card mt-4"><div class="card-head"><h3 class="card-title">Student explanation</h3>' + (c.explanation ? chip('On the record', 'chip-neutral', 'info') : chip('Not added yet', 'chip-neutral')) + '</div>' +
-      (c.explanation ? '<p class="measure">' + esc(c.explanation.text) + '</p><p class="small secondary mt-2">Added ' + esc(fmtShort(c.explanation.at)) + ' · Asia/Manila</p>' : '<p class="secondary measure">The student has not added context yet. You can still record a decision, or wait for the student to respond.</p>') +
+      (c.explanation ? '<p class="measure">' + esc(c.explanation.text) + '</p><p class="small secondary mt-2">Added ' + esc(fmtShort(c.explanation.at)) + '</p>' : '<p class="secondary measure">The student has not added context yet. You can still record a decision, or wait for the student to respond.</p>') +
     '</section>' +
     '<form id="' + formId + '" class="mt-4" novalidate>' + errorSummaryHTML() +
       '<fieldset class="fieldset"><legend class="field-label">Review decision' + reqMark(true) + '</legend>' +
@@ -5928,14 +5929,14 @@ function openAuditEventDialog(id) {
   if (!e) return;
   const body = '<dl class="detail-list">' +
     '<div><dt>Event ID</dt><dd class="mono">' + esc(e.id) + '</dd></div>' +
-    '<div><dt>Time (Asia/Manila)</dt><dd>' + esc(fmtDue(e.at)) + '</dd></div>' +
+    '<div><dt>Time</dt><dd>' + esc(fmtDue(e.at)) + '</dd></div>' +
     '<div><dt>Actor</dt><dd>' + esc(e.actor) + ' · ' + esc(e.role) + '</dd></div>' +
     '<div><dt>Action area</dt><dd>' + esc(e.category) + '</dd></div>' +
     '<div><dt>Action</dt><dd>' + esc(e.action) + '</dd></div>' +
     '<div><dt>Target</dt><dd>' + esc(e.target) + '</dd></div>' +
     '<div><dt>Details</dt><dd>' + esc(e.detail) + '</dd></div>' +
     '</dl><p class="small secondary mt-4">Exporting the audit CSV does not create another audit entry.</p>';
-  openDialog({ id: 'audit-event', size: 'default', title: 'Audit event', subtitle: e.id + ' · ' + fmtDateTime(e.at) + ' (Asia/Manila)', body: body, footer: closeFooter() });
+  openDialog({ id: 'audit-event', size: 'default', title: 'Audit event', subtitle: e.id + ' · ' + fmtDateTime(e.at), body: body, footer: closeFooter() });
 }
 function openCheckpointsDialog(id) {
   const s = getReplay(id);
@@ -5944,7 +5945,7 @@ function openCheckpointsDialog(id) {
   const body = '<div class="subheading">' + chip(s.duration, 'chip-neutral', 'clock') + chip(s.steps.length + ' ' + plural(s.steps.length, 'step'), 'chip-neutral', 'flag') + '</div>' +
     '<p class="secondary mt-3 measure">' + esc(s.summary) + '</p>' +
     '<div class="timeline mt-4">' + s.steps.map((st, i) => '<div class="timeline-item"><span class="timeline-dot" aria-hidden="true"></span><p class="cell-main">' + (i + 1) + '. ' + esc(st.title) + '</p><p class="small secondary">' + esc(st.type) + ' · ' + esc(st.note) + '</p>' + codeViewHTML(st.code) + '</div>').join('') + '</div>';
-  openDialog({ id: 'session-checkpoints', size: 'wide', title: s.title, subtitle: (c ? c.code + ' · ' : '') + 'Recorded ' + fmtDateTime(s.recordedAt) + ' (Asia/Manila)', body: body, footer: closeFooter() });
+  openDialog({ id: 'session-checkpoints', size: 'wide', title: s.title, subtitle: (c ? c.code + ' · ' : '') + 'Recorded ' + fmtDateTime(s.recordedAt), body: body, footer: closeFooter() });
 }
 function finishRecording() {
   const rec = state.recording;
@@ -6093,7 +6094,7 @@ function openSubmissionDialog(assignmentId, studentId) {
     '<div><dt>Student</dt><dd>' + esc(st ? st.name : 'Student') + '</dd></div>' +
     '<div><dt>Assignment</dt><dd>' + esc(a.title) + '</dd></div>' +
     '<div><dt>Course</dt><dd>' + esc(c ? c.code + ' · ' + c.title : '') + '</dd></div>' +
-    '<div><dt>Submitted (Asia/Manila)</dt><dd>' + esc(fmtDue(sub.submittedAt)) + '</dd></div>' +
+    '<div><dt>Submitted</dt><dd>' + esc(fmtDue(sub.submittedAt)) + '</dd></div>' +
     '<div><dt>Word count</dt><dd>' + sub.words + ' ' + plural(sub.words, 'word') + '</dd></div>' +
     '<div><dt>Review case</dt><dd>' + (sc ? '<div class="subheading">' + bandChip(sc.score) + reviewChip(sc.state) + '</div><p class="small secondary mt-2">' + esc(sc.score) + ' / 100 · Advisory only. Not a detector. Not evidence of misconduct.</p>' : 'No review case opened.') + '</dd></div>' +
     '</dl><p class="small secondary mt-4">The submitted text is not stored. Only the word count and submission time are shown.</p>';
@@ -6194,7 +6195,7 @@ function openTermForm(termId) {
       inputField({ name: 'academicYear', label: 'Academic year', required: true, value: editing ? t.academicYear : '2026–2027', placeholder: 'For example 2026–2027' }) +
       '<div class="field"><label for="f-semester">Semester' + reqMark(true) + '</label><input class="input" id="f-semester" name="semester" type="text" list="semester-options" value="' + esc(editing ? t.semester : '1st semester') + '" placeholder="For example 1st semester" required><datalist id="semester-options">' + SEMESTER_OPTIONS.map(s => '<option value="' + esc(s) + '"></option>').join('') + '</datalist><p class="small help" id="help-semester">Choose a seeded semester or type a new one.</p>' + fieldErrorHTML('semester') + '</div>' +
       '<div class="form-row">' +
-        inputField({ name: 'startDate', label: 'Start date', type: 'date', required: true, value: editing ? t.startDate : manilaTodayStr(0), help: 'Dates use Asia/Manila.' }) +
+        inputField({ name: 'startDate', label: 'Start date', type: 'date', required: true, value: editing ? t.startDate : manilaTodayStr(0), help: 'Dates use Philippine time.' }) +
         inputField({ name: 'endDate', label: 'End date', type: 'date', required: true, value: editing ? t.endDate : manilaTodayStr(120) }) +
       '</div>' +
     '</div></form>';
@@ -6246,7 +6247,7 @@ function askCloseTerm(el) {
   if (!t) return;
   openConfirm({
     title: 'Close this term?',
-    message: 'Close ' + termLabel(t) + '? Its end date becomes yesterday in Asia/Manila, so its records become past and read-only. You can edit the dates later.',
+    message: 'Close ' + termLabel(t) + '? Its end date becomes yesterday in Philippine time, so its records become past and read-only. You can edit the dates later.',
     confirmLabel: 'Close term', cancelLabel: 'Keep term open', danger: true,
     onConfirm: () => {
       t.endDate = manilaTodayStr(-1);

@@ -238,7 +238,7 @@ function setupAuditFilters() {
     list.innerHTML = auditTableHTML();
     enhanceTables(list);
     const shown = filteredAudit().length, total = termAudit().length;
-    const count = $('#audit-count'); if (count) count.textContent = 'Showing ' + shown + ' of ' + total + ' ' + plural(total, 'event') + '. Times show Asia/Manila.';
+    const count = $('#audit-count'); if (count) count.textContent = 'Showing ' + shown + ' of ' + total + ' ' + plural(total, 'event') + '. Times use Philippine time.';
     const clear = $('#audit-clear'); if (clear) clear.hidden = !(ui.audit.q || ui.audit.role !== 'all' || ui.audit.category !== 'all');
     const exp = $('#audit-export'), note = $('#audit-export-note');
     if (exp) exp.disabled = shown === 0;
@@ -1003,9 +1003,9 @@ Object.assign(actions, {
   'export-audit': () => {
     const rows = filteredAudit();
     if (!rows.length) { showToast('No audit events match these filters. Clear the filters to export.', { tone: 'info' }); return; }
-    const csv = [['Event ID', 'Time (Asia/Manila)', 'Academic year', 'Semester', 'Actor', 'Role', 'Action area', 'Action', 'Target', 'Details']].concat(rows.map(e => {
+    const csv = [['Event ID', 'Time', 'Academic year', 'Semester', 'Actor', 'Role', 'Action area', 'Action', 'Target', 'Details']].concat(rows.map(e => {
       const t = termById(e.termId) || selectedTerm();
-      return [e.id, fmtDateTime(e.at) + ' Asia/Manila', t ? t.academicYear : '', t ? t.semester : '', e.actor, e.role, e.category, e.action, e.target, e.detail];
+      return [e.id, fmtDateTime(e.at), t ? t.academicYear : '', t ? t.semester : '', e.actor, e.role, e.category, e.action, e.target, e.detail];
     }));
     downloadFile('provenance-audit-log.csv', toCSV(csv), 'text/csv;charset=utf-8');
     showToast('Audit CSV exported.');
@@ -1013,7 +1013,7 @@ Object.assign(actions, {
   'export-reports': () => {
     const rows = assignmentsForCurrentUser().slice().sort((a, b) => new Date(a.dueAt) - new Date(b.dueAt));
     const myCases = casesForCurrentRole();
-    const csv = [['Assignment', 'Type', 'Course', 'Section', 'Academic year', 'Semester', 'Due (Asia/Manila)', 'Submitted', 'Roster', 'Advisory cases', 'Follow-up required']].concat(rows.map(a => {
+    const csv = [['Assignment', 'Type', 'Course', 'Section', 'Academic year', 'Semester', 'Due', 'Submitted', 'Roster', 'Advisory cases', 'Follow-up required']].concat(rows.map(a => {
       const c = getCourse(a.courseId);
       const t = termById(a.termId) || selectedTerm();
       return [a.title, a.type || 'Essay', c ? c.code : '', c ? courseSection(c) : '', t ? t.academicYear : '', t ? t.semester : '', fmtDue(a.dueAt), (a.submissions || []).length, c ? (c.roster || []).length : 0, state.cases.filter(x => x.assignmentId === a.id).length, myCases.filter(x => x.assignmentId === a.id && x.state === 'Follow-up required').length];

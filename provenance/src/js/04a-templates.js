@@ -176,7 +176,7 @@ function overviewPage(role) {
     '<div class="card kpi-card"><span class="label kpi-label">' + icon('activity', 'icon-sm') + 'Advisory signal</span><span>' + chip(band.label, band.cls, band.icon) + '</span><span class="small">Advisory · ' + sig.score + ' / 100</span></div>' +
   '</div>';
   const work = due.slice(0, 4);
-  const left = '<section class="card"><div class="card-head"><div><h2 class="card-title">Upcoming work</h2><p class="small secondary">Deadlines show Asia/Manila time.</p></div><a class="text-link small" href="#/assignments">Open My assignments</a></div>' +
+  const left = '<section class="card"><div class="card-head"><div><h2 class="card-title">Upcoming work</h2><p class="small secondary">Deadlines use Philippine time.</p></div><a class="text-link small" href="#/assignments">Open My assignments</a></div>' +
     (work.length ? '<div class="list-rows">' + work.map(a => { const c = getCourse(a.courseId); return '<div class="list-row"><div class="row-main"><p class="cell-main">' + esc(a.title) + '</p><p class="small secondary">' + esc(c ? c.code : '') + ' · Due ' + esc(fmtDue(a.dueAt)) + '</p></div><div class="row-side">' + flowStatusChip(assignmentStatusFor(a, uid)) + '<button type="button" class="btn btn-secondary btn-sm" data-action="open-assignment" data-id="' + esc(a.id) + '">View assignment</button></div></div>'; }).join('') + '</div>' : '<div class="empty-state">' + icon('calendar') + '<h3 class="card-title">No open assignments</h3><p>New work will appear here when your instructor publishes it.</p></div>') +
   '</section>';
   return heading + '<div class="page-stack">' + kpis + left + '</div>';
@@ -284,7 +284,7 @@ function coursePostsHTML(c) {
     return '<div class="empty-state">' + icon('message') + '<h3 class="card-title">No posts yet</h3><p>Announcements from the instructor will appear here.</p></div>';
   }
   return '<p class="small secondary course-panel-intro">' + posts.length + ' ' + plural(posts.length, 'post') + ' in this course. Newest first.</p>' +
-    '<div class="list-rows mt-3">' + posts.map(p => '<div class="list-row course-post"><div class="row-main"><p class="cell-main">' + esc(p.text) + '</p><p class="small secondary">' + esc(inst ? inst.name : 'Instructor') + ' · ' + esc(fmtShort(p.at)) + ' · Asia/Manila</p></div></div>').join('') + '</div>';
+    '<div class="list-rows mt-3">' + posts.map(p => '<div class="list-row course-post"><div class="row-main"><p class="cell-main">' + esc(p.text) + '</p><p class="small secondary">' + esc(inst ? inst.name : 'Instructor') + ' · ' + esc(fmtShort(p.at)) + '</p></div></div>').join('') + '</div>';
 }
 function courseAssignmentRowHTML(a, c, role, uid) {
   const st = role === 'Student' ? assignmentStatusFor(a, uid) : assignmentStaffStatus(a);
@@ -390,7 +390,7 @@ function studentsListHTML() {
 function assignmentsPage(role) {
   const isStudent = role === 'Student';
   const title = isStudent ? 'My assignments' : 'Assignments';
-  const desc = isStudent ? 'Assignments from your courses, sorted into upcoming work by due date, past due work and completed work. All times show Asia/Manila.' : 'Set work and due dates, switch advisory monitoring on or off, and open each assignment.';
+  const desc = isStudent ? 'Assignments from your courses, sorted into upcoming work by due date, past due work and completed work. All times use Philippine time.' : 'Set work and due dates, switch advisory monitoring on or off, and open each assignment.';
   const actions = isStudent
     ? ''
     : '<button type="button" class="btn btn-primary" data-action="assignment-new">' + icon('plus', 'icon-sm') + 'Create assignment</button>';
@@ -543,7 +543,7 @@ function assignmentTableHTML(listArg) {
     return '<div class="empty-state">' + icon('file-text') + '<h2 class="card-title">No assignments match these filters.</h2><p>Clear the search or choose another course to see more work.</p><button type="button" class="btn btn-secondary" data-action="assignment-clear-filters">Clear filters</button></div>';
   }
   return '<div class="table-wrap" tabindex="0" role="region" aria-label="Assignments table">' +
-    '<table class="data-table"><thead><tr><th scope="col">Assignment</th><th scope="col">Type</th><th scope="col">Course</th><th scope="col">Section</th><th scope="col">Due (Asia/Manila)</th><th scope="col">Status</th><th scope="col">Advisory monitoring</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody>' +
+    '<table class="data-table"><thead><tr><th scope="col">Assignment</th><th scope="col">Type</th><th scope="col">Course</th><th scope="col">Section</th><th scope="col">Due</th><th scope="col">Status</th><th scope="col">Advisory monitoring</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody>' +
     list.map(a => {
       const c = getCourse(a.courseId);
       const status = role === 'Student' ? assignmentStatusFor(a, uid) : assignmentStaffStatus(a);

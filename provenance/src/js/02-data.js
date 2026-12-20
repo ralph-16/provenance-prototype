@@ -488,7 +488,7 @@ function notificationItems() {
   if (role === 'Student') return keep([
     { id: 'st1', termId: 't1', text: 'A new replay is ready: Debugging a citation parser.', meta: 'DIG 140 · 2 days ago', page: '/replay', replayId: 'rs103' },
     { id: 'st2', termId: 't1', text: 'Your context note is waiting on IN-2040.', meta: 'LIT 305 · Needs context', page: '/assignments/a2', assignmentId: 'a2' },
-    { id: 'st3', termId: 't1', text: 'The critical reading essay is due in 4 days.', meta: 'LIT 201 · Asia/Manila', page: '/assignments' }
+    { id: 'st3', termId: 't1', text: 'The critical reading essay is due in 4 days.', meta: 'LIT 201', page: '/assignments' }
   ]);
   return [];
 }

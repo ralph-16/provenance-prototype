@@ -645,7 +645,7 @@ Every list uses the same filter pattern: a search box and one or more dropdowns,
 - **Errors say what happened and how to fix it.** No apology, no "Oops." Good: "Add at least 40 words to submit." Avoid: "Something went wrong."
 - **Empty states invite action.** Say what will appear here and how to start it.
 - **Qualify automated results.** Use "advisory," "simulated," "not a detector," "not evidence of misconduct."
-- **Show time zones.** Times read "Asia/Manila" where the deadline matters.
+- **Show time zones.** Times use Philippine time. Do not show the "Asia/Manila" label in the interface.
 - **Active voice, short sentences, sentence case.**
 
 | Instead of | Use |
