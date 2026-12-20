@@ -83,6 +83,16 @@ function writingExplanationHTML(uid, assignmentId) {
   }
   return html;
 }
+function assignmentReturnPath() {
+  return ui.assignmentReturn && ui.assignmentReturn.indexOf('/courses/') === 0 ? ui.assignmentReturn : '/assignments';
+}
+function assignmentBackHTML() {
+  const path = assignmentReturnPath();
+  const courseId = path !== '/assignments' ? decodeURIComponent(path.split('/')[2] || '') : '';
+  const course = courseId ? getCourse(courseId) : null;
+  const label = course ? 'Back to ' + (course.code || 'course') : (path !== '/assignments' ? 'Back to course' : 'Back to My assignments');
+  return '<a class="btn btn-secondary" href="#' + esc(path) + '">' + esc(label) + '</a>';
+}
 function assignmentWorkspaceMissing() {
   return pageHeading('Assignment', 'This assignment is not available for your role or term.', '<a class="btn btn-secondary" href="#/assignments">Back to My assignments</a>', 'assignment-missing-title') +
     '<div class="card system-card">' + icon('alert-circle') + '<h2 class="section-title">Assignment not found</h2><p>The assignment may belong to another term, or it is not part of your courses.</p><a class="btn btn-secondary" href="#/assignments">Go back to My assignments</a></div>';
@@ -109,8 +119,8 @@ function writingPage(role, opts) {
   const sig = computeSignal(draft);
   const latest = draft.timeline && draft.timeline.length ? draft.timeline[draft.timeline.length - 1] : null;
   const heading = isOther
-    ? pageHeading('Assignment', 'Read the details and submit your work. Your text stays in page memory.', '<a class="btn btn-secondary" href="#/assignments">Back to My assignments</a>', 'writing-page-title')
-    : pageHeading('Writing workspace', 'Draft, save, preview and submit your writing.', o.assignmentId ? '<a class="btn btn-secondary" href="#/assignments">Back to My assignments</a>' : '', 'writing-page-title');
+    ? pageHeading('Assignment', 'Read the details and submit your work. Your text stays in page memory.', o.assignmentId ? assignmentBackHTML() : '', 'writing-page-title')
+    : pageHeading('Writing workspace', 'Draft, save, preview and submit your writing.', o.assignmentId ? assignmentBackHTML() : '', 'writing-page-title');
   const topBanner = '<div class="banner banner-neutral">' + icon('shield') + '<p>Your writing stays in page memory. Typed, pasted and copied text is never written to browser storage. <strong>Save draft</strong> records only a word count and a time.</p></div>';
   const toolbarBtn = (cmd, iconName, label) => '<button type="button" class="icon-btn" data-action="writing-format" data-cmd="' + cmd + '" aria-label="' + label + '">' + icon(iconName, 'icon-sm') + '</button>';
   const main = '<div class="writing-main">' +

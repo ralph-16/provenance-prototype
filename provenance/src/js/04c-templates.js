@@ -32,7 +32,7 @@ function codingPage(withBack) {
   const tab = ui.lab.tab || 'Output';
   const workspace = ui.lab.workspace === 'files' ? 'files' : 'editor';
   const output = tab === 'Output' ? p.output : (tab === 'Terminal' ? 'No commands typed. Use Run project to run the project.' : 'No problems found.');
-  const heading = pageHeading('Coding lab', 'Open a small project, read the code, run the project and compare the desktop and phone previews.', withBack ? '<a class="btn btn-secondary" href="#/assignments">Back to My assignments</a>' : '', 'coding-title');
+  const heading = pageHeading('Coding lab', 'Open a small project, read the code, run the project and compare the desktop and phone previews.', withBack ? assignmentBackHTML() : '', 'coding-title');
   const rail = '<aside class="lab-rail">' +
     '<section class="card"><div class="field"><label for="lab-project">Project</label><select class="select" id="lab-project">' + state.projects.map(x => '<option value="' + esc(x.id) + '"' + (x.id === p.id ? ' selected' : '') + '>' + esc(x.name) + '</option>').join('') + '</select></div>' +
       '<div class="card-head mt-4"><h2 class="card-title">Files</h2><span class="small secondary">' + esc(p.courseCode) + '</span></div>' +

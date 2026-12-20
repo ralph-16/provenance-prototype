@@ -263,13 +263,17 @@ function courseDetailPage(courseId, tab) {
   const panels = { posts: coursePostsHTML(c), assignments: courseAssignmentsHTML(c, assignments, sessions), members: courseMembersHTML(inst, roster) };
   const panel = '<div class="course-panel" id="course-panel-' + active + '" role="tabpanel" aria-labelledby="course-tab-' + active + '" tabindex="0">' + panels[active] + '</div>';
   const actions = canEdit ? '<button type="button" class="btn btn-primary" data-action="course-edit" data-id="' + esc(c.id) + '">Edit course</button>' : '';
-  const desc = '<span class="label secondary">' + esc(c.code + ' · ' + sec) + '</span><span class="course-heading-desc">' + esc(c.description) + '</span>';
+  const termTxt = termLabel(termById(c.termId)) || c.term || '';
+  const metaBits = [];
+  if (termTxt) metaBits.push(icon('calendar', 'icon-sm') + esc(termTxt));
+  metaBits.push(icon('user', 'icon-sm') + esc(inst ? inst.name : 'Unassigned'));
+  metaBits.push(icon('users', 'icon-sm') + roster.length + ' ' + plural(roster.length, 'student'));
+  const desc = '<span class="label secondary">' + esc(c.code + ' · ' + sec) + '</span><span class="course-heading-desc">' + esc(c.description) + '</span>' +
+    '<span class="course-heading-meta">' + metaBits.map(x => '<span class="small">' + x + '</span>').join('') + '</span>';
   const backLabel = role === 'Administrator' ? 'Back to Courses' : 'Back to My courses';
   return '<div class="page-stack">' +
     '<a class="text-link small course-back" href="#/courses">' + icon('arrow-left', 'icon-sm') + '<span>' + backLabel + '</span></a>' +
     pageHeading(c.title, desc, actions, 'course-title') +
-    '<div class="card-pad card course-meta">' + chip(c.code, 'chip-outline') + chip(sec, 'chip-outline') + chip(c.term, 'chip-neutral') +
-      chip(inst ? inst.name : 'Unassigned', 'chip-neutral', 'user') + chip(roster.length + ' ' + plural(roster.length, 'student'), 'chip-neutral', 'users') + '</div>' +
     '<section class="card"><div class="card-pad">' + tabList + panel + '</div></section>' +
     '</div>';
 }
@@ -282,17 +286,32 @@ function coursePostsHTML(c) {
   return '<p class="small secondary course-panel-intro">' + posts.length + ' ' + plural(posts.length, 'post') + ' in this course. Newest first.</p>' +
     '<div class="list-rows mt-3">' + posts.map(p => '<div class="list-row course-post"><div class="row-main"><p class="cell-main">' + esc(p.text) + '</p><p class="small secondary">' + esc(inst ? inst.name : 'Instructor') + ' · ' + esc(fmtShort(p.at)) + ' · Asia/Manila</p></div></div>').join('') + '</div>';
 }
+function courseAssignmentRowHTML(a, c, role, uid) {
+  const st = role === 'Student' ? assignmentStatusFor(a, uid) : assignmentStaffStatus(a);
+  return '<div class="list-row"><div class="row-main"><p class="cell-main">' + esc(a.title) + '</p><p class="small secondary">Due ' + esc(fmtDue(a.dueAt)) + ' · ' + monitorChip(!!a.monitor) + '</p></div><div class="row-side">' + flowStatusChip(st) + (role !== 'Administrator' ? '<button type="button" class="btn btn-secondary btn-sm" data-action="open-assignment" data-id="' + esc(a.id) + '" data-from="course" data-course="' + esc(c.id) + '">View assignment</button>' : '') + '</div></div>';
+}
+function courseAssignmentGroupHTML(label, items, c, role, uid) {
+  return '<section class="assignment-group" aria-label="' + esc(label) + ' assignments">' +
+    '<div class="assignment-group-head"><h3 class="assignment-group-title">' + esc(label) + '</h3><span class="small secondary">' + items.length + ' ' + plural(items.length, 'assignment') + '</span></div>' +
+    '<div class="list-rows">' + items.map(a => courseAssignmentRowHTML(a, c, role, uid)).join('') + '</div></section>';
+}
 function courseAssignmentsHTML(c, assignments, sessions) {
   const role = currentRole();
   const isStudent = role === 'Student';
   const uid = state.session.userId;
   let html = '<p class="small secondary course-panel-intro">' + assignments.length + ' ' + plural(assignments.length, 'assignment') + ' in this course.</p>';
-  html += assignments.length
-    ? '<div class="list-rows mt-3">' + assignments.map(a => {
-      const st = isStudent ? assignmentStatusFor(a, uid) : assignmentStaffStatus(a);
-      return '<div class="list-row"><div class="row-main"><p class="cell-main">' + esc(a.title) + '</p><p class="small secondary">Due ' + esc(fmtDue(a.dueAt)) + ' · ' + monitorChip(!!a.monitor) + '</p></div><div class="row-side">' + flowStatusChip(st) + (role !== 'Administrator' ? '<button type="button" class="btn btn-secondary btn-sm" data-action="open-assignment" data-id="' + esc(a.id) + '">View assignment</button>' : '') + '</div></div>';
-    }).join('') + '</div>'
-    : '<div class="empty-state">' + icon('file-text') + '<h3 class="card-title">No assignments yet</h3><p>Work set for this course will appear here.</p></div>';
+  if (assignments.length && isStudent) {
+    html += '<div class="list-rows mt-3">' + assignments.map(a => courseAssignmentRowHTML(a, c, role, uid)).join('') + '</div>';
+  } else if (assignments.length) {
+    const upcoming = assignments.filter(a => assignmentStaffStatus(a) !== 'Closed').sort((a, b) => new Date(a.dueAt) - new Date(b.dueAt));
+    const past = assignments.filter(a => assignmentStaffStatus(a) === 'Closed').sort((a, b) => new Date(b.dueAt) - new Date(a.dueAt));
+    const groups = [];
+    if (upcoming.length) groups.push(courseAssignmentGroupHTML('Upcoming', upcoming, c, role, uid));
+    if (past.length) groups.push(courseAssignmentGroupHTML('Past due', past, c, role, uid));
+    html += '<div class="mt-3">' + groups.join('') + '</div>';
+  } else {
+    html += '<div class="empty-state">' + icon('file-text') + '<h3 class="card-title">No assignments yet</h3><p>Work set for this course will appear here.</p></div>';
+  }
   if (sessions.length) {
     html += '<h2 class="card-title mt-4">Recorded sessions</h2><div class="list-rows mt-3">' + sessions.map(s =>
       '<div class="list-row"><div class="row-main"><p class="cell-main">' + esc(s.title) + '</p><p class="small secondary">' + s.steps.length + ' ' + plural(s.steps.length, 'step') + ' · ' + esc(s.duration) + ' · Recorded ' + esc(fmtDate(s.recordedAt)) + '</p></div><div class="row-side">' +
@@ -371,11 +390,14 @@ function studentsListHTML() {
 function assignmentsPage(role) {
   const isStudent = role === 'Student';
   const title = isStudent ? 'My assignments' : 'Assignments';
-  const desc = isStudent ? 'Assignments from your courses, with due dates in Asia/Manila time and advisory monitoring status.' : 'Set work and due dates, switch advisory monitoring on or off, and open each assignment.';
+  const desc = isStudent ? 'Assignments from your courses, sorted into upcoming work by due date, past due work and completed work. All times show Asia/Manila.' : 'Set work and due dates, switch advisory monitoring on or off, and open each assignment.';
   const actions = isStudent
     ? ''
     : '<button type="button" class="btn btn-primary" data-action="assignment-new">' + icon('plus', 'icon-sm') + 'Create assignment</button>';
   const courses = coursesForCurrentUser();
+  const hasTabs = isStudent || role === 'Instructor';
+  const tabs = assignmentTabsHTML();
+  const tabsHTML = tabs ? '<div class="tabs assignment-tabs" id="assignment-tabs" role="tablist" aria-label="Assignment status">' + tabs + '</div>' : '';
   return pageHeading(title, desc, actions, 'assignments-title') +
     '<div class="page-stack"><div class="card">' +
       '<div class="toolbar" role="search" aria-label="Filter assignments">' +
@@ -384,7 +406,8 @@ function assignmentsPage(role) {
         '<div class="toolbar-actions"><button type="button" class="btn btn-secondary" id="assignment-clear"' + (ui.assignments.q || ui.assignments.course !== 'all' ? '' : ' hidden') + '>Clear filters</button></div>' +
       '</div>' +
       '<p class="small toolbar-meta" id="assignment-count"></p>' +
-      '<div id="assignment-list" style="margin-top:12px">' + assignmentTableHTML() + '</div>' +
+      tabsHTML +
+      '<div id="assignment-list"' + (hasTabs ? '' : ' style="margin-top:12px"') + '>' + assignmentListHTML() + '</div>' +
     '</div></div>';
 }
 function filteredAssignments() {
@@ -395,9 +418,127 @@ function filteredAssignments() {
     return (!q || hay.includes(q)) && (ui.assignments.course === 'all' || a.courseId === ui.assignments.course);
   });
 }
-function assignmentTableHTML() {
+const STUDENT_ASSIGNMENT_TABS = [['upcoming', 'Upcoming'], ['pastdue', 'Past due'], ['completed', 'Completed']];
+function studentAssignmentTabOf(a, uid) {
+  const st = assignmentStatusFor(a, uid);
+  if (st === 'Submitted') return 'completed';
+  if (st === 'Closed') return 'pastdue';
+  return 'upcoming';
+}
+function currentStudentAssignmentTab() {
+  return STUDENT_ASSIGNMENT_TABS.some(t => t[0] === ui.assignments.tab) ? ui.assignments.tab : 'upcoming';
+}
+function studentAssignmentTabLabel(tab) {
+  const t = STUDENT_ASSIGNMENT_TABS.filter(x => x[0] === tab)[0];
+  return t ? t[1] : 'Upcoming';
+}
+function studentAssignmentTabsHTML() {
+  const uid = state.session.userId;
+  const active = currentStudentAssignmentTab();
+  const counts = { upcoming: 0, pastdue: 0, completed: 0 };
+  filteredAssignments().forEach(a => { counts[studentAssignmentTabOf(a, uid)] += 1; });
+  return STUDENT_ASSIGNMENT_TABS.map(t => {
+    const on = t[0] === active;
+    return '<button type="button" class="tab" role="tab" id="assignment-tab-' + t[0] + '" aria-selected="' + (on ? 'true' : 'false') + '" tabindex="' + (on ? '0' : '-1') + '" data-action="assignment-tab" data-tab="' + t[0] + '">' + t[1] + ' (' + counts[t[0]] + ')</button>';
+  }).join('');
+}
+const INSTRUCTOR_ASSIGNMENT_TABS = [['open', 'Open'], ['duesoon', 'Due soon'], ['closed', 'Closed']];
+function instructorAssignmentTabOf(a) {
+  const st = assignmentStaffStatus(a);
+  if (st === 'Closed') return 'closed';
+  if (st === 'Due soon') return 'duesoon';
+  return 'open';
+}
+function currentInstructorAssignmentTab() {
+  return INSTRUCTOR_ASSIGNMENT_TABS.some(t => t[0] === ui.assignments.tab) ? ui.assignments.tab : 'open';
+}
+function instructorAssignmentTabLabel(tab) {
+  const t = INSTRUCTOR_ASSIGNMENT_TABS.filter(x => x[0] === tab)[0];
+  return t ? t[1] : 'Open';
+}
+function instructorAssignmentTabsHTML() {
+  const active = currentInstructorAssignmentTab();
+  const counts = { open: 0, duesoon: 0, closed: 0 };
+  filteredAssignments().forEach(a => { counts[instructorAssignmentTabOf(a)] += 1; });
+  return INSTRUCTOR_ASSIGNMENT_TABS.map(t => {
+    const on = t[0] === active;
+    return '<button type="button" class="tab" role="tab" id="assignment-tab-' + t[0] + '" aria-selected="' + (on ? 'true' : 'false') + '" tabindex="' + (on ? '0' : '-1') + '" data-action="assignment-tab" data-tab="' + t[0] + '">' + t[1] + ' (' + counts[t[0]] + ')</button>';
+  }).join('');
+}
+function assignmentTabsHTML() {
+  const role = currentRole();
+  if (role === 'Student') return studentAssignmentTabsHTML();
+  if (role === 'Instructor') return instructorAssignmentTabsHTML();
+  return '';
+}
+function currentAssignmentTab() {
+  const role = currentRole();
+  if (role === 'Student') return currentStudentAssignmentTab();
+  if (role === 'Instructor') return currentInstructorAssignmentTab();
+  return '';
+}
+function studentAssignmentRowHTML(a, uid) {
+  const c = getCourse(a.courseId);
+  return '<div class="list-row"><div class="row-main"><p class="cell-main">' + esc(a.title) + '</p>' +
+    '<p class="small secondary">' + esc(c ? c.code + ' · ' + courseSection(c) : '') + ' · Due ' + esc(fmtDue(a.dueAt)) + '</p>' +
+    '<div class="assignment-row-meta">' + assignmentTypeChip(a.type) + monitorChip(!!a.monitor) + '</div></div>' +
+    '<div class="row-side">' + flowStatusChip(assignmentStatusFor(a, uid)) + '<button type="button" class="btn btn-secondary btn-sm" data-action="open-assignment" data-id="' + esc(a.id) + '">View assignment</button></div></div>';
+}
+function studentAssignmentsHTML() {
+  const uid = state.session.userId;
+  const active = currentStudentAssignmentTab();
+  const list = filteredAssignments().filter(a => studentAssignmentTabOf(a, uid) === active);
+  if (!list.length) {
+    const hasFilters = !!(ui.assignments.q.trim() || ui.assignments.course !== 'all');
+    if (hasFilters) return '<div class="empty-state">' + icon('search') + '<h2 class="card-title">No assignments match these filters.</h2><p>Clear the search or choose another course to see more work.</p><button type="button" class="btn btn-secondary" data-action="assignment-clear-filters">Clear filters</button></div>';
+    const empty = {
+      upcoming: ['calendar', 'No upcoming assignments', 'New work from your courses will appear here, grouped by due date.'],
+      pastdue: ['clock', 'No past due assignments', 'Work you did not submit before its deadline will appear here.'],
+      completed: ['check', 'No completed assignments yet', 'Assignments you submit will appear here.']
+    }[active];
+    return '<div class="empty-state">' + icon(empty[0]) + '<h2 class="card-title">' + empty[1] + '</h2><p>' + empty[2] + '</p></div>';
+  }
+  if (active === 'upcoming') {
+    const sorted = list.slice().sort((a, b) => new Date(a.dueAt) - new Date(b.dueAt));
+    const groups = [];
+    sorted.forEach(a => {
+      const key = manilaDayKey(a.dueAt);
+      let g = groups.filter(x => x.key === key)[0];
+      if (!g) { g = { key: key, dueAt: a.dueAt, items: [] }; groups.push(g); }
+      g.items.push(a);
+    });
+    return groups.map(g => '<section class="assignment-group" aria-label="Due ' + esc(fmtDayHeading(g.dueAt)) + '">' +
+      '<div class="assignment-group-head"><h2 class="assignment-group-title">' + esc(fmtDayHeading(g.dueAt)) + '</h2><span class="small secondary">' + g.items.length + ' ' + plural(g.items.length, 'assignment') + '</span></div>' +
+      '<div class="card card-flush"><div class="list-rows list-card-rows">' + g.items.map(a => studentAssignmentRowHTML(a, uid)).join('') + '</div></div></section>').join('');
+  }
+  const sorted = list.slice().sort((a, b) => new Date(b.dueAt) - new Date(a.dueAt));
+  return '<div class="card card-flush"><div class="list-rows list-card-rows">' + sorted.map(a => studentAssignmentRowHTML(a, uid)).join('') + '</div></div>';
+}
+function instructorAssignmentsHTML() {
+  const active = currentInstructorAssignmentTab();
+  const list = filteredAssignments().filter(a => instructorAssignmentTabOf(a) === active);
+  if (!list.length) {
+    const hasFilters = !!(ui.assignments.q.trim() || ui.assignments.course !== 'all');
+    if (hasFilters) return '<div class="empty-state">' + icon('search') + '<h2 class="card-title">No assignments match these filters.</h2><p>Clear the search or choose another course to see more work.</p><button type="button" class="btn btn-secondary" data-action="assignment-clear-filters">Clear filters</button></div>';
+    const empty = {
+      open: ['calendar', 'No open assignments', 'Assignments with a due date more than three days away will appear here.'],
+      duesoon: ['clock', 'No assignments due soon', 'Assignments due within three days will appear here.'],
+      closed: ['check', 'No closed assignments', 'Assignments whose due date has passed will appear here.']
+    }[active];
+    return '<div class="empty-state">' + icon(empty[0]) + '<h2 class="card-title">' + empty[1] + '</h2><p>' + empty[2] + '</p></div>';
+  }
+  const sorted = list.slice().sort((a, b) => active === 'closed' ? new Date(b.dueAt) - new Date(a.dueAt) : new Date(a.dueAt) - new Date(b.dueAt));
+  return assignmentTableHTML(sorted);
+}
+function assignmentListHTML() {
+  const role = currentRole();
+  if (role === 'Student') return studentAssignmentsHTML();
+  if (role === 'Instructor') return instructorAssignmentsHTML();
+  return assignmentTableHTML();
+}
+function assignmentTableHTML(listArg) {
   const role = currentRole(); const uid = state.session.userId;
-  const list = filteredAssignments().slice().sort((a, b) => new Date(a.dueAt) - new Date(b.dueAt));
+  const list = listArg || filteredAssignments().slice().sort((a, b) => new Date(a.dueAt) - new Date(b.dueAt));
   if (!list.length) {
     return '<div class="empty-state">' + icon('file-text') + '<h2 class="card-title">No assignments match these filters.</h2><p>Clear the search or choose another course to see more work.</p><button type="button" class="btn btn-secondary" data-action="assignment-clear-filters">Clear filters</button></div>';
   }

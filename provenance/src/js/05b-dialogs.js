@@ -854,12 +854,16 @@ Object.assign(actions, {
   'course-new': () => openCourseForm(null),
   'course-edit': (el) => openCourseForm(el.dataset.id),
   'open-assignment': (el) => {
-    if (currentRole() === 'Student') { go('/assignments/' + el.dataset.id); return; }
+    if (currentRole() === 'Student') {
+      ui.assignmentReturn = el.dataset.from === 'course' && el.dataset.course ? '/courses/' + encodeURIComponent(el.dataset.course) + '/assignments' : '/assignments';
+      go('/assignments/' + el.dataset.id);
+      return;
+    }
     openAssignmentDialog(el.dataset.id);
   },
   'assignment-new': () => openAssignmentForm(null),
   'assignment-edit': (el) => { const top = dialogStack[dialogStack.length - 1]; if (top && top.dataset.dialogId === 'assignment-detail') closeDialog(top, true); openAssignmentForm(el.dataset.id); },
-  'assignment-write': (el) => { const top = dialogStack[dialogStack.length - 1]; if (top && top.dataset.dialogId === 'assignment-detail') closeDialog(top, true); ui.writing.assignmentId = el.dataset.id; go('/assignments/' + el.dataset.id); },
+  'assignment-write': (el) => { const top = dialogStack[dialogStack.length - 1]; if (top && top.dataset.dialogId === 'assignment-detail') closeDialog(top, true); ui.writing.assignmentId = el.dataset.id; ui.assignmentReturn = '/assignments'; go('/assignments/' + el.dataset.id); },
   'assignment-case': (el) => { const top = dialogStack[dialogStack.length - 1]; if (top && top.dataset.dialogId === 'assignment-detail') closeDialog(top, true); openCaseDialog(el.dataset.case); },
   'open-case': (el) => openCaseDialog(el.dataset.id),
   'open-explanation': (el) => openExplanationDialog(el.dataset.case),
@@ -878,7 +882,7 @@ Object.assign(actions, {
   'reset-demo-ask': () => askResetDemo(),
   'notification-open': (el) => openNotification(el),
   'submission-case': (el) => { const top = dialogStack[dialogStack.length - 1]; if (top && top.dataset.dialogId === 'submission-detail') closeDialog(top, true); openCaseDialog(el.dataset.case); },
-  'submission-writing': (el) => { const top = dialogStack[dialogStack.length - 1]; if (top && top.dataset.dialogId === 'submission-detail') closeDialog(top, true); ui.writing.assignmentId = el.dataset.assignment; go('/assignments/' + el.dataset.assignment); },
+  'submission-writing': (el) => { const top = dialogStack[dialogStack.length - 1]; if (top && top.dataset.dialogId === 'submission-detail') closeDialog(top, true); ui.writing.assignmentId = el.dataset.assignment; ui.assignmentReturn = '/assignments'; go('/assignments/' + el.dataset.assignment); },
   'term-new': () => openTermForm(null),
   'term-edit': (el) => openTermForm(el.dataset.id),
   'term-set-current': (el) => setCurrentTerm(el.dataset.id),

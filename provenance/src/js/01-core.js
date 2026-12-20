@@ -80,7 +80,7 @@ function icon(name, extraClass = '') {
 
 function logoMark() {
   return '<svg class="logo-mark" viewBox="0 0 1080 1080" aria-hidden="true" focusable="false">' +
-    '<path d="M539.5 164C539.5 136.386 517.036 113.696 489.612 116.933C395.135 128.085 306.574 170.678 238.626 238.626C158.829 318.423 114 426.65 114 539.5C114 652.35 158.829 760.577 238.626 840.374C306.574 908.321 395.135 950.915 489.612 962.067C517.036 965.304 539.5 942.614 539.5 915L539.5 539.5V164Z" fill="#A60212"/>' +
+    '<path d="M539.5 164C539.5 136.386 517.036 113.696 489.612 116.933C395.135 128.085 306.574 170.678 238.626 238.626C158.829 318.423 114 426.65 114 539.5C114 652.35 158.829 760.577 238.626 840.374C306.574 908.321 395.135 950.915 489.612 962.067C517.036 965.304 539.5 942.614 539.5 915L539.5 539.5V164Z" fill="#B71C1C"/>' +
     '<path d="M915 539.5C942.614 539.5 965.303 517.038 962.066 489.615C957.492 450.87 947.601 412.858 932.611 376.668C911.227 325.044 879.885 278.137 840.374 238.626C800.863 199.115 753.956 167.773 702.332 146.389C666.142 131.399 628.13 121.508 589.385 116.934C561.962 113.697 539.5 136.386 539.5 164L539.5 489.5C539.5 517.114 561.886 539.5 589.5 539.5H915Z" fill="#F5AB29"/></svg>';
 }
 
@@ -103,6 +103,16 @@ function fmtShort(iso) {
 }
 function fmtDate(iso) {
   return new Intl.DateTimeFormat('en-US', { timeZone: TZ, month: 'short', day: 'numeric', year: 'numeric' }).format(new Date(iso));
+}
+function manilaDayKey(iso) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(iso));
+}
+function fmtDayHeading(iso) {
+  const day = manilaDayKey(iso);
+  const label = new Intl.DateTimeFormat('en-US', { timeZone: TZ, weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).format(new Date(iso));
+  if (day === manilaTodayStr(0)) return 'Today · ' + label;
+  if (day === manilaTodayStr(1)) return 'Tomorrow · ' + label;
+  return label;
 }
 function toManilaInput(iso) {
   const parts = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(iso));

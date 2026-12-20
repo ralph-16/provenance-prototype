@@ -150,20 +150,20 @@ components:
     padding: "0 12px"
     height: "40px"
   chip-low:
-    backgroundColor: "{colors.surface-muted}"
-    textColor: "{colors.ink-soft}"
+    backgroundColor: "{colors.red}"
+    textColor: "{colors.white}"
     typography: "{typography.label}"
     rounded: "{rounded.chip}"
     padding: "2px 10px"
   chip-review-suggested:
-    backgroundColor: "{colors.amber}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.red}"
+    textColor: "{colors.white}"
     typography: "{typography.label}"
     rounded: "{rounded.chip}"
     padding: "2px 10px"
   chip-elevated:
-    backgroundColor: "{colors.crimson-tint}"
-    textColor: "{colors.crimson}"
+    backgroundColor: "{colors.red}"
+    textColor: "{colors.white}"
     typography: "{typography.label}"
     rounded: "{rounded.chip}"
     padding: "2px 10px"
@@ -188,7 +188,7 @@ Mode is **Operate**. Scanability, consistency and the real usage scene lead. Amb
 
 **Key characteristics**
 
-- Ink and white do most of the work. Red marks the action. Amber marks a warning. Crimson marks danger and elevated signals, and nothing else.
+- Ink and white do most of the work. Red marks the action and fills every badge. Amber marks a warning. Crimson marks danger and nothing else. Badge labels and icons carry each state.
 - Instrument Sans for headings, Geist for body and UI, Geist Mono for code. Both main fonts are sans-serif, so weight, size and tracking carry the hierarchy.
 - White on white in the default light theme: white cards on a white canvas, thin borders, soft ink-tinted shadow. Dark mode is an opt-in theme on ink and gray surfaces.
 - Sentence case everywhere. No all-caps labels, no eyebrow text.
@@ -202,9 +202,9 @@ A five-color brand on near-white paper: ink, amber, red, white and crimson. The 
 
 ### Primary
 
-- **Red** (`#B71C1C`): the primary action fill, on buttons only. White text sits on it at 6.6:1.
+- **Red** (`#B71C1C`): the primary action fill and the badge fill. It sits on buttons, status chips, the demo badge and the logo. White text sits on it at 6.6:1.
 - **Red hover** (`#8E1414`): the primary button on hover. White text sits on it at 9.3:1.
-- **Amber** (`#f5ab29`): the active navigation marker and warning chips. Amber is a fill, never text or an outline on white. Ink text sits on it at 9.2:1.
+- **Amber** (`#f5ab29`): the active navigation tint, warning banners, progress fills and focus edge on dark surfaces. Amber is a fill, never text or an outline on white. Ink text sits on it at 9.2:1.
 - **Amber hover** (`#E0991F`): the amber fill on hover. Ink text on it is 8.4:1.
 
 ### Neutral
@@ -223,17 +223,19 @@ A five-color brand on near-white paper: ink, amber, red, white and crimson. The 
 
 ### Secondary
 
-- **Crimson** (`#a60212`): errors, destructive actions, elevated signals and follow-up required. 8.0:1 on white, 6.8:1 on crimson tint. Never on ink, where it is 2.5:1.
+- **Crimson** (`#a60212`): errors, danger buttons and destructive actions, plus danger text and banners. 8.0:1 on white, 6.8:1 on crimson tint. Never on ink, where it is 2.5:1.
 
 ### Named rules
 
-**The Amber Is A Fill Rule.** Amber is a fill for actions, markers and warning chips. It is not text and not a focus ring on white, where it is about 2:1.
+**The Amber Is A Fill Rule.** Amber is a fill for the active navigation tint, warning banners, progress fills and the dark-surface focus edge. It is not text and not a focus ring on white, where it is about 2:1.
 
 **The Muted Stays On Paper Rule.** Muted `#6B7280` is for white and canvas only, at 4.8:1 and 4.6:1. On the amber tint or on surface muted it is 4.4:1 and fails. Use ink soft on any tinted surface.
 
-**The Crimson Means Stop Rule.** Crimson is for errors, destructive actions and elevated signals. It never marks success, and it never sits on ink.
+**The Crimson Means Stop Rule.** Crimson is for errors, danger buttons and destructive actions. It never marks success, and it never sits on ink.
 
-**The Light Mode Stays White Rule.** The default light theme uses no dark blocks. The sidebar, sign-in brand panel, code editor, console, replay player, code view and toast use the panel tokens: `--color-panel-bg` (`#ffffff`), `--color-panel-text` (`#171717`), `--color-panel-muted` (`#4B5563`) and `--color-panel-border` (`#E5E7EB`). Fills that were ink become amber: avatar, chip-ink, switch, active step number, search marker. Ink stays on text, icons and the logo tile only.
+**The Red Badge Rule.** Every badge and status chip uses the brand red `#B71C1C` fill with white text, including the demo badge, chart tags and count badges. The label and its icon carry the meaning, so badge color never stands alone.
+
+**The Light Mode Stays White Rule.** The default light theme uses no dark blocks. The sidebar, sign-in brand panel, code editor, console, replay player, code view and toast use the panel tokens: `--color-panel-bg` (`#ffffff`), `--color-panel-text` (`#171717`), `--color-panel-muted` (`#4B5563`) and `--color-panel-border` (`#E5E7EB`). Fills that were ink become amber: avatar, switch, active step number, search marker. Badges and chips use the brand red. Ink stays on text, icons and the logo tile only.
 Why: the user wants an all-white light mode that keeps the brand palette.
 <!-- 2026-12-19: "turn it into white no more dark colors on the light mode but gave a theme button if i wanr dark mode same bramding same colors" -->
 
@@ -336,7 +338,7 @@ Borders are 1px and thin. Decorative edges use `#E5E7EB`; anything the person mu
 
 Focus is a two-tone ring that always shows an ink edge on a light surface (`0 0 0 2px #ffffff, 0 0 0 4px #171717`, 17.9:1) and an amber edge on a dark surface (`0 0 0 2px #171717, 0 0 0 4px #f5ab29`, 9.2:1). Amber is never the ring on white.
 
-The logo is the Provenance mark: a crimson left half and an amber right top quarter, with no background. Icons are one line family on a 24px grid, 1.5 to 1.7 stroke, rounded ends, always SVG and never emoji. Decorative icons sit beside visible text and are hidden from assistive technology. Icon-only buttons always have an accessible name.
+The logo is the Provenance mark: a red left half (`#B71C1C`) and an amber right top quarter, with no background. Icons are one line family on a 24px grid, 1.5 to 1.7 stroke, rounded ends, always SVG and never emoji. Decorative icons sit beside visible text and are hidden from assistive technology. Icon-only buttons always have an accessible name.
 
 ## Components
 
@@ -365,6 +367,8 @@ The logo is the Provenance mark: a crimson left half and an amber right top quar
 **Term bar** sits below the top bar on white with a thin border. It holds a Term label and one dropdown. Each option shows academic year, semester and status (Current, Past or Upcoming) as text, with no green. Status chips elsewhere use text labels: ink with a check for Current, neutral with a lock for Past, amber with a clock for Upcoming. Past terms show a neutral read-only banner. Courses, My courses, Students, My students and custom forms do not repeat the term selector.
 
 **Assignment type chips** label Essay, Coding and Other in tables and in the assignment detail dialog. The assignment form has a type selector (Essay, Coding, Other).
+
+**Assignment tabs** sit above the assignment list on the Assignments page. Students see Upcoming, Past due and Completed; Instructors see Open, Due soon and Closed. Each tab shows its count. Tabs share the amber underline style, use tab roles and support Left, Right, Home and End keys. On the course page Assignments tab, Instructors and Administrators see Upcoming and Past due groups sorted by due date, using the same group heading as the Student due date groups.
 
 **Course sections** carry a section name such as "Section A". Course cards show the code, section and title. A course opens as its own page at `#/courses/<id>`, with Posts, Assignments and Members tabs and no dialog. On the Students and instructors (Administrator) and My students (Instructor) pages each section card shows the subject, section, instructor, term and a student roster table. Those pages use the top term dropdown and have no selector of their own. A new course uses the selected term; editing keeps its term. On phones the roster tables become labelled stacked cards.
 

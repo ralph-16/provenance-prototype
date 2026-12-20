@@ -366,12 +366,11 @@ table { border-collapse: collapse; width: 100%; }
   white-space: nowrap; border: var(--border-width) solid transparent; vertical-align: middle;
 }
 .chip svg { width: var(--icon-size-sm); height: var(--icon-size-sm); }
-.chip-neutral { background: var(--color-surface-muted); color: var(--color-text-secondary); }
-.chip-amber { background: var(--color-action); color: var(--color-action-text); }
-.chip-danger-tint { background: var(--color-danger-tint); color: var(--color-danger); }
-.chip-danger { background: var(--color-danger-solid); color: var(--color-danger-text); }
-.chip-ink { background: var(--color-chip-ink-bg); color: var(--color-chip-ink-text); }
-.chip-outline { background: var(--color-surface); color: var(--color-text-secondary); border-color: var(--color-border-control); }
+/* Badges: every status chip uses the brand red fill with white text.
+   The label and icon carry the state, so color never carries meaning alone. */
+.chip-neutral, .chip-amber, .chip-danger-tint, .chip-danger, .chip-ink, .chip-outline {
+  background: var(--color-action-solid); color: var(--color-action-solid-text); border-color: transparent;
+}
 .banner {
   display: flex; align-items: flex-start; gap: var(--space-3);
   padding: var(--space-3) var(--space-4); border-radius: var(--radius-card);
@@ -445,7 +444,7 @@ table { border-collapse: collapse; width: 100%; }
 .demo-badge {
   display: inline-flex; align-items: center; gap: var(--space-2); align-self: flex-start;
   padding: var(--chip-padding-y) var(--chip-padding-x); border-radius: var(--radius-chip);
-  background: var(--color-accent-tint); color: var(--color-text);
+  background: var(--color-action-solid); color: var(--color-action-solid-text);
   font-family: var(--type-label-family); font-size: var(--type-label-size); font-weight: var(--type-label-weight); line-height: var(--type-label-line);
 }
 .demo-badge svg { width: var(--icon-size-sm); height: var(--icon-size-sm); }
@@ -467,7 +466,7 @@ table { border-collapse: collapse; width: 100%; }
 .nav-count {
   display: inline-flex; align-items: center; justify-content: center; min-width: var(--icon-size);
   min-height: var(--ink-count-height, 20px); padding: 0 var(--space-1); border-radius: var(--radius-chip);
-  background: var(--color-danger-solid); color: var(--color-danger-text);
+  background: var(--color-action-solid); color: var(--color-action-solid-text);
   font-family: var(--type-label-family); font-size: var(--type-label-size); font-weight: var(--type-label-weight); line-height: var(--type-label-line);
 }
 :root { --ink-count-height: 20px; }
@@ -732,7 +731,9 @@ table { border-collapse: collapse; width: 100%; }
 .course-card-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); margin-top: var(--space-4); color: var(--color-text-secondary); }
 .course-back { display: inline-flex; align-items: center; gap: var(--space-1); margin-bottom: var(--space-3); }
 .course-heading-desc { display: block; margin-top: var(--space-2); color: var(--color-text-secondary); }
-.course-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.course-heading-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin-top: var(--space-3); color: var(--color-text-secondary); }
+.course-heading-meta > span { display: inline-flex; align-items: center; gap: var(--space-1); }
+.course-heading-meta svg { width: var(--icon-size-sm); height: var(--icon-size-sm); }
 .course-tabs { margin-bottom: var(--space-4); }
 .course-panel { outline: none; }
 .course-panel:focus-visible { box-shadow: var(--focus-ring-light); border-radius: var(--radius-input); }
@@ -748,7 +749,7 @@ table { border-collapse: collapse; width: 100%; }
 .chart { width: 100%; display: block; }
 .chart-tag {
   display: inline-flex; align-items: center; gap: var(--space-1); padding: var(--chip-padding-y) var(--chip-padding-x);
-  border-radius: var(--radius-chip); background: var(--color-surface-muted); color: var(--color-text-secondary);
+  border-radius: var(--radius-chip); background: var(--color-action-solid); color: var(--color-action-solid-text);
   font-family: var(--type-label-family); font-size: var(--type-label-size); font-weight: var(--type-label-weight); line-height: var(--type-label-line);
 }
 .bar-chart { display: flex; align-items: flex-end; gap: var(--space-3); height: var(--chart-height, 180px); padding-top: var(--space-4); }
@@ -1388,7 +1389,19 @@ a   ============================================================ */
 .replay-file-path { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--color-panel-muted); }
 .replay-editor-wrap .replay-editor { width: 100%; min-height: 200px; margin: var(--space-2) 0 0; }
 .replay-pane-output { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
-.replay-player-controls { display: flex; flex-direction: column; gap: var(--space-2); margin: 0 var(--space-2) var(--space-2); }
+/* Playback controls sit in one boxed bar, like a video player: from left to right,
+   Back 10 sec, Play/Pause, Forward 10 sec, the time slider and the time readout. */
+.replay-player-controls {
+  display: flex; flex-direction: column; gap: var(--space-2);
+  margin: 0 var(--space-2) var(--space-3); padding: var(--space-3) var(--space-4);
+  background: var(--color-surface); border: var(--border-width) solid var(--color-panel-border);
+  border-radius: var(--radius-card); box-shadow: var(--shadow-card);
+}
+.replay-player-controls .replay-icon-btn { width: var(--control-height-phone); height: var(--control-height-phone); }
+.replay-player-controls .replay-controls { gap: var(--space-3); }
+.replay-player-controls .replay-progress-line { height: var(--space-2); background: var(--color-surface-muted); border: var(--border-width) solid var(--color-control-border); }
+.replay-player-controls .replay-progress-thumb { width: var(--space-4); height: var(--space-4); }
+.replay-player-controls .replay-time-display { font-variant-numeric: tabular-nums; }
 .replay-player-controls .replay-timeline { margin: 0; }
 .replay-editor { width: calc(100% - var(--space-4)); min-height: 220px; flex: 1 1 auto; margin: var(--space-2); padding: var(--space-3); background: var(--color-surface); color: var(--color-text); border: var(--border-width) solid var(--color-panel-border); border-radius: var(--radius-input); font-family: var(--type-code-family); font-size: var(--type-code-size); line-height: var(--type-code-line); resize: vertical; white-space: pre; overflow: auto; }
 .replay-editor[readonly] { background: var(--color-surface-muted); }
@@ -1434,3 +1447,21 @@ a   ============================================================ */
    Students and instructors by section
    ============================================================ */
 .students-section .card-head { margin-bottom: 0; }
+
+/* ============================================================
+   Assignment tabs and date groups (Student and Instructor)
+   ============================================================ */
+.assignment-tabs { margin-bottom: var(--space-4); }
+.assignment-group + .assignment-group { margin-top: var(--space-4); }
+.assignment-group-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-2); }
+.assignment-group-title { font-family: var(--type-card-heading-family); font-size: var(--type-card-heading-size); font-weight: var(--type-card-heading-weight); line-height: var(--type-card-heading-line); }
+.assignment-row-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-2); }
+.list-card-rows { padding: var(--space-3) var(--space-4); }
+.list-card-rows .list-row:first-child { padding-top: 0; }
+.list-card-rows .list-row:last-child { padding-bottom: 0; }
+@media (max-width: 620px) {
+  .list-card-rows { padding: var(--space-3); }
+  .replay-player-controls { margin: 0 var(--space-2) var(--space-2); padding: var(--space-2) var(--space-3); }
+  .assignment-tabs { flex-wrap: nowrap; }
+  .assignment-tabs .tab { flex: 1 1 0; padding: 0 var(--space-2); }
+}

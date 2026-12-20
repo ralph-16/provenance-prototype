@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff">
 <title>Provenance — Learning and academic-integrity workspace</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1080 1080'%3E%3Cpath d='M539.5 164C539.5 136.386 517.036 113.696 489.612 116.933C395.135 128.085 306.574 170.678 238.626 238.626C158.829 318.423 114 426.65 114 539.5C114 652.35 158.829 760.577 238.626 840.374C306.574 908.321 395.135 950.915 489.612 962.067C517.036 965.304 539.5 942.614 539.5 915L539.5 539.5V164Z' fill='%23A60212'/%3E%3Cpath d='M915 539.5C942.614 539.5 965.303 517.038 962.066 489.615C957.492 450.87 947.601 412.858 932.611 376.668C911.227 325.044 879.885 278.137 840.374 238.626C800.863 199.115 753.956 167.773 702.332 146.389C666.142 131.399 628.13 121.508 589.385 116.934C561.962 113.697 539.5 136.386 539.5 164L539.5 489.5C539.5 517.114 561.886 539.5 589.5 539.5H915Z' fill='%23F5AB29'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1080 1080'%3E%3Cpath d='M539.5 164C539.5 136.386 517.036 113.696 489.612 116.933C395.135 128.085 306.574 170.678 238.626 238.626C158.829 318.423 114 426.65 114 539.5C114 652.35 158.829 760.577 238.626 840.374C306.574 908.321 395.135 950.915 489.612 962.067C517.036 965.304 539.5 942.614 539.5 915L539.5 539.5V164Z' fill='%23B71C1C'/%3E%3Cpath d='M915 539.5C942.614 539.5 965.303 517.038 962.066 489.615C957.492 450.87 947.601 412.858 932.611 376.668C911.227 325.044 879.885 278.137 840.374 238.626C800.863 199.115 753.956 167.773 702.332 146.389C666.142 131.399 628.13 121.508 589.385 116.934C561.962 113.697 539.5 136.386 539.5 164L539.5 489.5C539.5 517.114 561.886 539.5 589.5 539.5H915Z' fill='%23F5AB29'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Sans:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
@@ -377,12 +377,11 @@ table { border-collapse: collapse; width: 100%; }
   white-space: nowrap; border: var(--border-width) solid transparent; vertical-align: middle;
 }
 .chip svg { width: var(--icon-size-sm); height: var(--icon-size-sm); }
-.chip-neutral { background: var(--color-surface-muted); color: var(--color-text-secondary); }
-.chip-amber { background: var(--color-action); color: var(--color-action-text); }
-.chip-danger-tint { background: var(--color-danger-tint); color: var(--color-danger); }
-.chip-danger { background: var(--color-danger-solid); color: var(--color-danger-text); }
-.chip-ink { background: var(--color-chip-ink-bg); color: var(--color-chip-ink-text); }
-.chip-outline { background: var(--color-surface); color: var(--color-text-secondary); border-color: var(--color-border-control); }
+/* Badges: every status chip uses the brand red fill with white text.
+   The label and icon carry the state, so color never carries meaning alone. */
+.chip-neutral, .chip-amber, .chip-danger-tint, .chip-danger, .chip-ink, .chip-outline {
+  background: var(--color-action-solid); color: var(--color-action-solid-text); border-color: transparent;
+}
 .banner {
   display: flex; align-items: flex-start; gap: var(--space-3);
   padding: var(--space-3) var(--space-4); border-radius: var(--radius-card);
@@ -456,7 +455,7 @@ table { border-collapse: collapse; width: 100%; }
 .demo-badge {
   display: inline-flex; align-items: center; gap: var(--space-2); align-self: flex-start;
   padding: var(--chip-padding-y) var(--chip-padding-x); border-radius: var(--radius-chip);
-  background: var(--color-accent-tint); color: var(--color-text);
+  background: var(--color-action-solid); color: var(--color-action-solid-text);
   font-family: var(--type-label-family); font-size: var(--type-label-size); font-weight: var(--type-label-weight); line-height: var(--type-label-line);
 }
 .demo-badge svg { width: var(--icon-size-sm); height: var(--icon-size-sm); }
@@ -478,7 +477,7 @@ table { border-collapse: collapse; width: 100%; }
 .nav-count {
   display: inline-flex; align-items: center; justify-content: center; min-width: var(--icon-size);
   min-height: var(--ink-count-height, 20px); padding: 0 var(--space-1); border-radius: var(--radius-chip);
-  background: var(--color-danger-solid); color: var(--color-danger-text);
+  background: var(--color-action-solid); color: var(--color-action-solid-text);
   font-family: var(--type-label-family); font-size: var(--type-label-size); font-weight: var(--type-label-weight); line-height: var(--type-label-line);
 }
 :root { --ink-count-height: 20px; }
@@ -743,7 +742,9 @@ table { border-collapse: collapse; width: 100%; }
 .course-card-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); margin-top: var(--space-4); color: var(--color-text-secondary); }
 .course-back { display: inline-flex; align-items: center; gap: var(--space-1); margin-bottom: var(--space-3); }
 .course-heading-desc { display: block; margin-top: var(--space-2); color: var(--color-text-secondary); }
-.course-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.course-heading-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin-top: var(--space-3); color: var(--color-text-secondary); }
+.course-heading-meta > span { display: inline-flex; align-items: center; gap: var(--space-1); }
+.course-heading-meta svg { width: var(--icon-size-sm); height: var(--icon-size-sm); }
 .course-tabs { margin-bottom: var(--space-4); }
 .course-panel { outline: none; }
 .course-panel:focus-visible { box-shadow: var(--focus-ring-light); border-radius: var(--radius-input); }
@@ -759,7 +760,7 @@ table { border-collapse: collapse; width: 100%; }
 .chart { width: 100%; display: block; }
 .chart-tag {
   display: inline-flex; align-items: center; gap: var(--space-1); padding: var(--chip-padding-y) var(--chip-padding-x);
-  border-radius: var(--radius-chip); background: var(--color-surface-muted); color: var(--color-text-secondary);
+  border-radius: var(--radius-chip); background: var(--color-action-solid); color: var(--color-action-solid-text);
   font-family: var(--type-label-family); font-size: var(--type-label-size); font-weight: var(--type-label-weight); line-height: var(--type-label-line);
 }
 .bar-chart { display: flex; align-items: flex-end; gap: var(--space-3); height: var(--chart-height, 180px); padding-top: var(--space-4); }
@@ -1399,7 +1400,19 @@ a   ============================================================ */
 .replay-file-path { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--color-panel-muted); }
 .replay-editor-wrap .replay-editor { width: 100%; min-height: 200px; margin: var(--space-2) 0 0; }
 .replay-pane-output { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
-.replay-player-controls { display: flex; flex-direction: column; gap: var(--space-2); margin: 0 var(--space-2) var(--space-2); }
+/* Playback controls sit in one boxed bar, like a video player: from left to right,
+   Back 10 sec, Play/Pause, Forward 10 sec, the time slider and the time readout. */
+.replay-player-controls {
+  display: flex; flex-direction: column; gap: var(--space-2);
+  margin: 0 var(--space-2) var(--space-3); padding: var(--space-3) var(--space-4);
+  background: var(--color-surface); border: var(--border-width) solid var(--color-panel-border);
+  border-radius: var(--radius-card); box-shadow: var(--shadow-card);
+}
+.replay-player-controls .replay-icon-btn { width: var(--control-height-phone); height: var(--control-height-phone); }
+.replay-player-controls .replay-controls { gap: var(--space-3); }
+.replay-player-controls .replay-progress-line { height: var(--space-2); background: var(--color-surface-muted); border: var(--border-width) solid var(--color-control-border); }
+.replay-player-controls .replay-progress-thumb { width: var(--space-4); height: var(--space-4); }
+.replay-player-controls .replay-time-display { font-variant-numeric: tabular-nums; }
 .replay-player-controls .replay-timeline { margin: 0; }
 .replay-editor { width: calc(100% - var(--space-4)); min-height: 220px; flex: 1 1 auto; margin: var(--space-2); padding: var(--space-3); background: var(--color-surface); color: var(--color-text); border: var(--border-width) solid var(--color-panel-border); border-radius: var(--radius-input); font-family: var(--type-code-family); font-size: var(--type-code-size); line-height: var(--type-code-line); resize: vertical; white-space: pre; overflow: auto; }
 .replay-editor[readonly] { background: var(--color-surface-muted); }
@@ -1445,6 +1458,24 @@ a   ============================================================ */
    Students and instructors by section
    ============================================================ */
 .students-section .card-head { margin-bottom: 0; }
+
+/* ============================================================
+   Assignment tabs and date groups (Student and Instructor)
+   ============================================================ */
+.assignment-tabs { margin-bottom: var(--space-4); }
+.assignment-group + .assignment-group { margin-top: var(--space-4); }
+.assignment-group-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-2); }
+.assignment-group-title { font-family: var(--type-card-heading-family); font-size: var(--type-card-heading-size); font-weight: var(--type-card-heading-weight); line-height: var(--type-card-heading-line); }
+.assignment-row-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-2); }
+.list-card-rows { padding: var(--space-3) var(--space-4); }
+.list-card-rows .list-row:first-child { padding-top: 0; }
+.list-card-rows .list-row:last-child { padding-bottom: 0; }
+@media (max-width: 620px) {
+  .list-card-rows { padding: var(--space-3); }
+  .replay-player-controls { margin: 0 var(--space-2) var(--space-2); padding: var(--space-2) var(--space-3); }
+  .assignment-tabs { flex-wrap: nowrap; }
+  .assignment-tabs .tab { flex: 1 1 0; padding: 0 var(--space-2); }
+}
 
 </style>
 </head>
@@ -1572,7 +1603,7 @@ function icon(name, extraClass = '') {
 
 function logoMark() {
   return '<svg class="logo-mark" viewBox="0 0 1080 1080" aria-hidden="true" focusable="false">' +
-    '<path d="M539.5 164C539.5 136.386 517.036 113.696 489.612 116.933C395.135 128.085 306.574 170.678 238.626 238.626C158.829 318.423 114 426.65 114 539.5C114 652.35 158.829 760.577 238.626 840.374C306.574 908.321 395.135 950.915 489.612 962.067C517.036 965.304 539.5 942.614 539.5 915L539.5 539.5V164Z" fill="#A60212"/>' +
+    '<path d="M539.5 164C539.5 136.386 517.036 113.696 489.612 116.933C395.135 128.085 306.574 170.678 238.626 238.626C158.829 318.423 114 426.65 114 539.5C114 652.35 158.829 760.577 238.626 840.374C306.574 908.321 395.135 950.915 489.612 962.067C517.036 965.304 539.5 942.614 539.5 915L539.5 539.5V164Z" fill="#B71C1C"/>' +
     '<path d="M915 539.5C942.614 539.5 965.303 517.038 962.066 489.615C957.492 450.87 947.601 412.858 932.611 376.668C911.227 325.044 879.885 278.137 840.374 238.626C800.863 199.115 753.956 167.773 702.332 146.389C666.142 131.399 628.13 121.508 589.385 116.934C561.962 113.697 539.5 136.386 539.5 164L539.5 489.5C539.5 517.114 561.886 539.5 589.5 539.5H915Z" fill="#F5AB29"/></svg>';
 }
 
@@ -1595,6 +1626,16 @@ function fmtShort(iso) {
 }
 function fmtDate(iso) {
   return new Intl.DateTimeFormat('en-US', { timeZone: TZ, month: 'short', day: 'numeric', year: 'numeric' }).format(new Date(iso));
+}
+function manilaDayKey(iso) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(iso));
+}
+function fmtDayHeading(iso) {
+  const day = manilaDayKey(iso);
+  const label = new Intl.DateTimeFormat('en-US', { timeZone: TZ, weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).format(new Date(iso));
+  if (day === manilaTodayStr(0)) return 'Today · ' + label;
+  if (day === manilaTodayStr(1)) return 'Tomorrow · ' + label;
+  return label;
 }
 function toManilaInput(iso) {
   const parts = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(iso));
@@ -3120,13 +3161,17 @@ function courseDetailPage(courseId, tab) {
   const panels = { posts: coursePostsHTML(c), assignments: courseAssignmentsHTML(c, assignments, sessions), members: courseMembersHTML(inst, roster) };
   const panel = '<div class="course-panel" id="course-panel-' + active + '" role="tabpanel" aria-labelledby="course-tab-' + active + '" tabindex="0">' + panels[active] + '</div>';
   const actions = canEdit ? '<button type="button" class="btn btn-primary" data-action="course-edit" data-id="' + esc(c.id) + '">Edit course</button>' : '';
-  const desc = '<span class="label secondary">' + esc(c.code + ' · ' + sec) + '</span><span class="course-heading-desc">' + esc(c.description) + '</span>';
+  const termTxt = termLabel(termById(c.termId)) || c.term || '';
+  const metaBits = [];
+  if (termTxt) metaBits.push(icon('calendar', 'icon-sm') + esc(termTxt));
+  metaBits.push(icon('user', 'icon-sm') + esc(inst ? inst.name : 'Unassigned'));
+  metaBits.push(icon('users', 'icon-sm') + roster.length + ' ' + plural(roster.length, 'student'));
+  const desc = '<span class="label secondary">' + esc(c.code + ' · ' + sec) + '</span><span class="course-heading-desc">' + esc(c.description) + '</span>' +
+    '<span class="course-heading-meta">' + metaBits.map(x => '<span class="small">' + x + '</span>').join('') + '</span>';
   const backLabel = role === 'Administrator' ? 'Back to Courses' : 'Back to My courses';
   return '<div class="page-stack">' +
     '<a class="text-link small course-back" href="#/courses">' + icon('arrow-left', 'icon-sm') + '<span>' + backLabel + '</span></a>' +
     pageHeading(c.title, desc, actions, 'course-title') +
-    '<div class="card-pad card course-meta">' + chip(c.code, 'chip-outline') + chip(sec, 'chip-outline') + chip(c.term, 'chip-neutral') +
-      chip(inst ? inst.name : 'Unassigned', 'chip-neutral', 'user') + chip(roster.length + ' ' + plural(roster.length, 'student'), 'chip-neutral', 'users') + '</div>' +
     '<section class="card"><div class="card-pad">' + tabList + panel + '</div></section>' +
     '</div>';
 }
@@ -3139,17 +3184,32 @@ function coursePostsHTML(c) {
   return '<p class="small secondary course-panel-intro">' + posts.length + ' ' + plural(posts.length, 'post') + ' in this course. Newest first.</p>' +
     '<div class="list-rows mt-3">' + posts.map(p => '<div class="list-row course-post"><div class="row-main"><p class="cell-main">' + esc(p.text) + '</p><p class="small secondary">' + esc(inst ? inst.name : 'Instructor') + ' · ' + esc(fmtShort(p.at)) + ' · Asia/Manila</p></div></div>').join('') + '</div>';
 }
+function courseAssignmentRowHTML(a, c, role, uid) {
+  const st = role === 'Student' ? assignmentStatusFor(a, uid) : assignmentStaffStatus(a);
+  return '<div class="list-row"><div class="row-main"><p class="cell-main">' + esc(a.title) + '</p><p class="small secondary">Due ' + esc(fmtDue(a.dueAt)) + ' · ' + monitorChip(!!a.monitor) + '</p></div><div class="row-side">' + flowStatusChip(st) + (role !== 'Administrator' ? '<button type="button" class="btn btn-secondary btn-sm" data-action="open-assignment" data-id="' + esc(a.id) + '" data-from="course" data-course="' + esc(c.id) + '">View assignment</button>' : '') + '</div></div>';
+}
+function courseAssignmentGroupHTML(label, items, c, role, uid) {
+  return '<section class="assignment-group" aria-label="' + esc(label) + ' assignments">' +
+    '<div class="assignment-group-head"><h3 class="assignment-group-title">' + esc(label) + '</h3><span class="small secondary">' + items.length + ' ' + plural(items.length, 'assignment') + '</span></div>' +
+    '<div class="list-rows">' + items.map(a => courseAssignmentRowHTML(a, c, role, uid)).join('') + '</div></section>';
+}
 function courseAssignmentsHTML(c, assignments, sessions) {
   const role = currentRole();
   const isStudent = role === 'Student';
   const uid = state.session.userId;
   let html = '<p class="small secondary course-panel-intro">' + assignments.length + ' ' + plural(assignments.length, 'assignment') + ' in this course.</p>';
-  html += assignments.length
-    ? '<div class="list-rows mt-3">' + assignments.map(a => {
-      const st = isStudent ? assignmentStatusFor(a, uid) : assignmentStaffStatus(a);
-      return '<div class="list-row"><div class="row-main"><p class="cell-main">' + esc(a.title) + '</p><p class="small secondary">Due ' + esc(fmtDue(a.dueAt)) + ' · ' + monitorChip(!!a.monitor) + '</p></div><div class="row-side">' + flowStatusChip(st) + (role !== 'Administrator' ? '<button type="button" class="btn btn-secondary btn-sm" data-action="open-assignment" data-id="' + esc(a.id) + '">View assignment</button>' : '') + '</div></div>';
-    }).join('') + '</div>'
-    : '<div class="empty-state">' + icon('file-text') + '<h3 class="card-title">No assignments yet</h3><p>Work set for this course will appear here.</p></div>';
+  if (assignments.length && isStudent) {
+    html += '<div class="list-rows mt-3">' + assignments.map(a => courseAssignmentRowHTML(a, c, role, uid)).join('') + '</div>';
+  } else if (assignments.length) {
+    const upcoming = assignments.filter(a => assignmentStaffStatus(a) !== 'Closed').sort((a, b) => new Date(a.dueAt) - new Date(b.dueAt));
+    const past = assignments.filter(a => assignmentStaffStatus(a) === 'Closed').sort((a, b) => new Date(b.dueAt) - new Date(a.dueAt));
+    const groups = [];
+    if (upcoming.length) groups.push(courseAssignmentGroupHTML('Upcoming', upcoming, c, role, uid));
+    if (past.length) groups.push(courseAssignmentGroupHTML('Past due', past, c, role, uid));
+    html += '<div class="mt-3">' + groups.join('') + '</div>';
+  } else {
+    html += '<div class="empty-state">' + icon('file-text') + '<h3 class="card-title">No assignments yet</h3><p>Work set for this course will appear here.</p></div>';
+  }
   if (sessions.length) {
     html += '<h2 class="card-title mt-4">Recorded sessions</h2><div class="list-rows mt-3">' + sessions.map(s =>
       '<div class="list-row"><div class="row-main"><p class="cell-main">' + esc(s.title) + '</p><p class="small secondary">' + s.steps.length + ' ' + plural(s.steps.length, 'step') + ' · ' + esc(s.duration) + ' · Recorded ' + esc(fmtDate(s.recordedAt)) + '</p></div><div class="row-side">' +
@@ -3228,11 +3288,14 @@ function studentsListHTML() {
 function assignmentsPage(role) {
   const isStudent = role === 'Student';
   const title = isStudent ? 'My assignments' : 'Assignments';
-  const desc = isStudent ? 'Assignments from your courses, with due dates in Asia/Manila time and advisory monitoring status.' : 'Set work and due dates, switch advisory monitoring on or off, and open each assignment.';
+  const desc = isStudent ? 'Assignments from your courses, sorted into upcoming work by due date, past due work and completed work. All times show Asia/Manila.' : 'Set work and due dates, switch advisory monitoring on or off, and open each assignment.';
   const actions = isStudent
     ? ''
     : '<button type="button" class="btn btn-primary" data-action="assignment-new">' + icon('plus', 'icon-sm') + 'Create assignment</button>';
   const courses = coursesForCurrentUser();
+  const hasTabs = isStudent || role === 'Instructor';
+  const tabs = assignmentTabsHTML();
+  const tabsHTML = tabs ? '<div class="tabs assignment-tabs" id="assignment-tabs" role="tablist" aria-label="Assignment status">' + tabs + '</div>' : '';
   return pageHeading(title, desc, actions, 'assignments-title') +
     '<div class="page-stack"><div class="card">' +
       '<div class="toolbar" role="search" aria-label="Filter assignments">' +
@@ -3241,7 +3304,8 @@ function assignmentsPage(role) {
         '<div class="toolbar-actions"><button type="button" class="btn btn-secondary" id="assignment-clear"' + (ui.assignments.q || ui.assignments.course !== 'all' ? '' : ' hidden') + '>Clear filters</button></div>' +
       '</div>' +
       '<p class="small toolbar-meta" id="assignment-count"></p>' +
-      '<div id="assignment-list" style="margin-top:12px">' + assignmentTableHTML() + '</div>' +
+      tabsHTML +
+      '<div id="assignment-list"' + (hasTabs ? '' : ' style="margin-top:12px"') + '>' + assignmentListHTML() + '</div>' +
     '</div></div>';
 }
 function filteredAssignments() {
@@ -3252,9 +3316,127 @@ function filteredAssignments() {
     return (!q || hay.includes(q)) && (ui.assignments.course === 'all' || a.courseId === ui.assignments.course);
   });
 }
-function assignmentTableHTML() {
+const STUDENT_ASSIGNMENT_TABS = [['upcoming', 'Upcoming'], ['pastdue', 'Past due'], ['completed', 'Completed']];
+function studentAssignmentTabOf(a, uid) {
+  const st = assignmentStatusFor(a, uid);
+  if (st === 'Submitted') return 'completed';
+  if (st === 'Closed') return 'pastdue';
+  return 'upcoming';
+}
+function currentStudentAssignmentTab() {
+  return STUDENT_ASSIGNMENT_TABS.some(t => t[0] === ui.assignments.tab) ? ui.assignments.tab : 'upcoming';
+}
+function studentAssignmentTabLabel(tab) {
+  const t = STUDENT_ASSIGNMENT_TABS.filter(x => x[0] === tab)[0];
+  return t ? t[1] : 'Upcoming';
+}
+function studentAssignmentTabsHTML() {
+  const uid = state.session.userId;
+  const active = currentStudentAssignmentTab();
+  const counts = { upcoming: 0, pastdue: 0, completed: 0 };
+  filteredAssignments().forEach(a => { counts[studentAssignmentTabOf(a, uid)] += 1; });
+  return STUDENT_ASSIGNMENT_TABS.map(t => {
+    const on = t[0] === active;
+    return '<button type="button" class="tab" role="tab" id="assignment-tab-' + t[0] + '" aria-selected="' + (on ? 'true' : 'false') + '" tabindex="' + (on ? '0' : '-1') + '" data-action="assignment-tab" data-tab="' + t[0] + '">' + t[1] + ' (' + counts[t[0]] + ')</button>';
+  }).join('');
+}
+const INSTRUCTOR_ASSIGNMENT_TABS = [['open', 'Open'], ['duesoon', 'Due soon'], ['closed', 'Closed']];
+function instructorAssignmentTabOf(a) {
+  const st = assignmentStaffStatus(a);
+  if (st === 'Closed') return 'closed';
+  if (st === 'Due soon') return 'duesoon';
+  return 'open';
+}
+function currentInstructorAssignmentTab() {
+  return INSTRUCTOR_ASSIGNMENT_TABS.some(t => t[0] === ui.assignments.tab) ? ui.assignments.tab : 'open';
+}
+function instructorAssignmentTabLabel(tab) {
+  const t = INSTRUCTOR_ASSIGNMENT_TABS.filter(x => x[0] === tab)[0];
+  return t ? t[1] : 'Open';
+}
+function instructorAssignmentTabsHTML() {
+  const active = currentInstructorAssignmentTab();
+  const counts = { open: 0, duesoon: 0, closed: 0 };
+  filteredAssignments().forEach(a => { counts[instructorAssignmentTabOf(a)] += 1; });
+  return INSTRUCTOR_ASSIGNMENT_TABS.map(t => {
+    const on = t[0] === active;
+    return '<button type="button" class="tab" role="tab" id="assignment-tab-' + t[0] + '" aria-selected="' + (on ? 'true' : 'false') + '" tabindex="' + (on ? '0' : '-1') + '" data-action="assignment-tab" data-tab="' + t[0] + '">' + t[1] + ' (' + counts[t[0]] + ')</button>';
+  }).join('');
+}
+function assignmentTabsHTML() {
+  const role = currentRole();
+  if (role === 'Student') return studentAssignmentTabsHTML();
+  if (role === 'Instructor') return instructorAssignmentTabsHTML();
+  return '';
+}
+function currentAssignmentTab() {
+  const role = currentRole();
+  if (role === 'Student') return currentStudentAssignmentTab();
+  if (role === 'Instructor') return currentInstructorAssignmentTab();
+  return '';
+}
+function studentAssignmentRowHTML(a, uid) {
+  const c = getCourse(a.courseId);
+  return '<div class="list-row"><div class="row-main"><p class="cell-main">' + esc(a.title) + '</p>' +
+    '<p class="small secondary">' + esc(c ? c.code + ' · ' + courseSection(c) : '') + ' · Due ' + esc(fmtDue(a.dueAt)) + '</p>' +
+    '<div class="assignment-row-meta">' + assignmentTypeChip(a.type) + monitorChip(!!a.monitor) + '</div></div>' +
+    '<div class="row-side">' + flowStatusChip(assignmentStatusFor(a, uid)) + '<button type="button" class="btn btn-secondary btn-sm" data-action="open-assignment" data-id="' + esc(a.id) + '">View assignment</button></div></div>';
+}
+function studentAssignmentsHTML() {
+  const uid = state.session.userId;
+  const active = currentStudentAssignmentTab();
+  const list = filteredAssignments().filter(a => studentAssignmentTabOf(a, uid) === active);
+  if (!list.length) {
+    const hasFilters = !!(ui.assignments.q.trim() || ui.assignments.course !== 'all');
+    if (hasFilters) return '<div class="empty-state">' + icon('search') + '<h2 class="card-title">No assignments match these filters.</h2><p>Clear the search or choose another course to see more work.</p><button type="button" class="btn btn-secondary" data-action="assignment-clear-filters">Clear filters</button></div>';
+    const empty = {
+      upcoming: ['calendar', 'No upcoming assignments', 'New work from your courses will appear here, grouped by due date.'],
+      pastdue: ['clock', 'No past due assignments', 'Work you did not submit before its deadline will appear here.'],
+      completed: ['check', 'No completed assignments yet', 'Assignments you submit will appear here.']
+    }[active];
+    return '<div class="empty-state">' + icon(empty[0]) + '<h2 class="card-title">' + empty[1] + '</h2><p>' + empty[2] + '</p></div>';
+  }
+  if (active === 'upcoming') {
+    const sorted = list.slice().sort((a, b) => new Date(a.dueAt) - new Date(b.dueAt));
+    const groups = [];
+    sorted.forEach(a => {
+      const key = manilaDayKey(a.dueAt);
+      let g = groups.filter(x => x.key === key)[0];
+      if (!g) { g = { key: key, dueAt: a.dueAt, items: [] }; groups.push(g); }
+      g.items.push(a);
+    });
+    return groups.map(g => '<section class="assignment-group" aria-label="Due ' + esc(fmtDayHeading(g.dueAt)) + '">' +
+      '<div class="assignment-group-head"><h2 class="assignment-group-title">' + esc(fmtDayHeading(g.dueAt)) + '</h2><span class="small secondary">' + g.items.length + ' ' + plural(g.items.length, 'assignment') + '</span></div>' +
+      '<div class="card card-flush"><div class="list-rows list-card-rows">' + g.items.map(a => studentAssignmentRowHTML(a, uid)).join('') + '</div></div></section>').join('');
+  }
+  const sorted = list.slice().sort((a, b) => new Date(b.dueAt) - new Date(a.dueAt));
+  return '<div class="card card-flush"><div class="list-rows list-card-rows">' + sorted.map(a => studentAssignmentRowHTML(a, uid)).join('') + '</div></div>';
+}
+function instructorAssignmentsHTML() {
+  const active = currentInstructorAssignmentTab();
+  const list = filteredAssignments().filter(a => instructorAssignmentTabOf(a) === active);
+  if (!list.length) {
+    const hasFilters = !!(ui.assignments.q.trim() || ui.assignments.course !== 'all');
+    if (hasFilters) return '<div class="empty-state">' + icon('search') + '<h2 class="card-title">No assignments match these filters.</h2><p>Clear the search or choose another course to see more work.</p><button type="button" class="btn btn-secondary" data-action="assignment-clear-filters">Clear filters</button></div>';
+    const empty = {
+      open: ['calendar', 'No open assignments', 'Assignments with a due date more than three days away will appear here.'],
+      duesoon: ['clock', 'No assignments due soon', 'Assignments due within three days will appear here.'],
+      closed: ['check', 'No closed assignments', 'Assignments whose due date has passed will appear here.']
+    }[active];
+    return '<div class="empty-state">' + icon(empty[0]) + '<h2 class="card-title">' + empty[1] + '</h2><p>' + empty[2] + '</p></div>';
+  }
+  const sorted = list.slice().sort((a, b) => active === 'closed' ? new Date(b.dueAt) - new Date(a.dueAt) : new Date(a.dueAt) - new Date(b.dueAt));
+  return assignmentTableHTML(sorted);
+}
+function assignmentListHTML() {
+  const role = currentRole();
+  if (role === 'Student') return studentAssignmentsHTML();
+  if (role === 'Instructor') return instructorAssignmentsHTML();
+  return assignmentTableHTML();
+}
+function assignmentTableHTML(listArg) {
   const role = currentRole(); const uid = state.session.userId;
-  const list = filteredAssignments().slice().sort((a, b) => new Date(a.dueAt) - new Date(b.dueAt));
+  const list = listArg || filteredAssignments().slice().sort((a, b) => new Date(a.dueAt) - new Date(b.dueAt));
   if (!list.length) {
     return '<div class="empty-state">' + icon('file-text') + '<h2 class="card-title">No assignments match these filters.</h2><p>Clear the search or choose another course to see more work.</p><button type="button" class="btn btn-secondary" data-action="assignment-clear-filters">Clear filters</button></div>';
   }
@@ -3362,6 +3544,16 @@ function writingExplanationHTML(uid, assignmentId) {
   }
   return html;
 }
+function assignmentReturnPath() {
+  return ui.assignmentReturn && ui.assignmentReturn.indexOf('/courses/') === 0 ? ui.assignmentReturn : '/assignments';
+}
+function assignmentBackHTML() {
+  const path = assignmentReturnPath();
+  const courseId = path !== '/assignments' ? decodeURIComponent(path.split('/')[2] || '') : '';
+  const course = courseId ? getCourse(courseId) : null;
+  const label = course ? 'Back to ' + (course.code || 'course') : (path !== '/assignments' ? 'Back to course' : 'Back to My assignments');
+  return '<a class="btn btn-secondary" href="#' + esc(path) + '">' + esc(label) + '</a>';
+}
 function assignmentWorkspaceMissing() {
   return pageHeading('Assignment', 'This assignment is not available for your role or term.', '<a class="btn btn-secondary" href="#/assignments">Back to My assignments</a>', 'assignment-missing-title') +
     '<div class="card system-card">' + icon('alert-circle') + '<h2 class="section-title">Assignment not found</h2><p>The assignment may belong to another term, or it is not part of your courses.</p><a class="btn btn-secondary" href="#/assignments">Go back to My assignments</a></div>';
@@ -3388,8 +3580,8 @@ function writingPage(role, opts) {
   const sig = computeSignal(draft);
   const latest = draft.timeline && draft.timeline.length ? draft.timeline[draft.timeline.length - 1] : null;
   const heading = isOther
-    ? pageHeading('Assignment', 'Read the details and submit your work. Your text stays in page memory.', '<a class="btn btn-secondary" href="#/assignments">Back to My assignments</a>', 'writing-page-title')
-    : pageHeading('Writing workspace', 'Draft, save, preview and submit your writing.', o.assignmentId ? '<a class="btn btn-secondary" href="#/assignments">Back to My assignments</a>' : '', 'writing-page-title');
+    ? pageHeading('Assignment', 'Read the details and submit your work. Your text stays in page memory.', o.assignmentId ? assignmentBackHTML() : '', 'writing-page-title')
+    : pageHeading('Writing workspace', 'Draft, save, preview and submit your writing.', o.assignmentId ? assignmentBackHTML() : '', 'writing-page-title');
   const topBanner = '<div class="banner banner-neutral">' + icon('shield') + '<p>Your writing stays in page memory. Typed, pasted and copied text is never written to browser storage. <strong>Save draft</strong> records only a word count and a time.</p></div>';
   const toolbarBtn = (cmd, iconName, label) => '<button type="button" class="icon-btn" data-action="writing-format" data-cmd="' + cmd + '" aria-label="' + label + '">' + icon(iconName, 'icon-sm') + '</button>';
   const main = '<div class="writing-main">' +
@@ -3586,7 +3778,7 @@ function codingPage(withBack) {
   const tab = ui.lab.tab || 'Output';
   const workspace = ui.lab.workspace === 'files' ? 'files' : 'editor';
   const output = tab === 'Output' ? p.output : (tab === 'Terminal' ? 'No commands typed. Use Run project to run the project.' : 'No problems found.');
-  const heading = pageHeading('Coding lab', 'Open a small project, read the code, run the project and compare the desktop and phone previews.', withBack ? '<a class="btn btn-secondary" href="#/assignments">Back to My assignments</a>' : '', 'coding-title');
+  const heading = pageHeading('Coding lab', 'Open a small project, read the code, run the project and compare the desktop and phone previews.', withBack ? assignmentBackHTML() : '', 'coding-title');
   const rail = '<aside class="lab-rail">' +
     '<section class="card"><div class="field"><label for="lab-project">Project</label><select class="select" id="lab-project">' + state.projects.map(x => '<option value="' + esc(x.id) + '"' + (x.id === p.id ? ' selected' : '') + '>' + esc(x.name) + '</option>').join('') + '</select></div>' +
       '<div class="card-head mt-4"><h2 class="card-title">Files</h2><span class="small secondary">' + esc(p.courseCode) + '</span></div>' +
@@ -4045,14 +4237,15 @@ function systemErrorPage() {
 const ui = {
   courses: { q: '', focusTab: false },
   students: { q: '' },
-  assignments: { q: '', course: 'all' },
+  assignments: { q: '', course: 'all', tab: 'upcoming' },
   integrity: { q: '', band: 'all' },
   users: { q: '', role: 'all', status: 'all' },
   audit: { q: '', role: 'all', category: 'all' },
   sessions: { q: '', course: 'all' },
   replay: { q: '', course: 'all', sort: 'recent' },
   lab: { projectId: 'p1', file: 'index.html', tab: 'Output', view: 'desktop', workspace: 'editor' },
-  writing: { assignmentId: null }
+  writing: { assignmentId: null },
+  assignmentReturn: '/assignments'
 };
 const actions = {};
 const filterUpdaters = {};
@@ -4183,15 +4376,42 @@ function clearStudentsFilters() {
 function setupAssignmentsFilters() {
   const search = $('#assignment-search'), course = $('#assignment-course'), list = $('#assignment-list');
   if (!search || !course || !list) return;
+  const role = currentRole();
+  const isStudent = role === 'Student';
+  const isInstructor = role === 'Instructor';
   const update = () => {
     ui.assignments.q = search.value; ui.assignments.course = course.value;
-    list.innerHTML = assignmentTableHTML();
+    const tabsEl = $('#assignment-tabs');
+    if (tabsEl) tabsEl.innerHTML = assignmentTabsHTML();
+    list.innerHTML = assignmentListHTML();
     enhanceTables(list);
-    const shown = filteredAssignments().length, total = assignmentsForCurrentUser().length;
-    const count = $('#assignment-count'); if (count) count.textContent = 'Showing ' + shown + ' of ' + total + ' ' + plural(total, 'assignment') + '.';
+    const filtered = filteredAssignments();
+    const shown = isStudent ? filtered.filter(a => studentAssignmentTabOf(a, state.session.userId) === currentStudentAssignmentTab()).length
+      : (isInstructor ? filtered.filter(a => instructorAssignmentTabOf(a) === currentInstructorAssignmentTab()).length : filtered.length);
+    const total = assignmentsForCurrentUser().length;
+    const count = $('#assignment-count');
+    if (count) count.textContent = isStudent
+      ? 'Showing ' + shown + ' of ' + total + ' ' + plural(total, 'assignment') + ' in ' + studentAssignmentTabLabel(currentStudentAssignmentTab()) + ' for ' + selectedTermLabel() + '.'
+      : (isInstructor
+        ? 'Showing ' + shown + ' of ' + total + ' ' + plural(total, 'assignment') + ' in ' + instructorAssignmentTabLabel(currentInstructorAssignmentTab()) + '.'
+        : 'Showing ' + shown + ' of ' + total + ' ' + plural(total, 'assignment') + '.');
     const clear = $('#assignment-clear'); if (clear) clear.hidden = !(ui.assignments.q || ui.assignments.course !== 'all');
   };
   search.addEventListener('input', update); course.addEventListener('change', update);
+  const tabsEl = $('#assignment-tabs');
+  if (tabsEl) tabsEl.addEventListener('keydown', (e) => {
+    const btns = $$('[role="tab"]', tabsEl);
+    const i = btns.indexOf(document.activeElement);
+    if (i < 0) return;
+    let next = null;
+    if (e.key === 'ArrowRight') next = (i + 1) % btns.length;
+    else if (e.key === 'ArrowLeft') next = (i - 1 + btns.length) % btns.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = btns.length - 1;
+    if (next === null) return;
+    e.preventDefault();
+    btns[next].click();
+  });
   filterUpdaters.assignments = update; update();
 }
 function clearAssignmentsFilters() {
@@ -4953,6 +5173,12 @@ Object.assign(actions, {
   'course-clear-filters': clearCoursesFilters,
   'students-clear-filters': clearStudentsFilters,
   'assignment-clear-filters': clearAssignmentsFilters,
+  'assignment-tab': (el) => {
+    ui.assignments.tab = el.dataset.tab;
+    if (filterUpdaters.assignments) filterUpdaters.assignments();
+    const tab = $('#assignment-tab-' + currentAssignmentTab());
+    if (tab) tab.focus({ preventScroll: true });
+  },
   'integrity-clear-filters': clearIntegrityFilters,
   'users-clear-filters': clearUsersFilters,
   'audit-clear-filters': clearAuditFilters,
@@ -5904,12 +6130,16 @@ Object.assign(actions, {
   'course-new': () => openCourseForm(null),
   'course-edit': (el) => openCourseForm(el.dataset.id),
   'open-assignment': (el) => {
-    if (currentRole() === 'Student') { go('/assignments/' + el.dataset.id); return; }
+    if (currentRole() === 'Student') {
+      ui.assignmentReturn = el.dataset.from === 'course' && el.dataset.course ? '/courses/' + encodeURIComponent(el.dataset.course) + '/assignments' : '/assignments';
+      go('/assignments/' + el.dataset.id);
+      return;
+    }
     openAssignmentDialog(el.dataset.id);
   },
   'assignment-new': () => openAssignmentForm(null),
   'assignment-edit': (el) => { const top = dialogStack[dialogStack.length - 1]; if (top && top.dataset.dialogId === 'assignment-detail') closeDialog(top, true); openAssignmentForm(el.dataset.id); },
-  'assignment-write': (el) => { const top = dialogStack[dialogStack.length - 1]; if (top && top.dataset.dialogId === 'assignment-detail') closeDialog(top, true); ui.writing.assignmentId = el.dataset.id; go('/assignments/' + el.dataset.id); },
+  'assignment-write': (el) => { const top = dialogStack[dialogStack.length - 1]; if (top && top.dataset.dialogId === 'assignment-detail') closeDialog(top, true); ui.writing.assignmentId = el.dataset.id; ui.assignmentReturn = '/assignments'; go('/assignments/' + el.dataset.id); },
   'assignment-case': (el) => { const top = dialogStack[dialogStack.length - 1]; if (top && top.dataset.dialogId === 'assignment-detail') closeDialog(top, true); openCaseDialog(el.dataset.case); },
   'open-case': (el) => openCaseDialog(el.dataset.id),
   'open-explanation': (el) => openExplanationDialog(el.dataset.case),
@@ -5928,7 +6158,7 @@ Object.assign(actions, {
   'reset-demo-ask': () => askResetDemo(),
   'notification-open': (el) => openNotification(el),
   'submission-case': (el) => { const top = dialogStack[dialogStack.length - 1]; if (top && top.dataset.dialogId === 'submission-detail') closeDialog(top, true); openCaseDialog(el.dataset.case); },
-  'submission-writing': (el) => { const top = dialogStack[dialogStack.length - 1]; if (top && top.dataset.dialogId === 'submission-detail') closeDialog(top, true); ui.writing.assignmentId = el.dataset.assignment; go('/assignments/' + el.dataset.assignment); },
+  'submission-writing': (el) => { const top = dialogStack[dialogStack.length - 1]; if (top && top.dataset.dialogId === 'submission-detail') closeDialog(top, true); ui.writing.assignmentId = el.dataset.assignment; ui.assignmentReturn = '/assignments'; go('/assignments/' + el.dataset.assignment); },
   'term-new': () => openTermForm(null),
   'term-edit': (el) => openTermForm(el.dataset.id),
   'term-set-current': (el) => setCurrentTerm(el.dataset.id),

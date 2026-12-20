@@ -4,14 +4,15 @@
 const ui = {
   courses: { q: '', focusTab: false },
   students: { q: '' },
-  assignments: { q: '', course: 'all' },
+  assignments: { q: '', course: 'all', tab: 'upcoming' },
   integrity: { q: '', band: 'all' },
   users: { q: '', role: 'all', status: 'all' },
   audit: { q: '', role: 'all', category: 'all' },
   sessions: { q: '', course: 'all' },
   replay: { q: '', course: 'all', sort: 'recent' },
   lab: { projectId: 'p1', file: 'index.html', tab: 'Output', view: 'desktop', workspace: 'editor' },
-  writing: { assignmentId: null }
+  writing: { assignmentId: null },
+  assignmentReturn: '/assignments'
 };
 const actions = {};
 const filterUpdaters = {};
@@ -142,15 +143,42 @@ function clearStudentsFilters() {
 function setupAssignmentsFilters() {
   const search = $('#assignment-search'), course = $('#assignment-course'), list = $('#assignment-list');
   if (!search || !course || !list) return;
+  const role = currentRole();
+  const isStudent = role === 'Student';
+  const isInstructor = role === 'Instructor';
   const update = () => {
     ui.assignments.q = search.value; ui.assignments.course = course.value;
-    list.innerHTML = assignmentTableHTML();
+    const tabsEl = $('#assignment-tabs');
+    if (tabsEl) tabsEl.innerHTML = assignmentTabsHTML();
+    list.innerHTML = assignmentListHTML();
     enhanceTables(list);
-    const shown = filteredAssignments().length, total = assignmentsForCurrentUser().length;
-    const count = $('#assignment-count'); if (count) count.textContent = 'Showing ' + shown + ' of ' + total + ' ' + plural(total, 'assignment') + '.';
+    const filtered = filteredAssignments();
+    const shown = isStudent ? filtered.filter(a => studentAssignmentTabOf(a, state.session.userId) === currentStudentAssignmentTab()).length
+      : (isInstructor ? filtered.filter(a => instructorAssignmentTabOf(a) === currentInstructorAssignmentTab()).length : filtered.length);
+    const total = assignmentsForCurrentUser().length;
+    const count = $('#assignment-count');
+    if (count) count.textContent = isStudent
+      ? 'Showing ' + shown + ' of ' + total + ' ' + plural(total, 'assignment') + ' in ' + studentAssignmentTabLabel(currentStudentAssignmentTab()) + ' for ' + selectedTermLabel() + '.'
+      : (isInstructor
+        ? 'Showing ' + shown + ' of ' + total + ' ' + plural(total, 'assignment') + ' in ' + instructorAssignmentTabLabel(currentInstructorAssignmentTab()) + '.'
+        : 'Showing ' + shown + ' of ' + total + ' ' + plural(total, 'assignment') + '.');
     const clear = $('#assignment-clear'); if (clear) clear.hidden = !(ui.assignments.q || ui.assignments.course !== 'all');
   };
   search.addEventListener('input', update); course.addEventListener('change', update);
+  const tabsEl = $('#assignment-tabs');
+  if (tabsEl) tabsEl.addEventListener('keydown', (e) => {
+    const btns = $$('[role="tab"]', tabsEl);
+    const i = btns.indexOf(document.activeElement);
+    if (i < 0) return;
+    let next = null;
+    if (e.key === 'ArrowRight') next = (i + 1) % btns.length;
+    else if (e.key === 'ArrowLeft') next = (i - 1 + btns.length) % btns.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = btns.length - 1;
+    if (next === null) return;
+    e.preventDefault();
+    btns[next].click();
+  });
   filterUpdaters.assignments = update; update();
 }
 function clearAssignmentsFilters() {
@@ -912,6 +940,12 @@ Object.assign(actions, {
   'course-clear-filters': clearCoursesFilters,
   'students-clear-filters': clearStudentsFilters,
   'assignment-clear-filters': clearAssignmentsFilters,
+  'assignment-tab': (el) => {
+    ui.assignments.tab = el.dataset.tab;
+    if (filterUpdaters.assignments) filterUpdaters.assignments();
+    const tab = $('#assignment-tab-' + currentAssignmentTab());
+    if (tab) tab.focus({ preventScroll: true });
+  },
   'integrity-clear-filters': clearIntegrityFilters,
   'users-clear-filters': clearUsersFilters,
   'audit-clear-filters': clearAuditFilters,

@@ -56,10 +56,10 @@ Each role sees only its own navigation and data. Access is checked in the interf
 | Name | Hex | Role | Text use |
 |---|---|---|---|
 | Ink | `#171717` | Primary text, dark surfaces (sidebar, code editor, terminal, replay player, sign-in brand panel) | Text on white and amber |
-| Red | `#B71C1C` | Primary action fill, on buttons only | White text on red at 6.6:1. Never red text on white |
-| Amber | `#f5ab29` | Active navigation marker, warning chips | Never as text on white. Fill only, with ink text |
-| White | `#ffffff` | Cards, dialogs, inputs, text on ink and crimson | Body text on light surfaces |
-| Crimson | `#a60212` | Errors, destructive actions, elevated signal, follow-up required | Text on white and tints. Never on ink |
+| Red | `#B71C1C` | Primary action fill, all badges and chips, logo left half | White text on red at 6.6:1. Never red text on white |
+| Amber | `#f5ab29` | Active navigation tint, warning banners, progress fill, logo right quarter | Never as text on white. Fill only, with ink text |
+| White | `#ffffff` | Cards, dialogs, inputs, text on ink, red and crimson | Body text on light surfaces |
+| Crimson | `#a60212` | Errors, danger buttons, destructive actions | Text on white and tints. Never on ink |
 
 **Derived neutrals and tints**
 
@@ -81,6 +81,7 @@ Each role sees only its own navigation and data. Access is checked in the interf
 | Meaning | Treatment |
 |---|---|
 | Primary action | Red fill, white text |
+| Badges and status chips | Red fill, white text, label and icon |
 | Secondary action | White fill, ink text, control border |
 | Danger | Crimson fill with white text, or crimson text on white |
 | Warning | Amber chip with ink text |
@@ -96,7 +97,7 @@ Status is never shown by color alone. Every chip and banner also has a text labe
 **Contrast rules**
 
 - Amber is a fill, never a text or outline color on white. Amber on white is about 2:1.
-- Red is a button fill only, always with white text at 6.6:1. Red never sets small text on white. Crimson carries danger text.
+- Red is a button and badge fill, always with white text at 6.6:1. Red never sets small text on white. Crimson carries danger text.
 - Crimson is text or fill on white and tints, never on ink. Crimson on ink is about 2.5:1.
 - Muted `#6B7280` is for white and canvas only. On the amber tint it falls below 4.5:1. Use ink soft on any tinted surface.
 - `#E5E7EB` and `#9CA3AF` are not for controls or icons on white. They fall below 3:1. Use them only for decoration, and use the control border for anything the person has to find or operate.
@@ -119,7 +120,7 @@ Components use these names, not raw hex values.
 | `--color-action` | `#f5ab29` | Amber |
 | `--color-action-hover` | `#E0991F` | Accent hover |
 | `--color-action-text` | `#171717` | Ink on amber |
-| `--color-action-solid` | `#B71C1C` | Red (primary button fill) |
+| `--color-action-solid` | `#B71C1C` | Red (primary button fill and badge fill) |
 | `--color-action-solid-hover` | `#8E1414` | Red hover |
 | `--color-action-solid-text` | `#ffffff` | White on red |
 | `--color-accent-tint` | `#FEF3DC` | Amber tint |
@@ -189,7 +190,7 @@ Amber is not a focus ring on white. It is about 2:1 there, below the 3:1 minimum
 
 ### 4.6 Logo, icons and imagery
 
-- **Logo:** the Provenance mark. It has a crimson left half and an amber right top quarter, with no background.
+- **Logo:** the Provenance mark. It has a red left half (`#B71C1C`) and an amber right top quarter, with no background.
 - **Icons:** one consistent line family (24px grid, 1.5 to 1.7 stroke, rounded ends). Use SVG, never emoji. Decorative icons beside visible text are hidden from assistive technology. Icon-only buttons always have an accessible name.
 - **Imagery:** none. The product has no photographs or illustrations.
 - **Charts:** ink as the main series, amber as the second, and crimson only for elevated or problem values.
@@ -365,22 +366,22 @@ Each dialog places its primary action at the bottom right. Danger actions are al
 
 | Band | Score | Treatment | Label |
 |---|---|---|---|
-| Low | 0 to 29 | Light grey, ink-soft text | "Low signal" |
-| Review suggested | 30 to 59 | Amber, ink text | "Review suggested" |
-| Elevated | 60 to 100 | Crimson tint, crimson text | "Elevated signal" |
+| Low | 0 to 29 | Red fill, white text, info icon | "Low signal" |
+| Review suggested | 30 to 59 | Red fill, white text, search icon | "Review suggested" |
+| Elevated | 60 to 100 | Red fill, white text, alert icon | "Elevated signal" |
 
 **Review states**
 
 | State | Label | Treatment |
 |---|---|---|
-| No review yet | "No review yet" | Light grey |
-| Awaiting review | "Awaiting review" | Light grey |
-| Needs context | "Needs context" | Amber |
-| Explanation received | "Explanation received" | Neutral with info icon |
-| Cleared | "Cleared" | Ink, white text, check icon |
-| Follow-up required | "Follow-up required" | Crimson, white text |
+| No review yet | "No review yet" | Red fill, white text |
+| Awaiting review | "Awaiting review" | Red fill, white text |
+| Needs context | "Needs context" | Red fill, white text, clock icon |
+| Explanation received | "Explanation received" | Red fill, white text, info icon |
+| Cleared | "Cleared" | Red fill, white text, check icon |
+| Follow-up required | "Follow-up required" | Red fill, white text, flag icon |
 
-Other chips cover role (Administrator, Instructor, Student), assignment type (Essay, Coding, Other), assignment state (Open, Due soon, Submitted, Closed), monitor state (Advisory on, Off) and term state (Current, Past, Upcoming). Term chips use text labels, with no green: Current is an ink chip with a check, Past is neutral with a lock, Upcoming is amber with a clock.
+Every badge and chip uses the brand red fill with white text. The label and its icon carry the state, so color never stands alone. Other chips cover role (Administrator, Instructor, Student), assignment type (Essay, Coding, Other), assignment state (Open, Due soon, Submitted, Closed), monitor state (Advisory on, Off) and term state (Current, Past, Upcoming). Term chips use text labels, with no green: Current has a check, Past has a lock and Upcoming has a clock. The demo badge, chart tags and count badges use the same red.
 
 ### 7.5 Banners and notices
 
@@ -497,9 +498,9 @@ Every list uses the same filter pattern: a search box and one or more dropdowns,
 | PG-01 | Sign in | `#/` | Everyone | Choose a demo account or sign in with email and password |
 | PG-02 | Overview | `#/overview` | All roles | Role-specific summary and next actions; for Administrators, KPI cards, term charts, review queue and next actions |
 | PG-03 | Courses | `#/courses` | All roles | Browse course sections for the selected term, including past semesters; create or edit courses |
-| PG-03b | Course page | `#/courses/<id>`, `#/courses/<id>/assignments`, `#/courses/<id>/members` | All roles | One course with Posts, Assignments and Members tabs. Opens from My courses in place of the old course detail dialog. Edit course opens the course form |
+| PG-03b | Course page | `#/courses/<id>`, `#/courses/<id>/assignments`, `#/courses/<id>/members` | All roles | One course with Posts, Assignments and Members tabs. Opens from My courses in place of the old course detail dialog. The course code, section, description, term, instructor and student count sit together under the title with no summary card. Edit course opens the course form. For Instructors and Administrators, the Assignments tab groups work under Upcoming and Past due and sorts each group by due date |
 | PG-03a | Students and instructors | `#/students` | Administrator, Instructor | Subject, section, instructor and students per section for the selected term; past semesters open from the top term dropdown |
-| PG-04 | Assignments / My assignments | `#/assignments` | Instructor, Student | Assignments with type chip, due dates and monitor status for the selected term. For Students, opening an assignment goes to `#/assignments/<id>` |
+| PG-04 | Assignments / My assignments | `#/assignments` | Instructor, Student | Assignments with type chip, due dates and monitor status for the selected term. For Students, tabs split work into Upcoming, Past due and Completed, and Upcoming groups assignments by due date. For Instructors, tabs split work into Open, Due soon and Closed. Opening an assignment goes to `#/assignments/<id>`, and the Back button returns to the course page when the assignment was opened from a course |
 | PG-05 | Essay workspace | `#/assignments/<id>` (Essay) | Student | Write, save, preview and submit; see the signal and events. Old `#/writing` redirects to `#/assignments` |
 | PG-06 | Coding workspace | `#/assignments/<id>` (Coding) | Student | Coding lab with Editor and Project files tabs, project rail, simulated runner and live preview. Old `#/coding` redirects to `#/assignments` |
 | PG-06a | Other assignment | `#/assignments/<id>` (Other) | Student | Assignment details and submission only |
@@ -541,7 +542,7 @@ Every list uses the same filter pattern: a search box and one or more dropdowns,
 - **At 980px and wider:** the side column sits beside the editor, 280px wide at 980–1079px and 320px at 1080px and wider.
 - **Below 980px:** the side column stacks below the editor and assignment details. The page description says "The advisory signal is simulated and advisory." and does not promise "beside".
 - **On phones:** the toolbar is a 4-column grid (4 + 3) with 44px buttons. The draft title field is at least 44px high. The writing area uses 16px text.
-- **Other assignments (PG-06a):** the same editor and submission rules, without the signal, timeline or explanation columns. The heading is "Assignment" and the page has a Back to My assignments button.
+- **Other assignments (PG-06a):** the same editor and submission rules, without the signal, timeline or explanation columns. The heading is "Assignment" and the Back button returns to the course page or to My assignments.
 - **Rules kept:** the 40-word minimum, advisory wording, the monitor switch and disclosure, and the same button and toast wording as before.
 
 ### 10.4 Coding lab (PG-06, assignment type Coding)
@@ -552,7 +553,7 @@ Every list uses the same filter pattern: a search box and one or more dropdowns,
 - **Bottom:** console with Terminal, Output and Problems tabs.
 - **Right (1240px and wider):** live web preview with Desktop and Phone views.
 - **On phones:** file buttons are at least 44px high. The rail, editor, console and preview stack in one column.
-- **Entry:** a Coding assignment in My assignments opens this workspace at `#/assignments/<id>`, with a Back to My assignments button.
+- **Entry:** a Coding assignment in My assignments opens this workspace at `#/assignments/<id>`. The Back button returns to the course page when the assignment was opened from a course, and to My assignments otherwise.
 
 ### 10.5 Replay player (PG-10)
 
@@ -561,7 +562,7 @@ Every list uses the same filter pattern: a search box and one or more dropdowns,
 - **Split layout:** the player holds two panes. The left pane is the student's own editor, with the student's console and, for non-JavaScript sessions, the web viewer below the editor. The right pane is the instructor's editor, with the instructor's console and, for non-JavaScript sessions, the web viewer below the editor. Each editor, console and web viewer has a small outer margin inside its pane. The student's pane is always editable and runnable, including during playback.
 - **Language and web viewer:** each session has a language (JavaScript, HTML or CSS). The web viewer shows only when the session language is not JavaScript. JavaScript sessions show the console only. The language appears in the player header and on the replay card.
 - **Instructor pane:** playback types the recorded code out from the checkpoints in sequence, character by character with short pauses at line breaks. A small "Instructor is typing…" indicator with a blinking caret shows while the code is typed, and the editor scrolls to the newest line. While paused the student can edit and run the instructor's code. Pressing Play resets the instructor's code to the recorded state at the current step and shows the notice "Your edits were reset to the instructor's code." A "Copy to my editor" button copies the instructor's code into the student's editor.
-- **Time and transport controls:** the section label, timeline and playback controls sit inside the instructor pane, below the instructor editor. Back 10 sec, Play or Pause replay and Forward 10 sec are icon-only buttons on the left of the time slider, like a video player, with a time readout such as "7:12 / 18:00" on the right. Back and Forward are disabled at the start and end. The Go to timestamp field and its Go button are removed. The previous and next step buttons are removed.
+- **Time and transport controls:** the section label, timeline and playback controls sit inside one boxed control bar in the instructor pane, below the instructor editor. The box has a white surface, a thin border, rounded corners and a card shadow, like a video player control bar. From left to right it holds Back 10 sec, Play or Pause replay, Forward 10 sec, the time slider and a time readout such as "7:12 / 18:00". The transport buttons are 44px icon-only buttons, the slider track is thicker with a visible playhead, and Back and Forward are disabled at the start and end. The Go to timestamp field and its Go button are removed. The previous and next step buttons are removed.
 - **Timeline and sections:** the time slider covers the whole session in seconds and has a visible playhead on the progress line. Each session step is a clickable section marker at its start, labelled with its section number, time and title, for example "Section 3 · 7:12 · Split the text into words". Hovering or focusing a marker shows that label, and pressing it jumps to the section start. The range input over the line supports dragging and arrow keys; dragging seeks to the exact second and updates the instructor code immediately without changing whether playback is running. Only the step label "Section X of Y · type" shows above the slider. Section descriptions (captions) are not shown, because the replay has no audio and no video subtitles. The player opens at the saved section, and the time readout, slider and instructor code stay in sync. The top of the player holds only the session header, notice, tabs and panes. There is no session steps side column.
 - **Personal code copy:** the Save code copy button saves the code for the current step as a text file. Your copy does not change the instructor's version.
 - **Recording language:** Start recording asks for a session title, a course and a language. The language is saved with the session.
@@ -576,7 +577,10 @@ Every list uses the same filter pattern: a search box and one or more dropdowns,
 - **Each section card:** shows the subject (course code and title), the section chip, the instructor, the term label and the student count. A table below lists each student with name, email and programme or year. On phones the table becomes labelled stacked cards.
 - **Term:** the page has no Term dropdown of its own. It uses the selected term from the top bar, including past semesters, and shows the past-term read-only banner when that term is past.
 - **Search:** filters sections by subject, section, instructor, student name or student email.
-- **Course cards and dialog:** course cards show code, section and title. The course detail dialog shows the subject, section, instructor, student count and a Students in this section table. Students see names and programme, without email.
+- **Course cards and dialog:** course cards show code, section and title. The course page shows the title, then the code and section label, description, term, instructor and student count together under the title, with no separate summary card. Its Members tab holds the instructor and the student roster table. Students see names and programme, without email.
+- **My assignments (Student):** three tabs, Upcoming, Past due and Completed, each with a count. Upcoming lists open work grouped under due date headings in Asia/Manila time, with Today and Tomorrow labels. Past due lists unsubmitted work whose due date has passed. Completed lists submitted work. Search and the Course dropdown filter all three tabs. Tabs use Left, Right, Home and End keys.
+- **Assignments (Instructor):** three tabs, Open, Due soon and Closed, each with a count. Open lists work due in more than three days, Due soon lists work due within three days and Closed lists work whose due date has passed. The Open and Due soon tabs sort by the nearest due date first, and Closed sorts the most recent due date first. Search and the Course dropdown filter all three tabs. Tabs use Left, Right, Home and End keys.
+- **Course Assignments tab:** for Instructors and Administrators, assignments sit under Upcoming and Past due headings, sorted by due date. Upcoming holds work whose due date has not passed, nearest first. Past due holds work whose due date has passed, most recent first. The group heading shows the count. Students keep the plain list. Recorded sessions stay below.
 - **Course form:** course code, section and title are required. A new course uses the selected term from the top bar; editing keeps the course term. The same code and section cannot be added twice in one term. My courses shows the same fields and no term selector in its toolbar.
 
 ### 10.7 Administrator overview dashboard (PG-02)
@@ -596,7 +600,7 @@ Every list uses the same filter pattern: a search box and one or more dropdowns,
 
 **Sign in:** choose a demo role or enter credentials. Wrong or inactive accounts get an inline alert. Success shows a toast and opens the Overview.
 
-**Work on an assignment (Student):** open My assignments and choose an assignment. An Essay assignment opens the writing workspace, a Coding assignment opens the coding lab, and an Other assignment shows details and submission only. In the writing editor, write and press Save draft, then Submit writing. Fewer than 40 words shows a warning. Confirm in the dialog, and a toast reports that the signal does not change the grade. Optionally add an explanation.
+**Work on an assignment (Student):** open My assignments and pick a tab: Upcoming, Past due or Completed. Upcoming work is grouped by due date. Choose an assignment. An Essay assignment opens the writing workspace, a Coding assignment opens the coding lab, and an Other assignment shows details and submission only. When the assignment was opened from a course page, the Back button returns to that course's Assignments tab. In the writing editor, write and press Save draft, then Submit writing. Fewer than 40 words shows a warning. Confirm in the dialog, and a toast reports that the signal does not change the grade. Optionally add an explanation.
 
 **Change term (any role):** use the single Term dropdown in the shell term bar. The data, KPIs and lists change to the selected term. Instructors and Students see only terms where they have records; Administrators see all terms, including past semesters. A past term shows the read-only banner and blocks record changes. An Administrator can create, edit, close and set the current term in the Academic terms section of Privacy and settings.
 
