@@ -155,7 +155,7 @@
         if (i === bi) cam = applied;
         let op = 1;
         if (i === bi) {
-          const fade = L.beat.fade == null ? 0.22 : L.beat.fade;
+          const fade = L.beat.fade == null ? 0.14 : L.beat.fade;
           op = fade <= 0 ? 1 : clamp((lt - (L.beat.start || 0)) / fade, 0, 1);
         }
         L.layer.style.opacity = op;
@@ -226,7 +226,8 @@
   const BUILDERS = {};
 
   BUILDERS.typo = function (def) {
-    const el = H('<section class="scene typo ' + (def.cls || '') + '">' + (def.grid ? '<div class="grid"></div>' : '') +
+    const el = H('<section class="scene typo ' + (def.cls || '') + '"><div class="rail"></div>' + (def.grid ? '<div class="grid"></div>' : '') +
+      '<div class="backmark">' + LOGO + '</div>' +
       '<div class="inner"><div class="wrap"><div class="rule"></div>' +
       def.lines.map(l => '<div class="tline ' + (l.cls || '') + '"><span class="in">' + l.html + '</span></div>').join('') +
       '</div></div>' + brandmarkHTML() + '</section>');
@@ -247,7 +248,7 @@
   function buildBrand(def) {
     const mode = def.mode || 'brand';
     const cls = mode === 'endcard' ? 'endcard' : (mode === 'titlecard' ? 'titlecard' : 'reveal');
-    const el = H('<section class="scene brandscene ' + cls + '"><div class="inner">' +
+    const el = H('<section class="scene brandscene ' + cls + '"><div class="bg"></div><div class="backmark">' + LOGO + '</div><div class="accentbar a"></div><div class="accentbar b"></div><div class="inner">' +
       (mode === 'titlecard' ? '' : '') +
       '<div class="logo">' + LOGO + '</div>' +
       '<div class="wordmask"><div class="word"><span class="linner" style="display:block">Provenance</span></div></div>' +
@@ -284,7 +285,7 @@
 
   BUILDERS.montage = function (def, spec) {
     const cards = def.cards;
-    const el = H('<section class="scene montage"><div class="head">' +
+    const el = H('<section class="scene montage"><div class="bg"></div><div class="rail"></div><div class="backmark">' + LOGO + '</div><div class="head">' +
       '<div class="eyebrow"><i></i>One workspace</div>' +
       '<div class="headline">' + def.headline.map(l => '<div class="line"><span class="linner">' + esc(l) + '</span></div>').join('') + '</div>' +
       '</div><div class="stage"></div>' + brandmarkHTML() + '</section>');
@@ -326,7 +327,7 @@
   BUILDERS.product = function (def, spec) {
     const roleName = ({ admin: 'Administrator', instr: 'Instructor', student: 'Student' })[def.role] || def.role;
     const role = ROLES[roleName];
-    const el = H('<section class="scene product ' + def.device + '"><div class="bg"></div>' +
+    const el = H('<section class="scene product ' + def.device + '"><div class="bg"></div><div class="glow"></div><div class="prail"></div><div class="backmark pback">' + LOGO + '</div>' +
       '<div class="left"><div class="rolechip"><i></i>' + esc(roleName) + ' · ' + esc(PEOPLE[roleName]) + '</div>' +
       '<div class="headline">' + def.headline.map(l => '<div class="line"><span class="linner">' + esc(l) + '</span></div>').join('') + '</div>' +
       (def.support ? '<p class="support">' + esc(def.support) + '</p>' : '') +
@@ -359,7 +360,7 @@
   };
 
   BUILDERS.duo = function (def, spec) {
-    const el = H('<section class="scene duo"><div class="bg" style="position:absolute;inset:0;background:radial-gradient(ellipse 1000px 520px at 50% 100%, #FEF3DC 0%, rgba(255,255,255,0) 70%)"></div>' +
+    const el = H('<section class="scene duo"><div class="bg"></div><div class="rail"></div><div class="backmark">' + LOGO + '</div>' +
       '<div class="head"><div class="headline">' + def.headline.map(l => '<div class="line"><span class="linner">' + esc(l) + '</span></div>').join('') + '</div></div>' +
       brandmarkHTML() + '</section>');
     const lines = [...el.querySelectorAll('.headline .linner')];
@@ -387,8 +388,13 @@
   BUILDERS.chapter = function (def, spec) {
     const r = ROLES[def.role];
     const mirror = !!def.mirror;
-    const el = H('<section class="scene chapter" style="--accent:' + r.accent + ';--tint:' + r.tint + ';--onaccent:' + r.on + '"><div class="panel"></div><div class="bar"></div></section>');
+    const numMap = { Administrator: '01', Instructor: '02', Student: '03' };
+    const num = numMap[def.role] || '01';
+    const el = H('<section class="scene chapter" style="--accent:' + r.accent + ';--tint:' + r.tint + ';--onaccent:' + r.on + '"><div class="bg"></div><div class="panel"></div><div class="bar"></div>' +
+      '<div class="bignum" style="' + (mirror ? 'left:40px' : 'right:20px') + ';bottom:-150px">' + num + '</div>' +
+      '<div class="backmark" style="' + (mirror ? 'right:-180px' : 'left:-180px') + ';top:-280px">' + LOGO + '</div></section>');
     el.style.setProperty('--accent', r.accent);
+    el.style.setProperty('--glowc', r.glow);
     const panel = el.querySelector('.panel'), bar = el.querySelector('.bar');
     const panelW = def.device === 'phone' ? 940 : 1020;
     if (!mirror) { panel.style.left = (1920 - panelW) + 'px'; panel.style.width = panelW + 'px'; panel.style.borderRadius = '56px 0 0 56px'; bar.style.left = (1920 - panelW) + 'px'; }
@@ -444,7 +450,7 @@
   };
 
   BUILDERS.handoff = function (def, spec) {
-    const el = H('<section class="scene handoff"><div class="bg"></div>' +
+    const el = H('<section class="scene handoff"><div class="bg"></div><div class="bg2"></div><div class="rail"></div><div class="backmark">' + LOGO + '</div>' +
       '<div class="head"><div class="kicker"><i></i>' + esc(def.kicker) + '</div><div class="headline"><div class="line"><span class="linner">' + esc(def.headline) + '</span></div></div></div>' +
       '<svg class="paths" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg></section>');
     el.style.setProperty('--tint', '#F3F4F6');
@@ -503,7 +509,7 @@
   };
 
   BUILDERS.intro = function (def, spec) {
-    const el = H('<section class="scene intro"><div class="bg"></div>' +
+    const el = H('<section class="scene intro"><div class="bg"></div><div class="rail"></div><div class="backmark">' + LOGO + '</div>' +
       '<div class="left"><div class="ilogolock">' + LOGO + '<span>Provenance</span></div>' +
       '<div class="iheadline">' + def.headline.map(l => '<div class="line"><span class="linner">' + esc(l) + '</span></div>').join('') + '</div>' +
       '<p class="isupport">' + esc(def.support) + '</p>' +
@@ -533,7 +539,7 @@
 
   BUILDERS.map = function (def, spec) {
     const T = def.times;
-    const el = H('<section class="scene map"><div class="bg"></div>' +
+    const el = H('<section class="scene map"><div class="bg"></div><div class="rail"></div><div class="backmark">' + LOGO + '</div>' +
       '<div class="head"><div class="eyebrow"><i></i>System map</div><div class="headline"><div class="line"><span class="linner">One clear loop.</span></div></div></div>' +
       '<div class="legend"><span><i style="background:#f5ab29"></i>Every arrow is a real feature you will see in this tour</span></div>' +
       '<svg class="flows" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>' +
@@ -553,14 +559,14 @@
       const y = row.y, x1 = row.x1, x2 = row.x2, dirRight = x2 > x1;
       const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
       path.setAttribute('d', 'M ' + x1 + ' ' + y + ' L ' + x2 + ' ' + y);
-      path.setAttribute('fill', 'none'); path.setAttribute('stroke', '#171717'); path.setAttribute('stroke-width', '2.5'); path.setAttribute('stroke-linecap', 'round');
+      path.setAttribute('fill', 'none'); path.setAttribute('stroke', '#EDEDED'); path.setAttribute('stroke-width', '2.5'); path.setAttribute('stroke-linecap', 'round');
       const len = Math.abs(x2 - x1);
       path.style.strokeDasharray = len;
       svg.appendChild(path);
       const head = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
       const tipX = x2 + (dirRight ? 8 : -8);
       head.setAttribute('points', dirRight ? (tipX + ',' + y + ' ' + (tipX - 18) + ',' + (y - 9) + ' ' + (tipX - 18) + ',' + (y + 9)) : (tipX + ',' + y + ' ' + (tipX + 18) + ',' + (y - 9) + ' ' + (tipX + 18) + ',' + (y + 9)));
-      head.setAttribute('fill', '#171717');
+      head.setAttribute('fill', '#F5F5F5');
       svg.appendChild(head);
       const dots = [0, 1, 2, 3].map(() => {
         const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
@@ -626,7 +632,7 @@
   BUILDERS.outro = function (def, spec) {
     const T = def.times;
     const el = H('<section class="scene outro">' +
-      '<div class="phaseA"><div class="bg"></div>' +
+      '<div class="phaseA"><div class="bg"></div><div class="a-rail"></div><div class="a-backmark">' + LOGO + '</div>' +
       '<div class="brandtop">' + LOGO + '<span>Provenance</span></div>' +
       '<div class="ahead"><div class="line"><span class="linner">One assignment.</span></div><div class="line"><span class="linner">Three roles.</span></div></div>' +
       '<div class="roles">' + ['Administrator', 'Instructor', 'Student'].map((role) => {
@@ -646,7 +652,7 @@
       '</div></div></div></section>');
     const phaseA = el.querySelector('.phaseA'), phaseB = el.querySelector('.phaseB');
     const bBrand = phaseB.querySelector('.brandscene');
-    phaseB.style.background = '#fff';
+    phaseB.style.background = '#171717';
     phaseB.style.opacity = 0;
     const aLines = [...el.querySelectorAll('.ahead .linner')];
     const cards = [...el.querySelectorAll('.rcard')];
@@ -703,10 +709,34 @@
       stage.appendChild(scene.el);
       built.push({ def, el: scene.el, update: scene.update });
     }
+    const w = document.createElement('div');
+    w.id = 'wipe';
+    w.innerHTML = '<div class="sheet"><div class="panel"></div><div class="s1"></div><div class="s2"></div><div class="s3"></div><div class="s4"></div>' +
+      '<div class="center">' + LOGO + '<div class="l"></div><div class="w">Provenance</div></div></div>';
+    stage.appendChild(w);
     // preload images
     return Promise.all([...document.images].map(img => img.complete ? 0 : new Promise(r => { img.onload = r; img.onerror = r; }))).then(() => document.fonts.ready);
   };
   window.renderAt = function (tAbs) {
+    // branded scene wipe: slides in over the cut, slides out on the new scene
+    const wi = document.getElementById('wipe');
+    if (wi) {
+      let active = false;
+      for (let i = 1; i < built.length; i++) {
+        const b = built[i].def.start;
+        const dt = tAbs - b;
+        if (dt >= -0.2 && dt <= 0.3) {
+          active = true;
+          let x;
+          if (dt < 0) { const p = (dt + 0.2) / 0.2; x = -102 + 102 * eOut(p); }
+          else { const p = dt / 0.3; x = 102 * (p * p); }
+          wi.style.display = 'block';
+          wi.querySelector('.sheet').style.transform = 'translateX(' + x + '%)';
+          break;
+        }
+      }
+      if (!active) wi.style.display = 'none';
+    }
     for (const s of built) {
       const lt = tAbs - s.def.start;
       const dur = s.def.end - s.def.start;

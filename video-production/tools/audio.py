@@ -51,7 +51,7 @@ CHORDS = {
     'A/C#':  [49, 52, 57, 61, 64],
 }
 
-def synth_music(duration, bpm, prog, pluck_gain=1.0, seed=7):
+def synth_music(duration, bpm, prog, pluck_gain=1.0, seed=7, drums='soft'):
     rng = np.random.default_rng(seed)
     n = int(round(duration * SR))
     out = np.zeros((n, 2), dtype=np.float64)
@@ -113,6 +113,28 @@ def synth_music(duration, bpm, prog, pluck_gain=1.0, seed=7):
             pan = (-0.25, 0.25, -0.1, 0.15)[si % 4]
             accent = 1.0 if si % 4 == 0 else 0.72
             add(ps, t0 + si * sixteenth + rng.uniform(-0.004, 0.004), 0.052 * pluck_gain * accent, pan)
+        # drums: kick + clap + hats, brand-forward for the promo, soft pulse for the walkthrough
+        if drums:
+            for b in range(4):
+                if drums == 'full' or b in (0, 2):
+                    kd = 0.34; kn = int(kd * SR); kt = np.arange(kn) / SR
+                    kf = 46 + 120 * np.exp(-kt / 0.028)
+                    kph = 2 * math.pi * np.cumsum(kf) / SR
+                    kenv = np.exp(-kt / 0.13) * np.minimum(1, kt / 0.002)
+                    ks = np.sin(kph) * kenv * (0.30 if drums == 'full' else 0.15)
+                    add(ks, t0 + b * beat, 1.0)
+                if drums == 'full' and b in (1, 3):
+                    cl = 0.18; cn = int(cl * SR); ct = np.arange(cn) / SR
+                    nz = rng.normal(0, 1, cn)
+                    sn = (np.sin(2 * math.pi * 205 * ct) * 0.35 + nz * 0.65) * np.exp(-ct / 0.042) * np.minimum(1, ct / 0.002)
+                    add(sn, t0 + b * beat, 0.085)
+            hh = 0.05; hn = int(hh * SR); ht = np.arange(hn) / SR
+            for e in range(8 if drums == 'full' else 4):
+                hz = rng.normal(0, 1, hn)
+                hs = np.diff(hz, prepend=0.0) * np.exp(-ht / 0.011)
+                acc = 1.0 if e % 2 == 1 else 0.55
+                add(hs, t0 + e * (beat / 2 if drums == 'full' else beat), (0.048 if drums == 'full' else 0.020) * acc, 0.18 if e % 2 else -0.18)
+        # end drums
     # gentle fades
     fade_in = int(0.9 * SR); fade_out = int(1.6 * SR)
     out[:fade_in] *= (np.linspace(0, 1, fade_in) ** 1.5)[:, None]
@@ -132,7 +154,7 @@ def synth_music(duration, bpm, prog, pluck_gain=1.0, seed=7):
 
 # ---------------- SFX synthesis ----------------
 def make_sfx(kind, gain=1.0, sr=SR):
-    rng = np.random.default_rng({'swell': 11, 'chime': 12, 'ping': 13, 'tick': 14, 'tap': 15, 'whoosh': 16, 'rise': 17}.get(kind, 1))
+    rng = np.random.default_rng({'swell': 11, 'chime': 12, 'ping': 13, 'tick': 14, 'tap': 15, 'whoosh': 16, 'rise': 17, 'impact': 18, 'riser': 19, 'pop': 20}.get(kind, 1))
     if kind == 'chime':
         d = 1.5; t = np.arange(int(d * sr)) / sr
         s = np.zeros_like(t)
@@ -173,6 +195,39 @@ def make_sfx(kind, gain=1.0, sr=SR):
         ph = 2 * math.pi * np.cumsum(f) / sr
         env = np.minimum(1, t / 0.05) * np.exp(-t / 0.35)
         s = (np.sin(ph) + 0.3 * np.sin(2 * ph)) * env * gain * 0.32
+    elif kind == 'impact':
+        d = 1.7; t = np.arange(int(d * sr)) / sr
+        f = 44 + 78 * np.exp(-t / 0.055)
+        ph = 2 * math.pi * np.cumsum(f) / sr
+        sub = np.sin(ph) * np.exp(-t / 0.40)
+        noise = rng.normal(0, 1, len(t))
+        try:
+            from scipy.signal import butter, lfilter
+            bq, aq = butter(2, 340 / (sr / 2), btype='low')
+            nz = lfilter(bq, aq, noise)
+        except Exception:
+            nz = noise * 0.25
+        nz = nz * np.exp(-t / 0.09)
+        s = (sub * 0.85 + nz * 0.55) * np.minimum(1, t / 0.003)
+        s = s * gain * 0.62
+    elif kind == 'riser':
+        d = 1.15; n = int(d * sr); t = np.arange(n) / sr
+        noise = rng.normal(0, 1, n)
+        fc = 320 + 5400 * (t / d) ** 2
+        y = np.zeros(n); low = 0.0; band = 0.0; q = 0.5
+        for i in range(n):
+            ff = 2 * math.sin(math.pi * fc[i] / sr)
+            low += ff * band
+            high = noise[i] - low - q * band
+            band += ff * high
+            y[i] = band
+        env = (t / d) ** 2.2 * np.minimum(1, np.maximum(0, (d - t) / 0.07))
+        s = y * env; s = s / (np.max(np.abs(s)) + 1e-9) * gain * 0.34
+    elif kind == 'pop':
+        d = 0.2; t = np.arange(int(d * sr)) / sr
+        f = 320 + 280 * np.exp(-t / 0.03)
+        ph = 2 * math.pi * np.cumsum(f) / sr
+        s = np.sin(ph) * np.exp(-t / 0.05) * np.minimum(1, t / 0.002) * gain * 0.42
     elif kind == 'swell':
         d = 1.6; n = int(d * sr); t = np.arange(n) / sr
         noise = rng.normal(0, 1, n)
@@ -266,7 +321,7 @@ def build(which):
     # music
     bpm = 100 if which == 'promo' else 84
     prog = ['Dmaj9', 'Bm7', 'Gmaj7', 'Aadd9'] if which == 'promo' else ['Dmaj9', 'A/C#', 'Bm7', 'Gmaj7']
-    music = synth_music(dur, bpm, prog, pluck_gain=1.0 if which == 'promo' else 0.85, seed=7 if which == 'promo' else 13)
+    music = synth_music(dur, bpm, prog, pluck_gain=1.0 if which == 'promo' else 0.85, seed=7 if which == 'promo' else 13, drums='full' if which == 'promo' else 'soft')
     # sfx
     sfx_buf = np.zeros((n, 2))
     for ev in spec['sfx']:

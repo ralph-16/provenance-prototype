@@ -158,3 +158,19 @@ bash tools/mux.sh                          # → ../output_promo.mp4, ../output_
 python3 tools/qa.py                        # → qa/qa-report.txt + scene stills
 ```
 
+## 10. Session 3 (2026-12-21) — skills installed and brand-led re-skin
+
+### 10.1 Skills installed into `.claude/skills/`
+- `remotion-dev/skills`: `remotion-best-practices` plus the Remotion skill bundle (`remotion-create`, `remotion-markup`, `remotion-render`, `remotion-captions`, `remotion-docs`, `remotion-elements`, `remotion-interactivity`, `remotion-license`, `remotion-maps`, `remotion-multimedia`, `remotion-saas`, `remotion-studio`, `remotion-upgrade`).
+- `Vincentwei1021/video-shotcraft`: installed as `.claude/skills/video-shotcraft` (SKILL.md, references, assets, template, shot-polish, demos; sample video gallery binaries excluded).
+- `lgarbayo/product-walkthrough-video`: installed as `.claude/skills/product-walkthrough-video` (SKILL.md, references, scripts, assets, docs, licenses).
+
+### 10.2 What changed in the videos (same voice-over, same timings)
+- **Self-hosted brand fonts:** Instrument Sans, Geist and Geist Mono (latin subsets, OFL) are downloaded to `video-production/fonts/` and loaded by `render/fonts.css`. Rendering no longer falls back to DejaVu Sans.
+- **Bold brand skin** in `render/player.css` + `render/player.js` based on `DESIGN.md`: ink canvas with paper grid and logo watermark, brand red rail/accents, amber marker highlights, white type, dark device chrome, rust/amber glow behind real captures. Hero typographic scenes, brand reveal, role montage, workflow map, chapter cards, handoffs, intro, outro, title card and end card are all on the ink theme.
+- **Branded scene wipes:** a slanted red/amber striped ink sheet with the logo and wordmark slides over every scene cut and out again (0.5 s), hiding hard cuts without adding black frames.
+- **Stronger sound design** in `tools/audio.py`: promo gets a full kick/clap/hat groove; walkthrough gets a soft kick pulse; new synthesized SFX `impact` (hero/chapter/brand openings), `riser`, `pop`; same -16 LUFS / -2 dBTP master.
+- **Layering fixes:** role tags in montage, duo and handoff now sit above device frames; beat cross-fade shortened to 0.14 s.
+- Scenes, captures, `timing.json`, voice-over audio and claims are unchanged. All brand rules still hold (sentence case, red = action/badge, amber = fill/highlight, no invented metrics, no URL, demo emails/password not added).
+- Skill-driven rules applied: shotcraft (one focal action per scene, hold after the hero lands, deterministic render, motif from the product itself, beat-timed transitions), product-walkthrough (chapter format, build-up instead of cuts, screen first and explanation second, honesty over hype), remotion (composition/layout discipline carried into the HTML renderer, no `Math.random`/`Date.now` in the timeline).
+

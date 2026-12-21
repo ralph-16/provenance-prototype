@@ -39,7 +39,7 @@ export function buildSpec(which, timing, meta) {
         id: 'TITLE', start: 0, end: dur, type: 'titlecard', hideTag: true,
         times: { logo: 0.04, word: 0.18, rule: 0.52, tag: 9 }
       }],
-      sfx: [{ t: 0.06, type: 'swell', gain: 0.9 }, { t: 0.34, type: 'chime', gain: 0.8 }]
+      sfx: [{ t: 0.04, type: 'impact', gain: 0.85 }, { t: 0.06, type: 'swell', gain: 0.7 }, { t: 0.34, type: 'chime', gain: 0.8 }]
     };
   }
   const T = timing[which];
@@ -53,6 +53,11 @@ export function buildSpec(which, timing, meta) {
     const helpers = { sfx: (tLocal, type, gain = 1) => sfx.push({ t: +(sc.start + tLocal).toFixed(3), type, gain }) };
     const def = fn(ctx, helpers);
     scenes.push({ id: sc.id, start: +sc.start.toFixed(3), end: +sc.end.toFixed(3), ...def });
+  }
+  // branded impact on hero / scene openings (drum groove + boom)
+  for (const sc of scenes) {
+    const imp = { typo: 0.06, brand: 0.06, chapter: 0.07, handoff: 0.05 }[sc.type];
+    if (imp != null) sfx.push({ t: +(sc.start + imp).toFixed(3), type: 'impact', gain: 0.72 });
   }
   sfx.sort((a, b) => a.t - b.t);
   return {
