@@ -1,0 +1,16 @@
+(node:20597) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/gian/Desktop/School/3rd%20Year/2nd%20Semester/Capstone%201/capstone-ui-ux/video-production/tools/capture.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/gian/Desktop/School/3rd Year/2nd Semester/Capstone 1/capstone-ui-ux/video-production/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+shot signin {"card":[804,164.7,480,570.6],"demoList":[837,566.3,414,136],"brand":[0,0,648,900],"cardTop":[837,306.7,414,193.6]} 
+shot admin_overview {"kpis":[282,232.3,1134,135.8],"bands":[322,406.1,479,315.5],"states":[857,392.1,559,343.5],"queue":[282,759.6,656.9,357.3],"heading":[282,145,1134,63.3],"sidebar":[0,0,258,900]} toast=Signed in as Administrator.
+shot admin_overview_queue {"queue":[299,345.1,622.9,269.8],"heading":[282,-340,1134,63.3]} toast=Signed in as Administrator.
+shot admin_users {"addBtn":[1302.4,145,113.6,40],"table":[299,356.1,1100,454.9],"rows":[300,398.4,1098,411.6]} 
+shot admin_adduser_form {"dialog":[400,210.5,640,479],"name":[424,376.9,592,40],"role":[424,552.5,288,40],"save":[926.4,633.5,89.6,40]} 
+shot admin_adduser_saved {"row":[300,810.5,1098,68.2],"table":[300,398.4,1098,480.3],"toast":[480,828.3,480,47.7],"heading":[282,145,1134,63.3]} toast=User added.
+shot admin_settings {"terms":[282,307.3,656.9,344.6],"termsCard":[282,307.3,656.9,344.6],"switches":[299,734.3,622.9,161.3],"heading":[282,145,1134,63.3]} toast=User added.
+shot admin_settings_privacy {"privacy":[282,364.8,656.9,248.8],"switches":[299,435.3,622.9,161.3],"saveRetention":[299,795,171.1,40]} toast=User added.
+shot admin_audit {"exportBtn":[1252.3,145,163.7,40],"table":[299,356.1,1100,791.1],"firstRow":[300,398.4,1098,90.4],"search":[299,270.1,664,40]} 
+shot admin_audit_event {"dialog":[400,138.9,640,622.3],"list":[424,263.3,592,366.9]} 
+shot admin_audit_exported {"exportBtn":[1252.3,145,163.7,40],"toast":[480,828.3,480,47.7],"table":[299,356.1,1100,791.1]} toast=Audit CSV exported.
+ALL CAPTURES OK

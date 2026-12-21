@@ -1,0 +1,55 @@
+==== ADMIN users
+dialogs []
+actions user-add|Add user ;; open-user|View user ;; open-user|View user ;; open-user|View user ;; open-user|View user ;; open-user|View user ;; open-user|View user
+inputs INPUT:global-search:search:Search courses, people, work= ;; SELECT:term-select:select-one:=t1 ;; INPUT:users-search:search:Search by name, email or unit= ;; SELECT:users-role:select-one:=all ;; SELECT:users-status:select-one:=all
+==== ADMIN add user dialog
+dialogs [":dialog-panel dialog-default"]
+actions user-add|Add user ;; open-user|View user ;; open-user|View user ;; open-user|View user ;; open-user|View user ;; open-user|View user ;; open-user|View user
+inputs INPUT:global-search:search:Search courses, people, work= ;; SELECT:term-select:select-one:=t1 ;; INPUT:users-search:search:Search by name, email or unit= ;; SELECT:users-role:select-one:=all ;; SELECT:users-status:select-one:=all ;; INPUT:name:text:For example Rina Domingo= ;; INPUT:email:email:name@provenance.demo= ;; SELECT:role:select-one:=Student ;; INPUT:unit:text:For example BA Literature, 3rd year=
+==== ADMIN audit
+dialogs [":dialog-panel dialog-default"]
+actions export-audit|Export audit CSV#audit-export ;; open-audit-event|View event ;; open-audit-event|View event ;; open-audit-event|View event ;; open-audit-event|View event ;; open-audit-event|View event ;; open-audit-event|View event ;; open-audit-event|View event ;; open-audit-event|View event
+inputs INPUT:global-search:search:Search courses, people, work= ;; SELECT:term-select:select-one:=t1 ;; INPUT:audit-search:search:Search by actor, action, target or ID= ;; SELECT:audit-role:select-one:=all ;; SELECT:audit-category:select-one:=all ;; INPUT:name:text:For example Rina Domingo= ;; INPUT:email:email:name@provenance.demo= ;; SELECT:role:select-one:=Student ;; INPUT:unit:text:For example BA Literature, 3rd year=
+==== ADMIN settings
+dialogs [":dialog-panel dialog-default"]
+actions term-new|Create term ;; term-edit|Edit term ;; term-set-current|Set current ;; term-close-ask|Close term ;; term-edit|Edit term ;; term-set-current|Set current ;; term-edit|Edit term ;; term-set-current|Set current ;; save-retention|Save retention setting ;; open-role-permissions|Review role permissions
+inputs INPUT:global-search:search:Search courses, people, work= ;; SELECT:term-select:select-one:=t1 ;; INPUT:setting-replay:checkbox:=on ;; INPUT:setting-stats:checkbox:=on ;; SELECT:setting-retention:select-one:=2 ;; INPUT:name:text:For example Rina Domingo= ;; INPUT:email:email:name@provenance.demo= ;; SELECT:role:select-one:=Student ;; INPUT:unit:text:For example BA Literature, 3rd year=
+==== INSTR assignments
+dialogs []
+actions assignment-new|Create assignment ;; assignment-tab|Open (6)#assignment-tab-open ;; assignment-tab|Due soon (1)#assignment-tab-duesoon ;; assignment-tab|Closed (1)#assignment-tab-closed ;; open-assignment|View assignment ;; open-assignment|View assignment ;; open-assignment|View assignment ;; open-assignment|View assignment ;; open-assignment|View assignment ;; open-assignment|View assignment
+inputs INPUT:global-search:search:Search courses, people, work= ;; SELECT:term-select:select-one:=t1 ;; INPUT:assignment-search:search:Search by title or course= ;; SELECT:assignment-course:select-one:=all
+==== INSTR assignment dialog
+dialogs []
+actions assignment-new|Create assignment ;; assignment-tab|Open (6)#assignment-tab-open ;; assignment-tab|Due soon (1)#assignment-tab-duesoon ;; assignment-tab|Closed (1)#assignment-tab-closed ;; open-assignment|View assignment ;; open-assignment|View assignment ;; open-assignment|View assignment ;; open-assignment|View assignment ;; open-assignment|View assignment ;; open-assignment|View assignment
+inputs INPUT:global-search:search:Search courses, people, work= ;; SELECT:term-select:select-one:=t1 ;; INPUT:assignment-search:search:Search by title or course= ;; SELECT:assignment-course:select-one:=all
+==== INSTR case dialog
+dialogs [":dialog-panel dialog-wide"]
+actions open-case|Open case ;; open-case|Open case ;; open-case|Open case ;; open-case|Open case ;; open-case|Open case ;; open-how-signals|How this works
+inputs INPUT:global-search:search:Search courses, people, work= ;; SELECT:term-select:select-one:=t1 ;; INPUT:integrity-search:search:Search by student, case or assignment= ;; SELECT:integrity-band:select-one:=all ;; INPUT:decision:radio:=Clear flag ;; INPUT:decision:radio:=Follow-up required ;; TEXTAREA:note:textarea:Explain the decision in plain language. The student will see this note.=
+==== INSTR sessions
+dialogs []
+actions recording-start|Start recording ;; open-checkpoints|View checkpoints ;; open-checkpoints|View checkpoints ;; open-checkpoints|View checkpoints ;; open-checkpoints|View checkpoints
+inputs INPUT:global-search:search:Search courses, people, work= ;; SELECT:term-select:select-one:=t1 ;; INPUT:sessions-search:search:Search by title or course= ;; SELECT:sessions-course:select-one:=all
+==== INSTR start recording dialog
+dialogs []
+actions recording-start|Start recording ;; open-checkpoints|View checkpoints ;; open-checkpoints|View checkpoints ;; open-checkpoints|View checkpoints ;; open-checkpoints|View checkpoints
+inputs INPUT:global-search:search:Search courses, people, work= ;; SELECT:term-select:select-one:=t1 ;; INPUT:sessions-search:search:Search by title or course= ;; SELECT:sessions-course:select-one:=all
+==== STUDENT assignments
+dialogs []
+actions assignment-tab|Upcoming (7)#assignment-tab-upcoming ;; assignment-tab|Past due (0)#assignment-tab-pastdue ;; assignment-tab|Completed (1)#assignment-tab-completed ;; open-assignment|View assignment ;; open-assignment|View assignment ;; open-assignment|View assignment ;; open-assignment|View assignment ;; open-assignment|View assignment ;; open-assignment|View assignment ;; open-assignment|View assignment
+inputs INPUT:global-search:search:Search courses, people, work= ;; SELECT:term-select:select-one:=t1 ;; INPUT:assignment-search:search:Search by title or course= ;; SELECT:assignment-course:select-one:=all
+==== STUDENT a1
+dialogs []
+actions writing-format| ;; writing-format| ;; writing-format| ;; writing-format| ;; writing-format| ;; writing-format| ;; writing-format| ;; writing-preview|Preview draft ;; writing-save|Save draft ;; writing-submit|Submit writing ;; open-monitor-details|View monitor details ;; open-how-signals|How this works ;; open-explanation|Add context
+inputs INPUT:global-search:search:Search courses, people, work= ;; SELECT:term-select:select-one:=t1 ;; SELECT:writing-assignment:select-one:=a1 ;; INPUT:writing-title:text:Untitled draft=The quiet archive: a critical 
+==== STUDENT a8
+dialogs []
+actions lab-workspace-tab|Editor#lab-ws-tab-editor ;; lab-workspace-tab|Project files#lab-ws-tab-files ;; lab-file|main.py ;; lab-run|Run project ;; lab-tab|Terminal#lab-tab-Terminal ;; lab-tab|Output#lab-tab-Output ;; lab-tab|Problems#lab-tab-Problems ;; lab-view|Desktop ;; lab-view|Phone ;; lab-preview-action|Run again
+inputs INPUT:global-search:search:Search courses, people, work= ;; SELECT:term-select:select-one:=t1 ;; SELECT:lab-project:select-one:=p3
+==== STUDENT replay rs104
+dialogs []
+actions replay-save-code|Save code copy ;; replay-format|Format code#replay-format-student ;; replay-run|Run my code#replay-run-student ;; replay-open-file|README.md ;; replay-open-file|1-open-the-project-and-read-the-task.py ;; replay-open-file|2-read-the-sample-text-into-a-string.py ;; replay-open-file|3-split-the-text-into-words.py ;; replay-open-file|4-count-each-word-in-a-dictionary.py ;; replay-open-file|5-sort-the-counts-and-show-the-top-five. ;; replay-open-file|1-open-the-project-and-read-the-task.py#replay-student-tab-0 ;; replay-close-file| ;; replay-copy|Copy to my editor#replay-copy-instructor ;; replay-format|Format code#replay-format-instructor ;; replay-run|Run instructor's code#replay-run-instructor ;; replay-open-file|README.md ;; replay-open-file|1-open-the-project-and-read-the-task.py ;; replay-open-file|2-read-the-sample-text-into-a-string.py ;; replay-open-file|3-split-the-text-into-words.py ;; replay-open-file|4-count-each-word-in-a-dictionary.py ;; replay-open-file|5-sort-the-counts-and-show-the-top-five. ;; replay-open-file|1-open-the-project-and-read-the-task.py#replay-instructor-tab-0 ;; replay-close-file| ;; replay-rewind|#replay-rewind ;; replay-toggle|#replay-play ;; replay-forward|#replay-forward ;; replay-step| ;; replay-step| ;; replay-step| ;; replay-step| ;; replay-step|
+inputs INPUT:global-search:search:Search courses, people, work= ;; TEXTAREA:replay-student-code:textarea:Write your own code here, then run it.= ;; TEXTAREA:replay-instructor-code:textarea:=# Task
+# Read a paragraph.
+# C ;; INPUT:replay-range:range:=0
+EXIT 0

@@ -1,0 +1,811 @@
+{
+ "audio": "audio/promo.mp3",
+ "duration": 56.96,
+ "language": "en",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 4.6,
+   "text": "What if integrity tools helped writers grow instead of suspecting them?"
+  },
+  {
+   "start": 5.32,
+   "end": 7.08,
+   "text": "Signals without context accuse."
+  },
+  {
+   "start": 8.22,
+   "end": 11.08,
+   "text": "People need context, not verdicts."
+  },
+  {
+   "start": 11.38,
+   "end": 11.92,
+   "text": "Provenance."
+  },
+  {
+   "start": 12.64,
+   "end": 13.34,
+   "text": "Advisory signals."
+  },
+  {
+   "start": 13.9,
+   "end": 14.72,
+   "text": "Human decisions."
+  },
+  {
+   "start": 15.46,
+   "end": 16.78,
+   "text": "Built for higher education."
+  },
+  {
+   "start": 17.32,
+   "end": 19.14,
+   "text": "One workspace, three roles."
+  },
+  {
+   "start": 19.84,
+   "end": 20.76,
+   "text": "Administrators oversee."
+  },
+  {
+   "start": 21.6,
+   "end": 22.86,
+   "text": "Instructors teach and review."
+  },
+  {
+   "start": 23.38,
+   "end": 25.32,
+   "text": "Students write, code, and practice."
+  },
+  {
+   "start": 25.9,
+   "end": 26.68,
+   "text": "One assignment."
+  },
+  {
+   "start": 27.16,
+   "end": 29.44,
+   "text": "Choose every course and section it belongs to."
+  },
+  {
+   "start": 29.44,
+   "end": 31.78,
+   "text": "Write with a live advisory signal."
+  },
+  {
+   "start": 32.06,
+   "end": 34.14,
+   "text": "It suggests it never decides."
+  },
+  {
+   "start": 34.9,
+   "end": 38.68,
+   "text": "Code in HTML, CSS, JavaScript, Python, or Java."
+  },
+  {
+   "start": 39.02,
+   "end": 39.98,
+   "text": "Then run it."
+  },
+  {
+   "start": 40.4,
+   "end": 42.28,
+   "text": "Watch the instructor's code type out."
+  },
+  {
+   "start": 42.72,
+   "end": 44.76,
+   "text": "Pause, scrub, and copy a line."
+  },
+  {
+   "start": 45.28,
+   "end": 46.96,
+   "text": "Every signal shows its reasons."
+  },
+  {
+   "start": 47.44,
+   "end": 48.8,
+   "text": "A person makes the call."
+  },
+  {
+   "start": 49.66,
+   "end": 50.4,
+   "text": "Reports for instructors."
+  },
+  {
+   "start": 50.86,
+   "end": 52.42,
+   "text": "An audit trail for the institution."
+  },
+  {
+   "start": 53.28,
+   "end": 53.78,
+   "text": "Provenance."
+  },
+  {
+   "start": 54.4,
+   "end": 55.08,
+   "text": "Advisory signals."
+  },
+  {
+   "start": 55.68,
+   "end": 56.36,
+   "text": "Human decisions."
+  }
+ ],
+ "words": [
+  {
+   "start": 0.0,
+   "end": 0.3,
+   "word": " What",
+   "prob": 0.719
+  },
+  {
+   "start": 0.3,
+   "end": 0.46,
+   "word": " if",
+   "prob": 0.989
+  },
+  {
+   "start": 0.46,
+   "end": 0.98,
+   "word": " integrity",
+   "prob": 0.89
+  },
+  {
+   "start": 0.98,
+   "end": 1.48,
+   "word": " tools",
+   "prob": 0.995
+  },
+  {
+   "start": 1.48,
+   "end": 1.78,
+   "word": " helped",
+   "prob": 0.954
+  },
+  {
+   "start": 1.78,
+   "end": 2.2,
+   "word": " writers",
+   "prob": 0.994
+  },
+  {
+   "start": 2.2,
+   "end": 2.7,
+   "word": " grow",
+   "prob": 0.988
+  },
+  {
+   "start": 2.7,
+   "end": 3.48,
+   "word": " instead",
+   "prob": 0.604
+  },
+  {
+   "start": 3.48,
+   "end": 3.62,
+   "word": " of",
+   "prob": 0.998
+  },
+  {
+   "start": 3.62,
+   "end": 4.28,
+   "word": " suspecting",
+   "prob": 0.98
+  },
+  {
+   "start": 4.28,
+   "end": 4.6,
+   "word": " them?",
+   "prob": 0.996
+  },
+  {
+   "start": 5.32,
+   "end": 5.58,
+   "word": " Signals",
+   "prob": 0.703
+  },
+  {
+   "start": 5.58,
+   "end": 5.86,
+   "word": " without",
+   "prob": 0.986
+  },
+  {
+   "start": 5.86,
+   "end": 6.58,
+   "word": " context",
+   "prob": 0.973
+  },
+  {
+   "start": 6.58,
+   "end": 7.08,
+   "word": " accuse.",
+   "prob": 0.963
+  },
+  {
+   "start": 8.22,
+   "end": 8.46,
+   "word": " People",
+   "prob": 0.966
+  },
+  {
+   "start": 8.46,
+   "end": 8.76,
+   "word": " need",
+   "prob": 0.999
+  },
+  {
+   "start": 8.76,
+   "end": 9.48,
+   "word": " context,",
+   "prob": 0.995
+  },
+  {
+   "start": 9.74,
+   "end": 9.98,
+   "word": " not",
+   "prob": 0.997
+  },
+  {
+   "start": 9.98,
+   "end": 11.08,
+   "word": " verdicts.",
+   "prob": 0.987
+  },
+  {
+   "start": 11.38,
+   "end": 11.92,
+   "word": " Provenance.",
+   "prob": 0.948
+  },
+  {
+   "start": 12.64,
+   "end": 12.8,
+   "word": " Advisory",
+   "prob": 0.96
+  },
+  {
+   "start": 12.8,
+   "end": 13.34,
+   "word": " signals.",
+   "prob": 0.916
+  },
+  {
+   "start": 13.9,
+   "end": 14.14,
+   "word": " Human",
+   "prob": 0.996
+  },
+  {
+   "start": 14.14,
+   "end": 14.72,
+   "word": " decisions.",
+   "prob": 0.965
+  },
+  {
+   "start": 15.46,
+   "end": 15.52,
+   "word": " Built",
+   "prob": 0.982
+  },
+  {
+   "start": 15.52,
+   "end": 15.8,
+   "word": " for",
+   "prob": 0.994
+  },
+  {
+   "start": 15.8,
+   "end": 16.12,
+   "word": " higher",
+   "prob": 0.991
+  },
+  {
+   "start": 16.12,
+   "end": 16.78,
+   "word": " education.",
+   "prob": 0.998
+  },
+  {
+   "start": 17.32,
+   "end": 17.56,
+   "word": " One",
+   "prob": 0.969
+  },
+  {
+   "start": 17.56,
+   "end": 18.04,
+   "word": " workspace,",
+   "prob": 0.938
+  },
+  {
+   "start": 18.42,
+   "end": 18.68,
+   "word": " three",
+   "prob": 0.982
+  },
+  {
+   "start": 18.68,
+   "end": 19.14,
+   "word": " roles.",
+   "prob": 0.985
+  },
+  {
+   "start": 19.84,
+   "end": 20.24,
+   "word": " Administrators",
+   "prob": 0.971
+  },
+  {
+   "start": 20.24,
+   "end": 20.76,
+   "word": " oversee.",
+   "prob": 0.983
+  },
+  {
+   "start": 21.6,
+   "end": 21.9,
+   "word": " Instructors",
+   "prob": 0.983
+  },
+  {
+   "start": 21.9,
+   "end": 22.18,
+   "word": " teach",
+   "prob": 0.997
+  },
+  {
+   "start": 22.18,
+   "end": 22.52,
+   "word": " and",
+   "prob": 0.994
+  },
+  {
+   "start": 22.52,
+   "end": 22.86,
+   "word": " review.",
+   "prob": 0.999
+  },
+  {
+   "start": 23.38,
+   "end": 23.6,
+   "word": " Students",
+   "prob": 0.992
+  },
+  {
+   "start": 23.6,
+   "end": 23.94,
+   "word": " write,",
+   "prob": 0.995
+  },
+  {
+   "start": 24.22,
+   "end": 24.56,
+   "word": " code,",
+   "prob": 0.999
+  },
+  {
+   "start": 24.8,
+   "end": 24.94,
+   "word": " and",
+   "prob": 0.999
+  },
+  {
+   "start": 24.94,
+   "end": 25.32,
+   "word": " practice.",
+   "prob": 0.988
+  },
+  {
+   "start": 25.9,
+   "end": 26.16,
+   "word": " One",
+   "prob": 0.997
+  },
+  {
+   "start": 26.16,
+   "end": 26.68,
+   "word": " assignment.",
+   "prob": 0.995
+  },
+  {
+   "start": 27.16,
+   "end": 27.26,
+   "word": " Choose",
+   "prob": 0.992
+  },
+  {
+   "start": 27.26,
+   "end": 27.74,
+   "word": " every",
+   "prob": 0.998
+  },
+  {
+   "start": 27.74,
+   "end": 28.02,
+   "word": " course",
+   "prob": 0.999
+  },
+  {
+   "start": 28.02,
+   "end": 28.28,
+   "word": " and",
+   "prob": 0.997
+  },
+  {
+   "start": 28.28,
+   "end": 28.56,
+   "word": " section",
+   "prob": 0.998
+  },
+  {
+   "start": 28.56,
+   "end": 28.76,
+   "word": " it",
+   "prob": 0.998
+  },
+  {
+   "start": 28.76,
+   "end": 29.04,
+   "word": " belongs",
+   "prob": 0.999
+  },
+  {
+   "start": 29.04,
+   "end": 29.44,
+   "word": " to.",
+   "prob": 0.998
+  },
+  {
+   "start": 29.44,
+   "end": 30.06,
+   "word": " Write",
+   "prob": 0.265
+  },
+  {
+   "start": 30.06,
+   "end": 30.26,
+   "word": " with",
+   "prob": 0.995
+  },
+  {
+   "start": 30.26,
+   "end": 30.44,
+   "word": " a",
+   "prob": 0.996
+  },
+  {
+   "start": 30.44,
+   "end": 30.74,
+   "word": " live",
+   "prob": 0.906
+  },
+  {
+   "start": 30.74,
+   "end": 31.3,
+   "word": " advisory",
+   "prob": 0.963
+  },
+  {
+   "start": 31.3,
+   "end": 31.78,
+   "word": " signal.",
+   "prob": 0.991
+  },
+  {
+   "start": 32.06,
+   "end": 32.14,
+   "word": " It",
+   "prob": 0.994
+  },
+  {
+   "start": 32.14,
+   "end": 32.56,
+   "word": " suggests",
+   "prob": 0.985
+  },
+  {
+   "start": 32.56,
+   "end": 33.2,
+   "word": " it",
+   "prob": 0.847
+  },
+  {
+   "start": 33.2,
+   "end": 33.58,
+   "word": " never",
+   "prob": 0.995
+  },
+  {
+   "start": 33.58,
+   "end": 34.14,
+   "word": " decides.",
+   "prob": 0.997
+  },
+  {
+   "start": 34.9,
+   "end": 34.9,
+   "word": " Code",
+   "prob": 0.973
+  },
+  {
+   "start": 34.9,
+   "end": 35.1,
+   "word": " in",
+   "prob": 0.995
+  },
+  {
+   "start": 35.1,
+   "end": 35.66,
+   "word": " HTML,",
+   "prob": 0.978
+  },
+  {
+   "start": 36.1,
+   "end": 36.5,
+   "word": " CSS,",
+   "prob": 0.995
+  },
+  {
+   "start": 36.9,
+   "end": 37.4,
+   "word": " JavaScript,",
+   "prob": 0.709
+  },
+  {
+   "start": 37.66,
+   "end": 37.86,
+   "word": " Python,",
+   "prob": 0.993
+  },
+  {
+   "start": 38.16,
+   "end": 38.28,
+   "word": " or",
+   "prob": 0.999
+  },
+  {
+   "start": 38.28,
+   "end": 38.68,
+   "word": " Java.",
+   "prob": 0.996
+  },
+  {
+   "start": 39.02,
+   "end": 39.26,
+   "word": " Then",
+   "prob": 0.996
+  },
+  {
+   "start": 39.26,
+   "end": 39.56,
+   "word": " run",
+   "prob": 0.928
+  },
+  {
+   "start": 39.56,
+   "end": 39.98,
+   "word": " it.",
+   "prob": 0.999
+  },
+  {
+   "start": 40.4,
+   "end": 40.58,
+   "word": " Watch",
+   "prob": 0.965
+  },
+  {
+   "start": 40.58,
+   "end": 40.82,
+   "word": " the",
+   "prob": 0.999
+  },
+  {
+   "start": 40.82,
+   "end": 41.42,
+   "word": " instructor's",
+   "prob": 0.862
+  },
+  {
+   "start": 41.42,
+   "end": 41.66,
+   "word": " code",
+   "prob": 0.992
+  },
+  {
+   "start": 41.66,
+   "end": 41.96,
+   "word": " type",
+   "prob": 0.986
+  },
+  {
+   "start": 41.96,
+   "end": 42.28,
+   "word": " out.",
+   "prob": 0.989
+  },
+  {
+   "start": 42.72,
+   "end": 43.06,
+   "word": " Pause,",
+   "prob": 0.995
+  },
+  {
+   "start": 43.28,
+   "end": 43.62,
+   "word": " scrub,",
+   "prob": 0.957
+  },
+  {
+   "start": 43.84,
+   "end": 43.98,
+   "word": " and",
+   "prob": 0.999
+  },
+  {
+   "start": 43.98,
+   "end": 44.32,
+   "word": " copy",
+   "prob": 0.999
+  },
+  {
+   "start": 44.32,
+   "end": 44.44,
+   "word": " a",
+   "prob": 0.99
+  },
+  {
+   "start": 44.44,
+   "end": 44.76,
+   "word": " line.",
+   "prob": 1.0
+  },
+  {
+   "start": 45.28,
+   "end": 45.58,
+   "word": " Every",
+   "prob": 0.999
+  },
+  {
+   "start": 45.58,
+   "end": 46.0,
+   "word": " signal",
+   "prob": 0.996
+  },
+  {
+   "start": 46.0,
+   "end": 46.32,
+   "word": " shows",
+   "prob": 0.997
+  },
+  {
+   "start": 46.32,
+   "end": 46.56,
+   "word": " its",
+   "prob": 0.985
+  },
+  {
+   "start": 46.56,
+   "end": 46.96,
+   "word": " reasons.",
+   "prob": 0.994
+  },
+  {
+   "start": 47.44,
+   "end": 47.58,
+   "word": " A",
+   "prob": 0.998
+  },
+  {
+   "start": 47.58,
+   "end": 47.96,
+   "word": " person",
+   "prob": 0.999
+  },
+  {
+   "start": 47.96,
+   "end": 48.24,
+   "word": " makes",
+   "prob": 0.999
+  },
+  {
+   "start": 48.24,
+   "end": 48.48,
+   "word": " the",
+   "prob": 0.998
+  },
+  {
+   "start": 48.48,
+   "end": 48.8,
+   "word": " call.",
+   "prob": 1.0
+  },
+  {
+   "start": 49.66,
+   "end": 49.66,
+   "word": " Reports",
+   "prob": 0.989
+  },
+  {
+   "start": 49.66,
+   "end": 49.9,
+   "word": " for",
+   "prob": 0.998
+  },
+  {
+   "start": 49.9,
+   "end": 50.4,
+   "word": " instructors.",
+   "prob": 0.971
+  },
+  {
+   "start": 50.86,
+   "end": 51.02,
+   "word": " An",
+   "prob": 0.983
+  },
+  {
+   "start": 51.02,
+   "end": 51.34,
+   "word": " audit",
+   "prob": 0.994
+  },
+  {
+   "start": 51.34,
+   "end": 51.6,
+   "word": " trail",
+   "prob": 0.992
+  },
+  {
+   "start": 51.6,
+   "end": 51.82,
+   "word": " for",
+   "prob": 0.998
+  },
+  {
+   "start": 51.82,
+   "end": 51.94,
+   "word": " the",
+   "prob": 0.999
+  },
+  {
+   "start": 51.94,
+   "end": 52.42,
+   "word": " institution.",
+   "prob": 0.996
+  },
+  {
+   "start": 53.28,
+   "end": 53.78,
+   "word": " Provenance.",
+   "prob": 0.927
+  },
+  {
+   "start": 54.4,
+   "end": 54.56,
+   "word": " Advisory",
+   "prob": 0.985
+  },
+  {
+   "start": 54.56,
+   "end": 55.08,
+   "word": " signals.",
+   "prob": 0.958
+  },
+  {
+   "start": 55.68,
+   "end": 55.9,
+   "word": " Human",
+   "prob": 0.996
+  },
+  {
+   "start": 55.9,
+   "end": 56.36,
+   "word": " decisions.",
+   "prob": 0.977
+  }
+ ]
+}

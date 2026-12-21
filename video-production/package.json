@@ -1,0 +1,10 @@
+{
+  "name": "provenance-video-production",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Local capture and render tooling for the Provenance videos",
+  "dependencies": {
+    "puppeteer-core": "^24.43.1"
+  },
+  "type": "module"
+}

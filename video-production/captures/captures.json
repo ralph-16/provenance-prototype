@@ -1,0 +1,2518 @@
+{
+ "signin": {
+  "file": "captures/signin.png",
+  "view": "desktop",
+  "boxes": {
+   "card": [
+    804,
+    164.7,
+    480,
+    570.6
+   ],
+   "demoList": [
+    837,
+    566.3,
+    414,
+    136
+   ],
+   "brand": [
+    0,
+    0,
+    648,
+    900
+   ],
+   "cardTop": [
+    837,
+    306.7,
+    414,
+    193.6
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 900,
+  "toast": "",
+  "dialog": false
+ },
+ "admin_overview": {
+  "file": "captures/admin_overview.png",
+  "view": "desktop",
+  "boxes": {
+   "kpis": [
+    282,
+    232.3,
+    1134,
+    135.8
+   ],
+   "bands": [
+    322,
+    406.1,
+    479,
+    315.5
+   ],
+   "states": [
+    857,
+    392.1,
+    559,
+    343.5
+   ],
+   "queue": [
+    282,
+    759.6,
+    656.9,
+    357.3
+   ],
+   "heading": [
+    282,
+    145,
+    1134,
+    63.3
+   ],
+   "sidebar": [
+    0,
+    0,
+    258,
+    900
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 1385,
+  "toast": "",
+  "dialog": false
+ },
+ "admin_overview_queue": {
+  "file": "captures/admin_overview_queue.png",
+  "view": "desktop",
+  "boxes": {
+   "queue": [
+    299,
+    345.1,
+    622.9,
+    269.8
+   ],
+   "heading": [
+    282,
+    -340,
+    1134,
+    63.3
+   ]
+  },
+  "scrollY": 485,
+  "scrollH": 1385,
+  "toast": "",
+  "dialog": false
+ },
+ "admin_users": {
+  "file": "captures/admin_users.png",
+  "view": "desktop",
+  "boxes": {
+   "addBtn": [
+    1302.4,
+    145,
+    113.6,
+    40
+   ],
+   "table": [
+    299,
+    356.1,
+    1100,
+    454.9
+   ],
+   "rows": [
+    300,
+    398.4,
+    1098,
+    411.6
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 900,
+  "toast": "",
+  "dialog": false
+ },
+ "admin_adduser_form": {
+  "file": "captures/admin_adduser_form.png",
+  "view": "desktop",
+  "boxes": {
+   "dialog": [
+    400,
+    210.5,
+    640,
+    479
+   ],
+   "name": [
+    424,
+    376.9,
+    592,
+    40
+   ],
+   "role": [
+    424,
+    552.5,
+    288,
+    40
+   ],
+   "save": [
+    926.4,
+    633.5,
+    89.6,
+    40
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 900,
+  "toast": "",
+  "dialog": true
+ },
+ "admin_adduser_saved": {
+  "file": "captures/admin_adduser_saved.png",
+  "view": "desktop",
+  "boxes": {
+   "row": [
+    300,
+    810.5,
+    1098,
+    68.2
+   ],
+   "table": [
+    300,
+    398.4,
+    1098,
+    480.3
+   ],
+   "toast": [
+    480,
+    828.3,
+    480,
+    47.7
+   ],
+   "heading": [
+    282,
+    145,
+    1134,
+    63.3
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 945,
+  "toast": "User added.",
+  "dialog": false
+ },
+ "admin_settings": {
+  "file": "captures/admin_settings.png",
+  "view": "desktop",
+  "boxes": {
+   "terms": [
+    282,
+    307.3,
+    656.9,
+    344.6
+   ],
+   "termsCard": [
+    282,
+    307.3,
+    656.9,
+    344.6
+   ],
+   "switches": [
+    299,
+    734.3,
+    622.9,
+    161.3
+   ],
+   "heading": [
+    282,
+    145,
+    1134,
+    63.3
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 1199,
+  "toast": "",
+  "dialog": false
+ },
+ "admin_settings_privacy": {
+  "file": "captures/admin_settings_privacy.png",
+  "view": "desktop",
+  "boxes": {
+   "privacy": [
+    282,
+    364.8,
+    656.9,
+    248.8
+   ],
+   "switches": [
+    299,
+    435.3,
+    622.9,
+    161.3
+   ],
+   "saveRetention": [
+    299,
+    795,
+    171.1,
+    40
+   ]
+  },
+  "scrollY": 299,
+  "scrollH": 1199,
+  "toast": "",
+  "dialog": false
+ },
+ "admin_audit": {
+  "file": "captures/admin_audit.png",
+  "view": "desktop",
+  "boxes": {
+   "exportBtn": [
+    1252.3,
+    145,
+    163.7,
+    40
+   ],
+   "table": [
+    299,
+    356.1,
+    1100,
+    791.1
+   ],
+   "firstRow": [
+    300,
+    398.4,
+    1098,
+    90.4
+   ],
+   "search": [
+    299,
+    270.1,
+    664,
+    40
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 1212,
+  "toast": "",
+  "dialog": false
+ },
+ "admin_audit_event": {
+  "file": "captures/admin_audit_event.png",
+  "view": "desktop",
+  "boxes": {
+   "dialog": [
+    400,
+    138.9,
+    640,
+    622.3
+   ],
+   "list": [
+    424,
+    263.3,
+    592,
+    366.9
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 1212,
+  "toast": "",
+  "dialog": true
+ },
+ "admin_audit_exported": {
+  "file": "captures/admin_audit_exported.png",
+  "view": "desktop",
+  "boxes": {
+   "exportBtn": [
+    1252.3,
+    145,
+    163.7,
+    40
+   ],
+   "toast": [
+    480,
+    828.3,
+    480,
+    47.7
+   ],
+   "table": [
+    299,
+    356.1,
+    1100,
+    791.1
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 1212,
+  "toast": "Audit CSV exported.",
+  "dialog": false
+ },
+ "instr_courses": {
+  "file": "captures/instr_courses.png",
+  "view": "desktop",
+  "boxes": {
+   "heading": [
+    282,
+    145,
+    1134,
+    85
+   ],
+   "cards": [
+    299,
+    377.8,
+    1100,
+    200
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 900,
+  "toast": "",
+  "dialog": false
+ },
+ "instr_course_lit201": {
+  "file": "captures/instr_course_lit201.png",
+  "view": "desktop",
+  "boxes": {
+   "tabs": [
+    315,
+    403,
+    1068,
+    41
+   ],
+   "heading": [
+    282,
+    199,
+    1134,
+    123
+   ],
+   "main": [
+    258,
+    121,
+    1182,
+    779
+   ],
+   "groupUpcoming": [
+    315,
+    490,
+    1068,
+    142
+   ],
+   "groupPast": [
+    315,
+    647.9,
+    1068,
+    72.5
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 900,
+  "toast": "",
+  "dialog": false
+ },
+ "instr_course_lit201_past": {
+  "file": "captures/instr_course_lit201_past.png",
+  "view": "desktop",
+  "boxes": {
+   "tabs": [
+    315,
+    403,
+    1068,
+    41
+   ],
+   "main": [
+    258,
+    121,
+    1182,
+    779
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 900,
+  "toast": "",
+  "dialog": false
+ },
+ "instr_assignments": {
+  "file": "captures/instr_assignments.png",
+  "view": "desktop",
+  "boxes": {
+   "createBtn": [
+    1240.7,
+    145,
+    175.3,
+    40
+   ],
+   "table": [
+    299,
+    401.1,
+    1100,
+    1191.4
+   ],
+   "search": [
+    299,
+    270.1,
+    876,
+    40
+   ],
+   "heading": [
+    282,
+    145,
+    1134,
+    63.3
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 1658,
+  "toast": "",
+  "dialog": false
+ },
+ "instr_assign_empty": {
+  "file": "captures/instr_assign_empty.png",
+  "view": "desktop",
+  "boxes": {
+   "dialog": [
+    400,
+    24,
+    640,
+    852
+   ],
+   "courses": [
+    424,
+    310,
+    288,
+    182.2
+   ],
+   "sections": [
+    728,
+    310,
+    288,
+    182.2
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 1658,
+  "toast": "",
+  "dialog": true
+ },
+ "instr_assign_filled": {
+  "file": "captures/instr_assign_filled.png",
+  "view": "desktop",
+  "boxes": {
+   "dialog": [
+    400,
+    24,
+    640,
+    852
+   ],
+   "courses": [
+    424,
+    289,
+    288,
+    182.2
+   ],
+   "sections": [
+    728,
+    289,
+    288,
+    182.2
+   ],
+   "save": [
+    864.7,
+    820,
+    151.3,
+    40
+   ],
+   "courseLIT201": [
+    437,
+    314.8,
+    24,
+    24
+   ],
+   "courseLIT305": [
+    437,
+    436.2,
+    24,
+    24
+   ],
+   "secA": [
+    741,
+    314.8,
+    24,
+    24
+   ],
+   "secB": [
+    741,
+    366.8,
+    24,
+    24
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 1658,
+  "toast": "",
+  "dialog": true
+ },
+ "instr_assign_saved": {
+  "file": "captures/instr_assign_saved.png",
+  "view": "desktop",
+  "boxes": {
+   "row": [
+    300,
+    1378.9,
+    1101.8,
+    169.8
+   ],
+   "table": [
+    299,
+    401.1,
+    1100,
+    1361.2
+   ],
+   "toast": [
+    480,
+    828.3,
+    480,
+    47.7
+   ],
+   "heading": [
+    282,
+    145,
+    1134,
+    63.3
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 1827,
+  "toast": "Assignment created.",
+  "dialog": false
+ },
+ "instr_integrity": {
+  "file": "captures/instr_integrity.png",
+  "view": "desktop",
+  "boxes": {
+   "row2041": [
+    300,
+    648.5,
+    1098,
+    68.7
+   ],
+   "table": [
+    299,
+    537.6,
+    1100,
+    386.2
+   ],
+   "heading": [
+    282,
+    145,
+    1134,
+    85
+   ],
+   "search": [
+    299,
+    451.6,
+    876,
+    40
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 989,
+  "toast": "",
+  "dialog": false
+ },
+ "instr_case_top": {
+  "file": "captures/instr_case_top.png",
+  "view": "desktop",
+  "boxes": {
+   "dialog": [
+    300,
+    24,
+    840,
+    852
+   ],
+   "body": [
+    300,
+    110.4,
+    840,
+    692.6
+   ],
+   "signalCard": [
+    324,
+    202.9,
+    388,
+    269.9
+   ],
+   "score": [
+    341,
+    303.4,
+    74.6,
+    33.7
+   ],
+   "band": [
+    550.1,
+    308.8,
+    144.9,
+    22.8
+   ],
+   "reasons": [
+    341,
+    353.1,
+    354,
+    102.8
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 989,
+  "toast": "",
+  "dialog": true
+ },
+ "instr_case_bottom": {
+  "file": "captures/instr_case_bottom.png",
+  "view": "desktop",
+  "boxes": {
+   "dialog": [
+    300,
+    24,
+    840,
+    852
+   ],
+   "body": [
+    300,
+    110.4,
+    840,
+    692.6
+   ],
+   "decision": [
+    337,
+    485.1,
+    24,
+    24
+   ],
+   "decisionField": [
+    324,
+    459.3,
+    792,
+    148.2
+   ],
+   "note": [
+    324,
+    644.3,
+    792,
+    112.8
+   ],
+   "save": [
+    995.9,
+    820,
+    120.1,
+    40
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 989,
+  "toast": "",
+  "dialog": true
+ },
+ "instr_case_decision": {
+  "file": "captures/instr_case_decision.png",
+  "view": "desktop",
+  "boxes": {
+   "dialog": [
+    300,
+    24,
+    840,
+    852
+   ],
+   "body": [
+    300,
+    110.4,
+    840,
+    692.6
+   ],
+   "decisionField": [
+    324,
+    459.3,
+    792,
+    148.2
+   ],
+   "note": [
+    324,
+    644.3,
+    792,
+    112.8
+   ],
+   "save": [
+    995.9,
+    820,
+    120.1,
+    40
+   ],
+   "clear": [
+    337,
+    485.1,
+    24,
+    24
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 989,
+  "toast": "",
+  "dialog": true
+ },
+ "instr_case_saved": {
+  "file": "captures/instr_case_saved.png",
+  "view": "desktop",
+  "boxes": {
+   "row2041": [
+    300,
+    648.5,
+    1098,
+    68.7
+   ],
+   "rowChip": [
+    858.6,
+    671.5,
+    144.9,
+    22.8
+   ],
+   "table": [
+    299,
+    537.6,
+    1100,
+    386.2
+   ],
+   "toast": [
+    480,
+    828.3,
+    480,
+    47.7
+   ],
+   "heading": [
+    282,
+    145,
+    1134,
+    85
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 989,
+  "toast": "Review decision saved.",
+  "dialog": false
+ },
+ "instr_sessions": {
+  "file": "captures/instr_sessions.png",
+  "view": "desktop",
+  "boxes": {
+   "startBtn": [
+    1263.8,
+    145,
+    152.2,
+    40
+   ],
+   "kpis": [
+    282,
+    232.3,
+    1134,
+    135.8
+   ],
+   "table": [
+    299,
+    515.9,
+    1100,
+    270.8
+   ],
+   "heading": [
+    282,
+    145,
+    1134,
+    63.3
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 900,
+  "toast": "",
+  "dialog": false
+ },
+ "instr_start_empty": {
+  "file": "captures/instr_start_empty.png",
+  "view": "desktop",
+  "boxes": {
+   "dialog": [
+    400,
+    128.7,
+    640,
+    642.6
+   ],
+   "title": [
+    424,
+    275.9,
+    592,
+    40
+   ],
+   "course": [
+    424,
+    352.7,
+    592,
+    40
+   ],
+   "language": [
+    424,
+    429.5,
+    592,
+    40
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 900,
+  "toast": "",
+  "dialog": true
+ },
+ "instr_start_filled": {
+  "file": "captures/instr_start_filled.png",
+  "view": "desktop",
+  "boxes": {
+   "dialog": [
+    400,
+    128.7,
+    640,
+    642.6
+   ],
+   "title": [
+    424,
+    275.9,
+    592,
+    40
+   ],
+   "course": [
+    424,
+    352.7,
+    592,
+    40
+   ],
+   "language": [
+    424,
+    429.5,
+    592,
+    40
+   ],
+   "save": [
+    887.8,
+    715.3,
+    128.2,
+    40
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 900,
+  "toast": "",
+  "dialog": true
+ },
+ "instr_recording_live": {
+  "file": "captures/instr_recording_live.png",
+  "view": "desktop",
+  "boxes": {
+   "recCard": [
+    282,
+    232.3,
+    1134,
+    332.4
+   ],
+   "captureBtn": [
+    299,
+    302.8,
+    181.1,
+    40
+   ],
+   "finishBtn": [
+    488.1,
+    302.8,
+    133.6,
+    40
+   ],
+   "heading": [
+    282,
+    145,
+    1134,
+    63.3
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 1208,
+  "toast": "Recording started.",
+  "dialog": false
+ },
+ "instr_checkpoint_form": {
+  "file": "captures/instr_checkpoint_form.png",
+  "view": "desktop",
+  "boxes": {
+   "dialog": [
+    300,
+    163.9,
+    840,
+    572.2
+   ],
+   "title": [
+    324,
+    295.1,
+    388,
+    40
+   ],
+   "note": [
+    324,
+    371.9,
+    792,
+    96
+   ],
+   "save": [
+    978.4,
+    680.1,
+    137.6,
+    40
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 1208,
+  "toast": "Recording started.",
+  "dialog": true
+ },
+ "instr_checkpoint_saved": {
+  "file": "captures/instr_checkpoint_saved.png",
+  "view": "desktop",
+  "boxes": {
+   "recCard": [
+    282,
+    232.3,
+    1134,
+    213.2
+   ],
+   "list": [
+    299,
+    388.8,
+    1100,
+    39.7
+   ],
+   "captureBtn": [
+    299,
+    302.8,
+    181.1,
+    40
+   ],
+   "finishBtn": [
+    488.1,
+    302.8,
+    133.6,
+    40
+   ],
+   "toast": [
+    480,
+    828.3,
+    480,
+    47.7
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 1089,
+  "toast": "Checkpoint saved.",
+  "dialog": false
+ },
+ "instr_recording_two": {
+  "file": "captures/instr_recording_two.png",
+  "view": "desktop",
+  "boxes": {
+   "recCard": [
+    282,
+    232.3,
+    1134,
+    277.9
+   ],
+   "list": [
+    299,
+    388.8,
+    1100,
+    104.4
+   ],
+   "finishBtn": [
+    488.1,
+    302.8,
+    133.6,
+    40
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 1154,
+  "toast": "Checkpoint saved.",
+  "dialog": false
+ },
+ "instr_sessions_saved": {
+  "file": "captures/instr_sessions_saved.png",
+  "view": "desktop",
+  "boxes": {
+   "row": [
+    300,
+    558.2,
+    1098,
+    57
+   ],
+   "table": [
+    299,
+    515.9,
+    1100,
+    327.8
+   ],
+   "toast": [
+    480,
+    828.3,
+    480,
+    47.7
+   ],
+   "kpis": [
+    282,
+    232.3,
+    1134,
+    135.8
+   ],
+   "heading": [
+    282,
+    145,
+    1134,
+    63.3
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 909,
+  "toast": "Recording finished and saved. Students notified.",
+  "dialog": false
+ },
+ "instr_reports": {
+  "file": "captures/instr_reports.png",
+  "view": "desktop",
+  "boxes": {
+   "exportBtn": [
+    1069.9,
+    145,
+    170.5,
+    40
+   ],
+   "kpis": [
+    282,
+    232.3,
+    1134,
+    135.8
+   ],
+   "charts": [
+    282,
+    392.1,
+    1134,
+    325.5
+   ],
+   "heading": [
+    282,
+    145,
+    1134,
+    63.3
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 1532,
+  "toast": "",
+  "dialog": false
+ },
+ "instr_reports_table": {
+  "file": "captures/instr_reports_table.png",
+  "view": "desktop",
+  "boxes": {
+   "table": [
+    300,
+    181.1,
+    1098,
+    610.7
+   ],
+   "heading": [
+    282,
+    -487,
+    1134,
+    63.3
+   ]
+  },
+  "scrollY": 632,
+  "scrollH": 1532,
+  "toast": "",
+  "dialog": false
+ },
+ "instr_reports_exported": {
+  "file": "captures/instr_reports_exported.png",
+  "view": "desktop",
+  "boxes": {
+   "exportBtn": [
+    1069.9,
+    145,
+    170.5,
+    40
+   ],
+   "toast": [
+    480,
+    828.3,
+    480,
+    47.7
+   ],
+   "kpis": [
+    282,
+    232.3,
+    1134,
+    135.8
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 1532,
+  "toast": "Report CSV exported.",
+  "dialog": false
+ },
+ "student_a1_empty": {
+  "file": "captures/student_a1_empty.png",
+  "view": "desktop",
+  "boxes": {
+   "editor": [
+    283,
+    532.3,
+    788,
+    360
+   ],
+   "signal": [
+    1096,
+    307.3,
+    320,
+    283.9
+   ],
+   "signalBody": [
+    1113,
+    355.8,
+    286,
+    152.4
+   ],
+   "signalCard": [
+    1096,
+    307.3,
+    320,
+    283.9
+   ],
+   "how": [
+    1311.2,
+    324.3,
+    87.8,
+    18
+   ],
+   "submit": [
+    930.2,
+    905.3,
+    124.8,
+    40
+   ],
+   "heading": [
+    282,
+    145,
+    1134,
+    63.3
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 1299,
+  "toast": "",
+  "dialog": false
+ },
+ "student_a1_typed": {
+  "file": "captures/student_a1_typed.png",
+  "view": "desktop",
+  "boxes": {
+   "editor": [
+    283,
+    532.3,
+    788,
+    405
+   ],
+   "signal": [
+    1096,
+    307.3,
+    320,
+    283.9
+   ],
+   "signalBody": [
+    1113,
+    355.8,
+    286,
+    152.4
+   ],
+   "signalCard": [
+    1096,
+    307.3,
+    320,
+    283.9
+   ],
+   "score": [
+    1113,
+    355.8,
+    74.2,
+    33.7
+   ],
+   "band": [
+    1254.1,
+    361.2,
+    144.9,
+    22.8
+   ],
+   "reasons": [
+    1113,
+    405.5,
+    286,
+    102.8
+   ],
+   "how": [
+    1311.2,
+    324.3,
+    87.8,
+    18
+   ],
+   "count": [
+    299,
+    962.4,
+    57,
+    16
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 1344,
+  "toast": "",
+  "dialog": false
+ },
+ "student_a1_typed_end": {
+  "file": "captures/student_a1_typed_end.png",
+  "view": "desktop",
+  "boxes": {
+   "editor": [
+    283,
+    287.3,
+    788,
+    405
+   ],
+   "count": [
+    299,
+    717.4,
+    57,
+    16
+   ],
+   "meta": [
+    299,
+    714.4,
+    317.7,
+    21.7
+   ],
+   "submit": [
+    930.2,
+    705.2,
+    124.8,
+    40
+   ]
+  },
+  "scrollY": 245,
+  "scrollH": 1344,
+  "toast": "",
+  "dialog": false
+ },
+ "student_how_signals": {
+  "file": "captures/student_how_signals.png",
+  "view": "desktop",
+  "boxes": {
+   "dialog": [
+    400,
+    88.4,
+    640,
+    723.2
+   ],
+   "body": [
+    400,
+    174.8,
+    640,
+    563.8
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 1344,
+  "toast": "",
+  "dialog": true
+ },
+ "student_a8_editor": {
+  "file": "captures/student_a8_editor.png",
+  "view": "desktop",
+  "boxes": {
+   "runBtn": [
+    941.1,
+    312.3,
+    121.9,
+    32
+   ],
+   "output": [
+    612,
+    779.5,
+    434,
+    57.6
+   ],
+   "consoleBox": [
+    595,
+    750.5,
+    468,
+    115.6
+   ],
+   "editorBox": [
+    578,
+    297.3,
+    502,
+    367.3
+   ],
+   "preview": [
+    1096,
+    297.3,
+    320,
+    347.5
+   ],
+   "project": [
+    299,
+    335.1,
+    246,
+    40
+   ],
+   "heading": [
+    282,
+    145,
+    1134,
+    63.3
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 931,
+  "toast": "",
+  "dialog": false
+ },
+ "student_a8_ran": {
+  "file": "captures/student_a8_ran.png",
+  "view": "desktop",
+  "boxes": {
+   "runBtn": [
+    941.1,
+    312.3,
+    121.9,
+    32
+   ],
+   "output": [
+    612,
+    779.5,
+    434,
+    57.6
+   ],
+   "consoleBox": [
+    595,
+    750.5,
+    468,
+    115.6
+   ],
+   "outputTab": [
+    676,
+    697.5,
+    68,
+    40
+   ],
+   "editorBox": [
+    578,
+    297.3,
+    502,
+    367.3
+   ],
+   "preview": [
+    1096,
+    297.3,
+    320,
+    347.5
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 931,
+  "toast": "Project run.",
+  "dialog": false
+ },
+ "student_a8_files": {
+  "file": "captures/student_a8_files.png",
+  "view": "desktop",
+  "boxes": {
+   "folder": [
+    282,
+    297.3,
+    1134,
+    402.5
+   ],
+   "preview": [
+    555,
+    392.6,
+    844,
+    290.3
+   ],
+   "files": [
+    299,
+    392.6,
+    240,
+    290.3
+   ],
+   "tabs": [
+    282,
+    232.3,
+    1134,
+    41
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 900,
+  "toast": "Project run.",
+  "dialog": false
+ },
+ "student_replay_initial": {
+  "file": "captures/student_replay_initial.png",
+  "view": "desktop",
+  "boxes": {
+   "controls": [
+    1014,
+    675,
+    392,
+    77
+   ],
+   "play": [
+    1078,
+    696,
+    44,
+    44
+   ],
+   "copy": [
+    865,
+    211.9,
+    136,
+    32
+   ],
+   "instructorPane": [
+    857,
+    184.4,
+    558,
+    656.6
+   ],
+   "studentPane": [
+    283,
+    184.4,
+    558,
+    656.6
+   ],
+   "range": [
+    1182,
+    696,
+    109.6,
+    44
+   ],
+   "ticks": [
+    1182,
+    696,
+    109.6,
+    44
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 900,
+  "toast": "",
+  "dialog": false
+ },
+ "student_replay_playing": {
+  "file": "captures/student_replay_playing.png",
+  "view": "desktop",
+  "boxes": {
+   "controls": [
+    1014,
+    675,
+    392,
+    77
+   ],
+   "play": [
+    1078,
+    696,
+    44,
+    44
+   ],
+   "copy": [
+    865,
+    211.9,
+    136,
+    32
+   ],
+   "instructorPane": [
+    857,
+    184.4,
+    558,
+    656.6
+   ],
+   "instructorCode": [
+    1014,
+    356.9,
+    392,
+    318.1
+   ],
+   "typing": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "range": [
+    1182,
+    696,
+    109.6,
+    44
+   ],
+   "time": [
+    1303.6,
+    708.4,
+    86.4,
+    19.2
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 900,
+  "toast": "",
+  "dialog": false
+ },
+ "student_replay_scrubbed": {
+  "file": "captures/student_replay_scrubbed.png",
+  "view": "desktop",
+  "boxes": {
+   "controls": [
+    1014,
+    675,
+    392,
+    77
+   ],
+   "range": [
+    1182,
+    696,
+    109.6,
+    44
+   ],
+   "time": [
+    1303.6,
+    708.4,
+    86.4,
+    19.2
+   ],
+   "instructorCode": [
+    1014,
+    341.1,
+    392,
+    333.9
+   ],
+   "ticks": [
+    1182,
+    696,
+    109.6,
+    44
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 900,
+  "toast": "",
+  "dialog": false
+ },
+ "student_replay_copied": {
+  "file": "captures/student_replay_copied.png",
+  "view": "desktop",
+  "boxes": {
+   "copy": [
+    865,
+    211.9,
+    136,
+    32
+   ],
+   "controls": [
+    1014,
+    675,
+    392,
+    77
+   ],
+   "studentPane": [
+    283,
+    184.4,
+    558,
+    656.6
+   ],
+   "studentCode": [
+    439,
+    292.4,
+    394,
+    460.6
+   ],
+   "toast": [
+    480,
+    828.3,
+    480,
+    47.7
+   ],
+   "status": [
+    283,
+    857,
+    178.4,
+    18
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 900,
+  "toast": "Instructor's code copied to my editor.",
+  "dialog": false
+ },
+ "phone_assignments": {
+  "file": "captures/phone_assignments.png",
+  "view": "phone",
+  "boxes": {
+   "tabs": [
+    29,
+    526.5,
+    332,
+    45
+   ],
+   "list": [
+    29,
+    587.5,
+    332,
+    1754.7
+   ],
+   "heading": [
+    16,
+    190,
+    358,
+    101.9
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 2387,
+  "toast": "",
+  "dialog": false
+ },
+ "phone_assignments_pastdue": {
+  "file": "captures/phone_assignments_pastdue.png",
+  "view": "phone",
+  "boxes": {
+   "tabs": [
+    29,
+    526.5,
+    332,
+    45
+   ],
+   "list": [
+    29,
+    587.5,
+    332,
+    174.9
+   ],
+   "heading": [
+    16,
+    190,
+    358,
+    101.9
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 844,
+  "toast": "",
+  "dialog": false
+ },
+ "phone_assignments_completed": {
+  "file": "captures/phone_assignments_completed.png",
+  "view": "phone",
+  "boxes": {
+   "tabs": [
+    29,
+    526.5,
+    332,
+    45
+   ],
+   "list": [
+    29,
+    587.5,
+    332,
+    203.3
+   ],
+   "heading": [
+    16,
+    190,
+    358,
+    101.9
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 844,
+  "toast": "",
+  "dialog": false
+ },
+ "phone_assignments_upcoming": {
+  "file": "captures/phone_assignments_upcoming.png",
+  "view": "phone",
+  "boxes": {
+   "tabs": [
+    29,
+    526.5,
+    332,
+    45
+   ],
+   "list": [
+    29,
+    587.5,
+    332,
+    1754.7
+   ],
+   "rowA1": [
+    54,
+    1135,
+    282,
+    153.3
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 2387,
+  "toast": "",
+  "dialog": false
+ },
+ "phone_a1_top": {
+  "file": "captures/phone_a1_top.png",
+  "view": "phone",
+  "boxes": {
+   "editor": [
+    29,
+    749.8,
+    332,
+    738.9
+   ],
+   "heading": [
+    16,
+    190,
+    358,
+    118.5
+   ],
+   "meta": [
+    41,
+    1501.7,
+    308,
+    43.4
+   ],
+   "submit": [
+    41,
+    1661.1,
+    308,
+    44
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 2806,
+  "toast": "",
+  "dialog": false
+ },
+ "phone_a1_typed": {
+  "file": "captures/phone_a1_typed.png",
+  "view": "phone",
+  "boxes": {
+   "editor": [
+    29,
+    127.8,
+    332,
+    983.6
+   ],
+   "count": [
+    41,
+    1127.4,
+    57,
+    16
+   ],
+   "meta": [
+    41,
+    1124.4,
+    308,
+    43.4
+   ],
+   "submit": [
+    41,
+    1283.8,
+    308,
+    44
+   ]
+  },
+  "scrollY": 622,
+  "scrollH": 3050,
+  "toast": "",
+  "dialog": false
+ },
+ "phone_a1_typed_end": {
+  "file": "captures/phone_a1_typed_end.png",
+  "view": "phone",
+  "boxes": {
+   "editor": [
+    29,
+    -6.2,
+    332,
+    983.6
+   ],
+   "count": [
+    41,
+    993.4,
+    57,
+    16
+   ],
+   "meta": [
+    41,
+    990.4,
+    308,
+    43.4
+   ],
+   "submit": [
+    41,
+    1149.8,
+    308,
+    44
+   ]
+  },
+  "scrollY": 756,
+  "scrollH": 3050,
+  "toast": "",
+  "dialog": false
+ },
+ "phone_a1_signal": {
+  "file": "captures/phone_a1_signal.png",
+  "view": "phone",
+  "boxes": {
+   "signalCard": [
+    16,
+    167.9,
+    358,
+    271.9
+   ],
+   "signalBody": [
+    29,
+    212.4,
+    332,
+    148.4
+   ],
+   "score": [
+    29,
+    212.4,
+    69.4,
+    29.7
+   ],
+   "band": [
+    216.1,
+    212.4,
+    144.9,
+    22.8
+   ],
+   "reasons": [
+    29,
+    258.1,
+    332,
+    102.8
+   ],
+   "how": [
+    273.2,
+    180.9,
+    87.8,
+    18
+   ]
+  },
+  "scrollY": 2206,
+  "scrollH": 3050,
+  "toast": "",
+  "dialog": false
+ },
+ "phone_a1_how": {
+  "file": "captures/phone_a1_how.png",
+  "view": "phone",
+  "boxes": {
+   "dialog": [
+    0,
+    32,
+    390,
+    812
+   ],
+   "body": [
+    0,
+    110.4,
+    390,
+    664.6
+   ]
+  },
+  "scrollY": 2206,
+  "scrollH": 3050,
+  "toast": "",
+  "dialog": true
+ },
+ "phone_a1_footer": {
+  "file": "captures/phone_a1_footer.png",
+  "view": "phone",
+  "boxes": {
+   "foot": [
+    29,
+    371.4,
+    332,
+    228.4
+   ],
+   "submit": [
+    41,
+    543.8,
+    308,
+    44
+   ],
+   "save": [
+    41,
+    491.8,
+    308,
+    44
+   ],
+   "preview": [
+    41,
+    439.8,
+    308,
+    44
+   ]
+  },
+  "scrollY": 1362,
+  "scrollH": 3050,
+  "toast": "",
+  "dialog": false
+ },
+ "phone_submit_confirm": {
+  "file": "captures/phone_submit_confirm.png",
+  "view": "phone",
+  "boxes": {
+   "dialog": [
+    0,
+    543.3,
+    390,
+    300.8
+   ],
+   "confirm": [
+    16,
+    788,
+    358,
+    44
+   ]
+  },
+  "scrollY": 1362,
+  "scrollH": 3050,
+  "toast": "",
+  "dialog": true
+ },
+ "phone_submitted": {
+  "file": "captures/phone_submitted.png",
+  "view": "phone",
+  "boxes": {
+   "toast": [
+    16,
+    758.6,
+    358,
+    69.4
+   ],
+   "heading": [
+    16,
+    190,
+    358,
+    118.5
+   ],
+   "foot": [
+    29,
+    1733.4,
+    332,
+    228.4
+   ],
+   "main": [
+    0,
+    174,
+    390,
+    2876.4
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 3050,
+  "toast": "Writing submitted. The advisory signal does not change your grade.",
+  "dialog": false
+ },
+ "phone_a2_context": {
+  "file": "captures/phone_a2_context.png",
+  "view": "phone",
+  "boxes": {
+   "explanationCard": [
+    16,
+    624.6,
+    358,
+    187.7
+   ],
+   "addBtn": [
+    29,
+    755.3,
+    332,
+    44
+   ],
+   "heading": [
+    16,
+    -1471,
+    358,
+    118.5
+   ]
+  },
+  "scrollY": 1661,
+  "scrollH": 2505,
+  "toast": "",
+  "dialog": false
+ },
+ "phone_context_form": {
+  "file": "captures/phone_context_form.png",
+  "view": "phone",
+  "boxes": {
+   "dialog": [
+    0,
+    219.2,
+    390,
+    624.8
+   ],
+   "text": [
+    16,
+    441.4,
+    358,
+    199.6
+   ],
+   "submit": [
+    16,
+    788,
+    358,
+    44
+   ]
+  },
+  "scrollY": 1661,
+  "scrollH": 2505,
+  "toast": "",
+  "dialog": true
+ },
+ "phone_context_submitted": {
+  "file": "captures/phone_context_submitted.png",
+  "view": "phone",
+  "boxes": {
+   "explanationCard": [
+    16,
+    526.6,
+    358,
+    285
+   ],
+   "explanationBox": [
+    29,
+    605.9,
+    332,
+    136.8
+   ],
+   "toast": [
+    16,
+    780.3,
+    358,
+    47.7
+   ],
+   "heading": [
+    16,
+    -1569,
+    358,
+    118.5
+   ]
+  },
+  "scrollY": 1759,
+  "scrollH": 2603,
+  "toast": "Explanation submitted.",
+  "dialog": false
+ },
+ "phone_a8_editor": {
+  "file": "captures/phone_a8_editor.png",
+  "view": "phone",
+  "boxes": {
+   "runBtn": [
+    33,
+    476.2,
+    324,
+    44
+   ],
+   "editorBox": [
+    16,
+    415.2,
+    358,
+    423.3
+   ],
+   "tabs": [
+    16,
+    346.2,
+    358,
+    45
+   ],
+   "heading": [
+    16,
+    190,
+    358,
+    140.2
+   ],
+   "consoleBox": [
+    41,
+    936.4,
+    308,
+    115.6
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 2026,
+  "toast": "",
+  "dialog": false
+ },
+ "phone_a8_ran": {
+  "file": "captures/phone_a8_ran.png",
+  "view": "phone",
+  "boxes": {
+   "runBtn": [
+    33,
+    -31.8,
+    324,
+    44
+   ],
+   "output": [
+    58,
+    457.4,
+    274,
+    57.6
+   ],
+   "consoleBox": [
+    41,
+    428.4,
+    308,
+    115.6
+   ],
+   "outputTab": [
+    122,
+    371.4,
+    68,
+    44
+   ],
+   "tabs": [
+    16,
+    -161.8,
+    358,
+    45
+   ]
+  },
+  "scrollY": 508,
+  "scrollH": 2026,
+  "toast": "Project run.",
+  "dialog": false
+ },
+ "phone_a8_files": {
+  "file": "captures/phone_a8_files.png",
+  "view": "phone",
+  "boxes": {
+   "folder": [
+    16,
+    415.2,
+    358,
+    454.5
+   ],
+   "preview": [
+    29,
+    566.5,
+    332,
+    290.3
+   ],
+   "files": [
+    29,
+    506.5,
+    332,
+    44
+   ],
+   "tabs": [
+    16,
+    346.2,
+    358,
+    45
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 902,
+  "toast": "Project run.",
+  "dialog": false
+ },
+ "phone_replay_library": {
+  "file": "captures/phone_replay_library.png",
+  "view": "phone",
+  "boxes": {
+   "list": [
+    29,
+    575.6,
+    332,
+    1265.2
+   ],
+   "card": [
+    29,
+    575.6,
+    332,
+    289.7
+   ],
+   "openRs104": [
+    42,
+    808.2,
+    306,
+    44
+   ],
+   "heading": [
+    16,
+    190,
+    358,
+    80.2
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 1886,
+  "toast": "",
+  "dialog": false
+ },
+ "phone_replay_initial": {
+  "file": "captures/phone_replay_initial.png",
+  "view": "phone",
+  "boxes": {
+   "controls": [
+    26,
+    535.2,
+    338,
+    125
+   ],
+   "play": [
+    86,
+    552.2,
+    44,
+    44
+   ],
+   "copy": [
+    206.1,
+    -47.8,
+    158.9,
+    44
+   ],
+   "instructorPane": [
+    17,
+    -47.8,
+    356,
+    797
+   ],
+   "tabs": [
+    17,
+    -104.8,
+    356,
+    45
+   ],
+   "instructorCode": [
+    26,
+    335.2,
+    338,
+    200
+   ]
+  },
+  "scrollY": 487,
+  "scrollH": 1331,
+  "toast": "",
+  "dialog": false
+ },
+ "phone_replay_playing": {
+  "file": "captures/phone_replay_playing.png",
+  "view": "phone",
+  "boxes": {
+   "controls": [
+    26,
+    535.2,
+    338,
+    125
+   ],
+   "play": [
+    86,
+    552.2,
+    44,
+    44
+   ],
+   "copy": [
+    206.1,
+    -73.8,
+    158.9,
+    44
+   ],
+   "instructorCode": [
+    26,
+    335.2,
+    338,
+    200
+   ],
+   "typing": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "time": [
+    265.6,
+    564.6,
+    86.4,
+    19.2
+   ]
+  },
+  "scrollY": 513,
+  "scrollH": 1357,
+  "toast": "",
+  "dialog": false
+ },
+ "phone_replay_scrubbed": {
+  "file": "captures/phone_replay_scrubbed.png",
+  "view": "phone",
+  "boxes": {
+   "controls": [
+    26,
+    563.4,
+    338,
+    125
+   ],
+   "range": [
+    38,
+    636.4,
+    314,
+    44
+   ],
+   "time": [
+    265.6,
+    592.8,
+    86.4,
+    19.2
+   ],
+   "instructorCode": [
+    26,
+    363.4,
+    338,
+    200
+   ]
+  },
+  "scrollY": 487,
+  "scrollH": 1359,
+  "toast": "",
+  "dialog": false
+ },
+ "phone_replay_copied": {
+  "file": "captures/phone_replay_copied.png",
+  "view": "phone",
+  "boxes": {
+   "copy": [
+    206.1,
+    439.2,
+    158.9,
+    44
+   ],
+   "controls": [
+    26,
+    1050.4,
+    338,
+    125
+   ],
+   "studentCode": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "toast": [
+    16,
+    780.3,
+    358,
+    47.7
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 1359,
+  "toast": "Instructor's code copied to my editor.",
+  "dialog": false
+ },
+ "phone_activity_top": {
+  "file": "captures/phone_activity_top.png",
+  "view": "phone",
+  "boxes": {
+   "kpis": [
+    16,
+    439.5,
+    358,
+    288.4
+   ],
+   "banner": [
+    16,
+    346.2,
+    358,
+    69.4
+   ],
+   "heading": [
+    16,
+    190,
+    358,
+    140.2
+   ]
+  },
+  "scrollY": 0,
+  "scrollH": 1831,
+  "toast": "",
+  "dialog": false
+ },
+ "phone_activity_lower": {
+  "file": "captures/phone_activity_lower.png",
+  "view": "phone",
+  "boxes": {
+   "timeline": [
+    16,
+    127.9,
+    358,
+    574.1
+   ],
+   "progress": [
+    16,
+    726,
+    358,
+    448.8
+   ],
+   "heading": [
+    16,
+    -434,
+    358,
+    140.2
+   ]
+  },
+  "scrollY": 624,
+  "scrollH": 1831,
+  "toast": "",
+  "dialog": false
+ },
+ "instr_assign_saved_row": {
+  "file": "captures/instr_assign_saved_row.png",
+  "view": "desktop",
+  "boxes": {
+   "row": [
+    300,
+    451.9,
+    1101.8,
+    169.8
+   ],
+   "table": [
+    299,
+    -525.9,
+    1100,
+    1361.2
+   ],
+   "toast": [
+    480,
+    828.3,
+    480,
+    47.7
+   ]
+  },
+  "scrollY": 927,
+  "scrollH": 1827,
+  "toast": "Assignment created.",
+  "dialog": false
+ }
+}

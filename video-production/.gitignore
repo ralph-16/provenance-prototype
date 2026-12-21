@@ -1,0 +1,11 @@
+# Local tool installs and heavy intermediates (not needed to view the videos)
+.venv/
+node_modules/
+.models/
+audio/*.wav
+audio/*.mp3
+render/out/
+render/tmp/
+render/render-*.log
+qa/dev/
+__pycache__/

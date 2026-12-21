@@ -1,0 +1,29 @@
+(node:25404) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/gian/Desktop/School/3rd%20Year/2nd%20Semester/Capstone%201/capstone-ui-ux/video-production/tools/capture.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/gian/Desktop/School/3rd Year/2nd Semester/Capstone 1/capstone-ui-ux/video-production/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+shot instr_courses {"heading":[282,145,1134,85],"cards":[299,377.8,1100,200]} 
+shot instr_course_lit201 {"tabs":[315,403,1068,41],"heading":[282,199,1134,123],"main":[258,121,1182,779],"groupUpcoming":[315,490,1068,142],"groupPast":[315,647.9,1068,72.5]} 
+shot instr_course_lit201_past {"tabs":[315,403,1068,41],"main":[258,121,1182,779]} 
+shot instr_assignments {"createBtn":[1240.7,145,175.3,40],"table":[299,401.1,1100,1191.4],"search":[299,270.1,876,40],"heading":[282,145,1134,63.3]} 
+shot instr_assign_empty {"dialog":[400,24,640,852],"courses":[424,310,288,182.2],"sections":[728,310,288,182.2]} 
+shot instr_assign_filled {"dialog":[400,24,640,852],"courses":[424,289,288,182.2],"sections":[728,289,288,182.2],"save":[864.7,820,151.3,40],"courseLIT201":[437,314.8,24,24],"courseLIT305":[437,436.2,24,24],"secA":[741,314.8,24,24],"secB":[741,366.8,24,24]} 
+shot instr_assign_saved {"row":[300,1378.9,1101.8,169.8],"table":[299,401.1,1100,1361.2],"toast":[480,828.3,480,47.7],"heading":[282,145,1134,63.3]} toast=Assignment created.
+shot instr_assign_saved_row {"row":[300,451.9,1101.8,169.8],"table":[299,-525.9,1100,1361.2],"toast":[480,828.3,480,47.7]} toast=Assignment created.
+shot instr_integrity {"row2041":[300,648.5,1098,68.7],"table":[299,537.6,1100,386.2],"heading":[282,145,1134,85],"search":[299,451.6,876,40]} 
+shot instr_case_top {"dialog":[300,24,840,852],"body":[300,110.4,840,692.6],"signalCard":[324,202.9,388,269.9],"score":[341,303.4,74.6,33.7],"band":[550.1,308.8,144.9,22.8],"reasons":[341,353.1,354,102.8]} 
+shot instr_case_bottom {"dialog":[300,24,840,852],"body":[300,110.4,840,692.6],"decision":[337,485.1,24,24],"decisionField":[324,459.3,792,148.2],"note":[324,644.3,792,112.8],"save":[995.9,820,120.1,40]} 
+shot instr_case_decision {"dialog":[300,24,840,852],"body":[300,110.4,840,692.6],"decisionField":[324,459.3,792,148.2],"note":[324,644.3,792,112.8],"save":[995.9,820,120.1,40],"clear":[337,485.1,24,24]} 
+shot instr_case_saved {"row2041":[300,648.5,1098,68.7],"rowChip":[858.6,671.5,144.9,22.8],"table":[299,537.6,1100,386.2],"toast":[480,828.3,480,47.7],"heading":[282,145,1134,85]} toast=Review decision saved.
+shot instr_sessions {"startBtn":[1263.8,145,152.2,40],"kpis":[282,232.3,1134,135.8],"table":[299,515.9,1100,270.8],"heading":[282,145,1134,63.3]} 
+shot instr_start_empty {"dialog":[400,128.7,640,642.6],"title":[424,275.9,592,40],"course":[424,352.7,592,40],"language":[424,429.5,592,40]} 
+shot instr_start_filled {"dialog":[400,128.7,640,642.6],"title":[424,275.9,592,40],"course":[424,352.7,592,40],"language":[424,429.5,592,40],"save":[887.8,715.3,128.2,40]} 
+shot instr_recording_live {"recCard":[282,232.3,1134,332.4],"captureBtn":[299,302.8,181.1,40],"finishBtn":[488.1,302.8,133.6,40],"heading":[282,145,1134,63.3]} toast=Recording started.
+shot instr_checkpoint_form {"dialog":[300,163.9,840,572.2],"title":[324,295.1,388,40],"note":[324,371.9,792,96],"save":[978.4,680.1,137.6,40]} toast=Recording started.
+shot instr_checkpoint_saved {"recCard":[282,232.3,1134,213.2],"list":[299,388.8,1100,39.7],"captureBtn":[299,302.8,181.1,40],"finishBtn":[488.1,302.8,133.6,40],"toast":[480,828.3,480,47.7]} toast=Checkpoint saved.
+shot instr_recording_two {"recCard":[282,232.3,1134,277.9],"list":[299,388.8,1100,104.4],"finishBtn":[488.1,302.8,133.6,40]} toast=Checkpoint saved.
+shot instr_sessions_saved {"row":[300,558.2,1098,57],"table":[299,515.9,1100,327.8],"toast":[480,828.3,480,47.7],"kpis":[282,232.3,1134,135.8],"heading":[282,145,1134,63.3]} toast=Recording finished and saved. Students n
+shot instr_reports {"exportBtn":[1069.9,145,170.5,40],"kpis":[282,232.3,1134,135.8],"charts":[282,392.1,1134,325.5],"heading":[282,145,1134,63.3]} 
+shot instr_reports_table {"table":[300,181.1,1098,610.7],"heading":[282,-487,1134,63.3]} 
+shot instr_reports_exported {"exportBtn":[1069.9,145,170.5,40],"toast":[480,828.3,480,47.7],"kpis":[282,232.3,1134,135.8]} toast=Report CSV exported.
+ALL CAPTURES OK

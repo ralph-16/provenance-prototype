@@ -1,0 +1,133 @@
+{
+  "name": "Provenance",
+  "pronunciation": "PROV-uh-nuhns",
+  "tagline": "Advisory signals. Human decisions.",
+  "description": "A learning and academic-integrity workspace for higher education.",
+  "category": "Learning and academic-integrity workspace",
+  "logo": {
+    "source": "provenance/src/js/01-core.js lines 91-95 (logoMark), same mark in provenance/src/head.html favicon",
+    "viewBox": "0 0 1080 1080",
+    "paths": [
+      { "fill": "#B71C1C", "d": "M539.5 164C539.5 136.386 517.036 113.696 489.612 116.933C395.135 128.085 306.574 170.678 238.626 238.626C158.829 318.423 114 426.65 114 539.5C114 652.35 158.829 760.577 238.626 840.374C306.574 908.321 395.135 950.915 489.612 962.067C517.036 965.304 539.5 942.614 539.5 915L539.5 539.5V164Z" },
+      { "fill": "#F5AB29", "d": "M915 539.5C942.614 539.5 965.303 517.038 962.066 489.615C957.492 450.87 947.601 412.858 932.611 376.668C911.227 325.044 879.885 278.137 840.374 238.626C800.863 199.115 753.956 167.773 702.332 146.389C666.142 131.399 628.13 121.508 589.385 116.934C561.962 113.697 539.5 136.386 539.5 164L539.5 489.5C539.5 517.114 561.886 539.5 589.5 539.5H915Z" }
+    ],
+    "wordmark": "Provenance, set in Instrument Sans 600/700, sentence case",
+    "notes": "The mark is two quarter shapes: brand red left half, amber top-right quarter, transparent background. No official wordmark file exists; the app pairs the mark with the word Provenance in the heading font."
+  },
+  "colors": {
+    "light": {
+      "ink": "#171717",
+      "inkSoft": "#4B5563",
+      "muted": "#6B7280",
+      "mutedLight": "#9CA3AF",
+      "white": "#ffffff",
+      "canvas": "#ffffff",
+      "surface": "#ffffff",
+      "surfaceMuted": "#F3F4F6",
+      "border": "#E5E7EB",
+      "controlBorder": "#6B7280",
+      "brandRed": "#B71C1C",
+      "brandRedHover": "#8E1414",
+      "amber": "#f5ab29",
+      "amberHover": "#E0991F",
+      "amberTint": "#FEF3DC",
+      "crimson": "#a60212",
+      "crimsonTint": "#FBEAEA",
+      "panelBg": "#ffffff",
+      "panelText": "#171717",
+      "panelMuted": "#4B5563",
+      "panelBorder": "#E5E7EB",
+      "panelHover": "#F3F4F6",
+      "scrim": "rgba(23, 23, 23, 0.45)",
+      "signinWash": "rgba(255, 255, 255, 0.86)"
+    },
+    "dark": {
+      "canvas": "#171717",
+      "surface": "#262626",
+      "surfaceMuted": "#333333",
+      "border": "#404040",
+      "borderControl": "#737373",
+      "text": "#FAFAFA",
+      "textSecondary": "#D4D4D4",
+      "textMuted": "#A3A3A3",
+      "brandRed": "#B71C1C",
+      "brandRedHover": "#C62828",
+      "amber": "#f5ab29",
+      "panelBg": "#1F1F1F",
+      "panelText": "#FAFAFA",
+      "panelMuted": "#A3A3A3",
+      "panelBorder": "#404040",
+      "panelHover": "#2E2E2E",
+      "signinWash": "rgba(23, 23, 23, 0.84)"
+    },
+    "source": "provenance/src/style.css :root and html[data-theme=\"dark\"] blocks; provenance/DESIGN.md Colors",
+    "usageRules": [
+      "Light theme is the default and stays white: white canvas, white panels, ink text. No dark blocks in light mode.",
+      "Brand red #B71C1C is the primary action fill and badge fill. White text on it is 6.6:1.",
+      "Amber #f5ab29 is a fill (active nav tint, warning banners, progress fills, dark-surface focus edge) and is never text or a focus ring on white.",
+      "Crimson #a60212 is for errors, danger actions and elevated-signal values only.",
+      "Muted #6B7280 is for white or canvas only. Use ink soft #4B5563 on tinted surfaces.",
+      "No green, blue or navy. No new colors."
+    ]
+  },
+  "roleAccents": {
+    "Administrator": { "color": "#B71C1C", "tint": "#FBEAEA", "source": "brand red and crimson tint" },
+    "Instructor": { "color": "#E0991F", "tint": "#FEF3DC", "source": "amber hover shade and amber tint; amber fill stays #f5ab29 as in the app" },
+    "Student": { "color": "#171717", "tint": "#F3F4F6", "source": "ink and surface muted" },
+    "notes": "Role accents are the brand palette only. Each role chip pairs the accent with the role name in text."
+  },
+  "typography": {
+    "heading": { "family": "Instrument Sans", "weights": [600, 700], "source": "Google Fonts link in provenance/src/head.html" },
+    "body": { "family": "Geist", "weights": [400, 500, 600], "source": "Google Fonts link in provenance/src/head.html" },
+    "mono": { "family": "Geist Mono", "weights": [400, 500], "source": "Google Fonts link in provenance/src/head.html" },
+    "scale": {
+      "pageTitle": "28px / 700 / 1.2 (heading)",
+      "sectionHeading": "18px / 600 / 1.3 (heading)",
+      "cardHeading": "15px / 600 / 1.3 (heading)",
+      "kpiValue": "30px / 700 / 1.1 (heading)",
+      "body": "14px / 400 / 1.55 (body)",
+      "button": "13px / 600 / 1.2 (body)",
+      "label": "12px / 500 / 1.4 (body)",
+      "small": "12px / 400 / 1.5 (body)",
+      "code": "12px / 400 / 1.6 (mono)"
+    },
+    "shipsWithProject": false,
+    "localFallbacks": ["DejaVu Sans", "Liberation Sans", "system-ui", "sans-serif"],
+    "videoNote": "The prototype loads its fonts from its existing Google Fonts stylesheet. Video title cards use the same font-family stack (Instrument Sans, Geist, Geist Mono with system fallbacks). No font file is downloaded for the video. If the capture browser cannot load the web fonts, the fallback stack is used and this is noted in STATE.md."
+  },
+  "shape": {
+    "radiusButton": "8px",
+    "radiusInput": "8px",
+    "radiusCard": "12px",
+    "radiusLoginCard": "16px",
+    "radiusDialog": "16px",
+    "radiusChip": "999px",
+    "borderWidth": "1px",
+    "shadowCard": "0 1px 2px rgba(23, 23, 23, 0.06)",
+    "shadowOverlay": "0 12px 32px rgba(23, 23, 23, 0.18)",
+    "source": "provenance/src/style.css tokens"
+  },
+  "spacing": { "base": "4px", "steps": [4, 8, 12, 16, 24, 32, 48], "cardPadding": "16px (12px on phones)", "pagePadding": "24px desktop, 16px phone" },
+  "controls": { "heightDesktop": "40px", "heightPhone": "44px", "source": "provenance/src/style.css tokens" },
+  "icons": {
+    "set": "Lucide icons v1.94.0, extracted inline as SVG paths",
+    "source": "provenance/src/js/01-core.js lines 20-88 (ICONS map and icon())",
+    "style": "24px grid, 1.6 stroke, round caps and joins, currentColor",
+    "license": "ISC"
+  },
+  "imagery": {
+    "signinBackground": "Campus gate photograph embedded as a WebP data URI in provenance/src/style.css (--signin-bg-image), under a wash of 86% white in light mode and 84% ink in dark mode.",
+    "other": "None. No stock photos, no illustrations."
+  },
+  "voice": {
+    "tone": "Plain, calm, precise. Short active sentences. Sentence case. Benefit-led. Advisory, never accusatory: a writing signal is a helper, never a verdict. Honest about demo status.",
+    "preferredTerms": ["Integrity review", "advisory signal", "review suggested", "Replay", "My assignments", "Coding lab", "Submit writing", "Explain my draft"],
+    "avoid": ["cheating detection", "AI detector", "caught", "flagged as cheating", "Oops", "Something went wrong", "Submit alone"],
+    "source": "UIUX.md section 13 (Content and voice) and section 0-1 (Design direction, Product summary)"
+  },
+  "webPresence": {
+    "urlInRepo": null,
+    "note": "No public URL appears in the docs or source. The git remote points to a GitHub repository with a gh-pages branch, but that URL is not part of the product docs, so the video end card shows the logo and tagline only."
+  },
+  "demoBadge": "The app marks simulated features as simulated or advisory in its UI copy (for example 'The advisory signal is simulated and advisory.')."
+}

@@ -1,0 +1,3878 @@
+{
+ "audio": "audio/walkthrough.mp3",
+ "duration": 249.84,
+ "language": "en",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 4.2,
+   "text": "This is provenance, a learning and academic integrity workspace."
+  },
+  {
+   "start": 5.04,
+   "end": 10.12,
+   "text": "One assignment passes through three roles, and every role sees a different, focused view."
+  },
+  {
+   "start": 10.74,
+   "end": 12.32,
+   "text": "Here is the whole system at a glance."
+  },
+  {
+   "start": 13.36,
+   "end": 16.52,
+   "text": "Administrators set the term, the roster and privacy rules."
+  },
+  {
+   "start": 17.28,
+   "end": 20.18,
+   "text": "Instructors create assignments and record coding sessions."
+  },
+  {
+   "start": 21.0,
+   "end": 23.7,
+   "text": "Students write, code and replay lessons."
+  },
+  {
+   "start": 24.52,
+   "end": 27.1,
+   "text": "Submissions and explanations return to the instructor."
+  },
+  {
+   "start": 27.74,
+   "end": 30.42,
+   "text": "Decisions and events flow to the audit trail."
+  },
+  {
+   "start": 31.16,
+   "end": 34.18,
+   "text": "Every arrow is a real feature you will see in this tour."
+  },
+  {
+   "start": 35.44,
+   "end": 38.02,
+   "text": "Chapter 1. The administrator sets the stage."
+  },
+  {
+   "start": 39.16,
+   "end": 40.26,
+   "text": "Maya opens the overview."
+  },
+  {
+   "start": 40.84,
+   "end": 45.44,
+   "text": "She sees active users, course sections, open review cases and submissions."
+  },
+  {
+   "start": 46.22,
+   "end": 50.46,
+   "text": "The charts show advisory signal bands and review states for the selected term,"
+  },
+  {
+   "start": 50.76,
+   "end": 52.68,
+   "text": "and the review queue sits right below."
+  },
+  {
+   "start": 53.32,
+   "end": 58.1,
+   "text": "In users and roles, she adds a new account, checks its details and saves."
+  },
+  {
+   "start": 58.86,
+   "end": 63.06,
+   "text": "The user table updates at once, and every change is written to the audit log."
+  },
+  {
+   "start": 64.06,
+   "end": 68.94,
+   "text": "Privacy and settings holds the academic terms, the consent switches and the retention rule."
+  },
+  {
+   "start": 69.54,
+   "end": 76.02,
+   "text": "In the audit log, she filters the selected term, opens one event and exports the list as CSV."
+  },
+  {
+   "start": 77.04,
+   "end": 79.78,
+   "text": "With the term ready, the work moves to the instructor."
+  },
+  {
+   "start": 80.5,
+   "end": 83.54,
+   "text": "Chapter 2. The instructor builds the work."
+  },
+  {
+   "start": 84.44,
+   "end": 86.86,
+   "text": "Dr. Navarro opens LIT 201."
+  },
+  {
+   "start": 87.88,
+   "end": 91.18,
+   "text": "Posts, assignments and members sit on one course page,"
+  },
+  {
+   "start": 91.54,
+   "end": 94.44,
+   "text": "and assignments group into upcoming and past due."
+  },
+  {
+   "start": 95.18,
+   "end": 96.6,
+   "text": "Now he creates an assignment."
+  },
+  {
+   "start": 97.26,
+   "end": 101.32,
+   "text": "He enters the title and instructions, picks essay and the due date."
+  },
+  {
+   "start": 101.82,
+   "end": 106.46,
+   "text": "In the courses list, he ticks LIT 201 and LIT 305."
+  },
+  {
+   "start": 107.42,
+   "end": 111.12,
+   "text": "In sections, he ticks Section A and Section B."
+  },
+  {
+   "start": 111.7,
+   "end": 116.12,
+   "text": "One assignment, two courses, two sections, one combined roster."
+  },
+  {
+   "start": 117.12,
+   "end": 125.28,
+   "text": "In integrity review, case IN-2041 shows an advisory score of 42 in the review suggested band."
+  },
+  {
+   "start": 125.86,
+   "end": 129.98,
+   "text": "He reads the plain reasons, the drafting events and the student's context."
+  },
+  {
+   "start": 130.58,
+   "end": 133.3,
+   "text": "This is advisory evidence, never a verdict."
+  },
+  {
+   "start": 133.86,
+   "end": 136.24,
+   "text": "He records a clear decision with a short note."
+  },
+  {
+   "start": 136.46,
+   "end": 141.06,
+   "text": "The state changes, the student will see the note, and an audit event is saved."
+  },
+  {
+   "start": 141.98,
+   "end": 147.0,
+   "text": "In coding sessions, Dr. Navarro starts a recording with a title, course and language."
+  },
+  {
+   "start": 147.62,
+   "end": 151.92,
+   "text": "He captures a checkpoint, adds another, then saves the session for his students."
+  },
+  {
+   "start": 152.82,
+   "end": 156.52,
+   "text": "Reports show the term at a glance, with a summary for every assignment."
+  },
+  {
+   "start": 157.3,
+   "end": 160.3,
+   "text": "Export CSV sends the same numbers to a spreadsheet."
+  },
+  {
+   "start": 160.94,
+   "end": 163.56,
+   "text": "The assignment and the session reach Ariana's phone."
+  },
+  {
+   "start": 164.52,
+   "end": 167.38,
+   "text": "Chapter 3 The student learns by doing."
+  },
+  {
+   "start": 168.26,
+   "end": 170.06,
+   "text": "Ariana opens My Assignments."
+  },
+  {
+   "start": 170.48,
+   "end": 173.94,
+   "text": "Upcoming, past due and completed tabs sort her work,"
+  },
+  {
+   "start": 174.26,
+   "end": 177.26,
+   "text": "and each assignment opens the right workspace for its type."
+  },
+  {
+   "start": 177.92,
+   "end": 179.44,
+   "text": "She opens the shared reflection."
+  },
+  {
+   "start": 180.06,
+   "end": 185.2,
+   "text": "In the essay workspace, the toolbar, word count and draft savings sit around her writing."
+  },
+  {
+   "start": 185.82,
+   "end": 188.72,
+   "text": "Beside it, the advisory signal updates as she types."
+  },
+  {
+   "start": 189.26,
+   "end": 192.96,
+   "text": "A score, a band and plain reasons explain what changed."
+  },
+  {
+   "start": 192.96,
+   "end": 194.68,
+   "text": "It never blocks her."
+  },
+  {
+   "start": 195.3,
+   "end": 198.42,
+   "text": "She says what she means in her own words, then submits."
+  },
+  {
+   "start": 199.08,
+   "end": 203.5,
+   "text": "When an instructor asks for context, she adds context in her own words,"
+  },
+  {
+   "start": 203.74,
+   "end": 205.42,
+   "text": "and her answer stays on the record."
+  },
+  {
+   "start": 206.46,
+   "end": 208.12,
+   "text": "Next, the Python coding task."
+  },
+  {
+   "start": 208.64,
+   "end": 212.8,
+   "text": "In the coding lab, she picks the project, edits the code, and runs it."
+  },
+  {
+   "start": 213.6,
+   "end": 217.62,
+   "text": "Output appears in the console, and the project files tab shows every file."
+  },
+  {
+   "start": 217.62,
+   "end": 222.94,
+   "text": "After class, she opens the replay library and plays the instructor's Python session."
+  },
+  {
+   "start": 223.54,
+   "end": 225.54,
+   "text": "His code types out line by line."
+  },
+  {
+   "start": 226.02,
+   "end": 229.56,
+   "text": "She pauses, scrubs the slider, jumps to a section marker,"
+  },
+  {
+   "start": 229.76,
+   "end": 232.22,
+   "text": "and copies his code into her own editor."
+  },
+  {
+   "start": 232.84,
+   "end": 238.2,
+   "text": "My activity shows Ariana her own progress and recent events in one calm view."
+  },
+  {
+   "start": 238.66,
+   "end": 242.12,
+   "text": "One assignment, three roles, signals that advise,"
+  },
+  {
+   "start": 242.42,
+   "end": 245.46,
+   "text": "people who decide, and a record that stays clear."
+  },
+  {
+   "start": 245.46,
+   "end": 249.36,
+   "text": "Provenance, advisory signals, human decisions."
+  }
+ ],
+ "words": [
+  {
+   "start": 0.0,
+   "end": 0.32,
+   "word": " This",
+   "prob": 0.871
+  },
+  {
+   "start": 0.32,
+   "end": 0.62,
+   "word": " is",
+   "prob": 0.996
+  },
+  {
+   "start": 0.62,
+   "end": 1.46,
+   "word": " provenance,",
+   "prob": 0.725
+  },
+  {
+   "start": 1.78,
+   "end": 1.92,
+   "word": " a",
+   "prob": 0.99
+  },
+  {
+   "start": 1.92,
+   "end": 2.18,
+   "word": " learning",
+   "prob": 0.995
+  },
+  {
+   "start": 2.18,
+   "end": 2.56,
+   "word": " and",
+   "prob": 0.987
+  },
+  {
+   "start": 2.56,
+   "end": 3.12,
+   "word": " academic",
+   "prob": 0.974
+  },
+  {
+   "start": 3.12,
+   "end": 3.68,
+   "word": " integrity",
+   "prob": 0.99
+  },
+  {
+   "start": 3.68,
+   "end": 4.2,
+   "word": " workspace.",
+   "prob": 0.922
+  },
+  {
+   "start": 5.04,
+   "end": 5.18,
+   "word": " One",
+   "prob": 0.99
+  },
+  {
+   "start": 5.18,
+   "end": 5.58,
+   "word": " assignment",
+   "prob": 0.995
+  },
+  {
+   "start": 5.58,
+   "end": 6.02,
+   "word": " passes",
+   "prob": 0.998
+  },
+  {
+   "start": 6.02,
+   "end": 6.38,
+   "word": " through",
+   "prob": 0.996
+  },
+  {
+   "start": 6.38,
+   "end": 6.72,
+   "word": " three",
+   "prob": 0.954
+  },
+  {
+   "start": 6.72,
+   "end": 7.2,
+   "word": " roles,",
+   "prob": 0.959
+  },
+  {
+   "start": 7.58,
+   "end": 7.68,
+   "word": " and",
+   "prob": 0.997
+  },
+  {
+   "start": 7.68,
+   "end": 8.04,
+   "word": " every",
+   "prob": 0.998
+  },
+  {
+   "start": 8.04,
+   "end": 8.36,
+   "word": " role",
+   "prob": 0.969
+  },
+  {
+   "start": 8.36,
+   "end": 8.62,
+   "word": " sees",
+   "prob": 0.992
+  },
+  {
+   "start": 8.62,
+   "end": 8.82,
+   "word": " a",
+   "prob": 0.999
+  },
+  {
+   "start": 8.82,
+   "end": 9.22,
+   "word": " different,",
+   "prob": 0.999
+  },
+  {
+   "start": 9.28,
+   "end": 9.68,
+   "word": " focused",
+   "prob": 0.981
+  },
+  {
+   "start": 9.68,
+   "end": 10.12,
+   "word": " view.",
+   "prob": 0.995
+  },
+  {
+   "start": 10.74,
+   "end": 10.84,
+   "word": " Here",
+   "prob": 0.995
+  },
+  {
+   "start": 10.84,
+   "end": 10.98,
+   "word": " is",
+   "prob": 0.989
+  },
+  {
+   "start": 10.98,
+   "end": 11.12,
+   "word": " the",
+   "prob": 0.998
+  },
+  {
+   "start": 11.12,
+   "end": 11.32,
+   "word": " whole",
+   "prob": 0.999
+  },
+  {
+   "start": 11.32,
+   "end": 11.7,
+   "word": " system",
+   "prob": 0.999
+  },
+  {
+   "start": 11.7,
+   "end": 11.88,
+   "word": " at",
+   "prob": 0.985
+  },
+  {
+   "start": 11.88,
+   "end": 12.0,
+   "word": " a",
+   "prob": 0.996
+  },
+  {
+   "start": 12.0,
+   "end": 12.32,
+   "word": " glance.",
+   "prob": 0.999
+  },
+  {
+   "start": 13.36,
+   "end": 13.76,
+   "word": " Administrators",
+   "prob": 0.937
+  },
+  {
+   "start": 13.76,
+   "end": 14.0,
+   "word": " set",
+   "prob": 0.998
+  },
+  {
+   "start": 14.0,
+   "end": 14.18,
+   "word": " the",
+   "prob": 0.999
+  },
+  {
+   "start": 14.18,
+   "end": 14.52,
+   "word": " term,",
+   "prob": 0.996
+  },
+  {
+   "start": 14.8,
+   "end": 14.94,
+   "word": " the",
+   "prob": 0.869
+  },
+  {
+   "start": 14.94,
+   "end": 15.28,
+   "word": " roster",
+   "prob": 0.969
+  },
+  {
+   "start": 15.28,
+   "end": 15.64,
+   "word": " and",
+   "prob": 0.62
+  },
+  {
+   "start": 15.64,
+   "end": 16.04,
+   "word": " privacy",
+   "prob": 0.997
+  },
+  {
+   "start": 16.04,
+   "end": 16.52,
+   "word": " rules.",
+   "prob": 0.997
+  },
+  {
+   "start": 17.28,
+   "end": 17.78,
+   "word": " Instructors",
+   "prob": 0.984
+  },
+  {
+   "start": 17.78,
+   "end": 18.12,
+   "word": " create",
+   "prob": 0.998
+  },
+  {
+   "start": 18.12,
+   "end": 18.66,
+   "word": " assignments",
+   "prob": 0.998
+  },
+  {
+   "start": 18.66,
+   "end": 18.98,
+   "word": " and",
+   "prob": 0.989
+  },
+  {
+   "start": 18.98,
+   "end": 19.32,
+   "word": " record",
+   "prob": 0.999
+  },
+  {
+   "start": 19.32,
+   "end": 19.68,
+   "word": " coding",
+   "prob": 0.995
+  },
+  {
+   "start": 19.68,
+   "end": 20.18,
+   "word": " sessions.",
+   "prob": 0.999
+  },
+  {
+   "start": 21.0,
+   "end": 21.22,
+   "word": " Students",
+   "prob": 0.993
+  },
+  {
+   "start": 21.22,
+   "end": 21.6,
+   "word": " write,",
+   "prob": 0.99
+  },
+  {
+   "start": 21.96,
+   "end": 22.34,
+   "word": " code",
+   "prob": 0.997
+  },
+  {
+   "start": 22.34,
+   "end": 22.74,
+   "word": " and",
+   "prob": 0.559
+  },
+  {
+   "start": 22.74,
+   "end": 23.16,
+   "word": " replay",
+   "prob": 0.992
+  },
+  {
+   "start": 23.16,
+   "end": 23.7,
+   "word": " lessons.",
+   "prob": 0.999
+  },
+  {
+   "start": 24.52,
+   "end": 24.82,
+   "word": " Submissions",
+   "prob": 0.968
+  },
+  {
+   "start": 24.82,
+   "end": 25.14,
+   "word": " and",
+   "prob": 0.999
+  },
+  {
+   "start": 25.14,
+   "end": 25.72,
+   "word": " explanations",
+   "prob": 0.996
+  },
+  {
+   "start": 25.72,
+   "end": 26.3,
+   "word": " return",
+   "prob": 0.983
+  },
+  {
+   "start": 26.3,
+   "end": 26.56,
+   "word": " to",
+   "prob": 1.0
+  },
+  {
+   "start": 26.56,
+   "end": 26.68,
+   "word": " the",
+   "prob": 1.0
+  },
+  {
+   "start": 26.68,
+   "end": 27.1,
+   "word": " instructor.",
+   "prob": 0.994
+  },
+  {
+   "start": 27.74,
+   "end": 28.36,
+   "word": " Decisions",
+   "prob": 0.57
+  },
+  {
+   "start": 28.36,
+   "end": 28.56,
+   "word": " and",
+   "prob": 0.977
+  },
+  {
+   "start": 28.56,
+   "end": 28.98,
+   "word": " events",
+   "prob": 0.884
+  },
+  {
+   "start": 28.98,
+   "end": 29.34,
+   "word": " flow",
+   "prob": 0.989
+  },
+  {
+   "start": 29.34,
+   "end": 29.62,
+   "word": " to",
+   "prob": 0.994
+  },
+  {
+   "start": 29.62,
+   "end": 29.74,
+   "word": " the",
+   "prob": 0.993
+  },
+  {
+   "start": 29.74,
+   "end": 30.0,
+   "word": " audit",
+   "prob": 0.907
+  },
+  {
+   "start": 30.0,
+   "end": 30.42,
+   "word": " trail.",
+   "prob": 0.996
+  },
+  {
+   "start": 31.16,
+   "end": 31.36,
+   "word": " Every",
+   "prob": 0.989
+  },
+  {
+   "start": 31.36,
+   "end": 31.74,
+   "word": " arrow",
+   "prob": 0.935
+  },
+  {
+   "start": 31.74,
+   "end": 32.0,
+   "word": " is",
+   "prob": 0.997
+  },
+  {
+   "start": 32.0,
+   "end": 32.16,
+   "word": " a",
+   "prob": 0.998
+  },
+  {
+   "start": 32.16,
+   "end": 32.44,
+   "word": " real",
+   "prob": 0.99
+  },
+  {
+   "start": 32.44,
+   "end": 32.88,
+   "word": " feature",
+   "prob": 0.997
+  },
+  {
+   "start": 32.88,
+   "end": 33.12,
+   "word": " you",
+   "prob": 0.99
+  },
+  {
+   "start": 33.12,
+   "end": 33.24,
+   "word": " will",
+   "prob": 0.991
+  },
+  {
+   "start": 33.24,
+   "end": 33.46,
+   "word": " see",
+   "prob": 0.999
+  },
+  {
+   "start": 33.46,
+   "end": 33.62,
+   "word": " in",
+   "prob": 0.978
+  },
+  {
+   "start": 33.62,
+   "end": 33.76,
+   "word": " this",
+   "prob": 0.996
+  },
+  {
+   "start": 33.76,
+   "end": 34.18,
+   "word": " tour.",
+   "prob": 0.994
+  },
+  {
+   "start": 35.44,
+   "end": 35.44,
+   "word": " Chapter",
+   "prob": 0.635
+  },
+  {
+   "start": 35.44,
+   "end": 35.84,
+   "word": " 1.",
+   "prob": 0.562
+  },
+  {
+   "start": 36.36,
+   "end": 36.44,
+   "word": " The",
+   "prob": 0.976
+  },
+  {
+   "start": 36.44,
+   "end": 36.98,
+   "word": " administrator",
+   "prob": 0.815
+  },
+  {
+   "start": 36.98,
+   "end": 37.34,
+   "word": " sets",
+   "prob": 0.993
+  },
+  {
+   "start": 37.34,
+   "end": 37.62,
+   "word": " the",
+   "prob": 0.998
+  },
+  {
+   "start": 37.62,
+   "end": 38.02,
+   "word": " stage.",
+   "prob": 0.996
+  },
+  {
+   "start": 39.16,
+   "end": 39.18,
+   "word": " Maya",
+   "prob": 0.91
+  },
+  {
+   "start": 39.18,
+   "end": 39.64,
+   "word": " opens",
+   "prob": 0.998
+  },
+  {
+   "start": 39.64,
+   "end": 39.82,
+   "word": " the",
+   "prob": 0.998
+  },
+  {
+   "start": 39.82,
+   "end": 40.26,
+   "word": " overview.",
+   "prob": 0.956
+  },
+  {
+   "start": 40.84,
+   "end": 40.98,
+   "word": " She",
+   "prob": 0.996
+  },
+  {
+   "start": 40.98,
+   "end": 41.26,
+   "word": " sees",
+   "prob": 0.998
+  },
+  {
+   "start": 41.26,
+   "end": 41.68,
+   "word": " active",
+   "prob": 0.956
+  },
+  {
+   "start": 41.68,
+   "end": 42.12,
+   "word": " users,",
+   "prob": 0.985
+  },
+  {
+   "start": 42.54,
+   "end": 42.72,
+   "word": " course",
+   "prob": 0.991
+  },
+  {
+   "start": 42.72,
+   "end": 43.22,
+   "word": " sections,",
+   "prob": 0.995
+  },
+  {
+   "start": 43.64,
+   "end": 43.88,
+   "word": " open",
+   "prob": 0.985
+  },
+  {
+   "start": 43.88,
+   "end": 44.18,
+   "word": " review",
+   "prob": 0.991
+  },
+  {
+   "start": 44.18,
+   "end": 44.6,
+   "word": " cases",
+   "prob": 0.999
+  },
+  {
+   "start": 44.6,
+   "end": 44.98,
+   "word": " and",
+   "prob": 0.429
+  },
+  {
+   "start": 44.98,
+   "end": 45.44,
+   "word": " submissions.",
+   "prob": 0.995
+  },
+  {
+   "start": 46.22,
+   "end": 46.38,
+   "word": " The",
+   "prob": 0.996
+  },
+  {
+   "start": 46.38,
+   "end": 46.7,
+   "word": " charts",
+   "prob": 0.993
+  },
+  {
+   "start": 46.7,
+   "end": 47.04,
+   "word": " show",
+   "prob": 0.996
+  },
+  {
+   "start": 47.04,
+   "end": 47.58,
+   "word": " advisory",
+   "prob": 0.974
+  },
+  {
+   "start": 47.58,
+   "end": 48.02,
+   "word": " signal",
+   "prob": 0.993
+  },
+  {
+   "start": 48.02,
+   "end": 48.38,
+   "word": " bands",
+   "prob": 0.586
+  },
+  {
+   "start": 48.38,
+   "end": 48.64,
+   "word": " and",
+   "prob": 0.987
+  },
+  {
+   "start": 48.64,
+   "end": 48.96,
+   "word": " review",
+   "prob": 0.998
+  },
+  {
+   "start": 48.96,
+   "end": 49.3,
+   "word": " states",
+   "prob": 0.972
+  },
+  {
+   "start": 49.3,
+   "end": 49.5,
+   "word": " for",
+   "prob": 0.998
+  },
+  {
+   "start": 49.5,
+   "end": 49.64,
+   "word": " the",
+   "prob": 0.999
+  },
+  {
+   "start": 49.64,
+   "end": 50.0,
+   "word": " selected",
+   "prob": 0.999
+  },
+  {
+   "start": 50.0,
+   "end": 50.46,
+   "word": " term,",
+   "prob": 0.998
+  },
+  {
+   "start": 50.76,
+   "end": 50.96,
+   "word": " and",
+   "prob": 0.995
+  },
+  {
+   "start": 50.96,
+   "end": 51.08,
+   "word": " the",
+   "prob": 0.998
+  },
+  {
+   "start": 51.08,
+   "end": 51.42,
+   "word": " review",
+   "prob": 0.963
+  },
+  {
+   "start": 51.42,
+   "end": 51.72,
+   "word": " queue",
+   "prob": 0.951
+  },
+  {
+   "start": 51.72,
+   "end": 52.0,
+   "word": " sits",
+   "prob": 0.997
+  },
+  {
+   "start": 52.0,
+   "end": 52.3,
+   "word": " right",
+   "prob": 0.999
+  },
+  {
+   "start": 52.3,
+   "end": 52.68,
+   "word": " below.",
+   "prob": 0.999
+  },
+  {
+   "start": 53.22,
+   "end": 53.54,
+   "word": " In",
+   "prob": 0.69
+  },
+  {
+   "start": 53.54,
+   "end": 53.94,
+   "word": " users",
+   "prob": 0.277
+  },
+  {
+   "start": 53.94,
+   "end": 54.22,
+   "word": " and",
+   "prob": 0.94
+  },
+  {
+   "start": 54.22,
+   "end": 54.56,
+   "word": " roles,",
+   "prob": 0.983
+  },
+  {
+   "start": 55.0,
+   "end": 55.1,
+   "word": " she",
+   "prob": 0.989
+  },
+  {
+   "start": 55.1,
+   "end": 55.34,
+   "word": " adds",
+   "prob": 0.996
+  },
+  {
+   "start": 55.34,
+   "end": 55.48,
+   "word": " a",
+   "prob": 0.998
+  },
+  {
+   "start": 55.48,
+   "end": 55.62,
+   "word": " new",
+   "prob": 0.997
+  },
+  {
+   "start": 55.62,
+   "end": 56.06,
+   "word": " account,",
+   "prob": 0.996
+  },
+  {
+   "start": 56.38,
+   "end": 56.56,
+   "word": " checks",
+   "prob": 0.996
+  },
+  {
+   "start": 56.56,
+   "end": 56.84,
+   "word": " its",
+   "prob": 0.98
+  },
+  {
+   "start": 56.84,
+   "end": 57.28,
+   "word": " details",
+   "prob": 0.997
+  },
+  {
+   "start": 57.28,
+   "end": 57.66,
+   "word": " and",
+   "prob": 0.467
+  },
+  {
+   "start": 57.66,
+   "end": 58.1,
+   "word": " saves.",
+   "prob": 0.998
+  },
+  {
+   "start": 58.86,
+   "end": 58.9,
+   "word": " The",
+   "prob": 0.996
+  },
+  {
+   "start": 58.9,
+   "end": 59.2,
+   "word": " user",
+   "prob": 0.934
+  },
+  {
+   "start": 59.2,
+   "end": 59.48,
+   "word": " table",
+   "prob": 0.999
+  },
+  {
+   "start": 59.48,
+   "end": 59.96,
+   "word": " updates",
+   "prob": 0.997
+  },
+  {
+   "start": 59.96,
+   "end": 60.18,
+   "word": " at",
+   "prob": 0.963
+  },
+  {
+   "start": 60.18,
+   "end": 60.56,
+   "word": " once,",
+   "prob": 0.999
+  },
+  {
+   "start": 60.82,
+   "end": 60.94,
+   "word": " and",
+   "prob": 0.997
+  },
+  {
+   "start": 60.94,
+   "end": 61.32,
+   "word": " every",
+   "prob": 0.998
+  },
+  {
+   "start": 61.32,
+   "end": 61.66,
+   "word": " change",
+   "prob": 0.997
+  },
+  {
+   "start": 61.66,
+   "end": 61.9,
+   "word": " is",
+   "prob": 0.998
+  },
+  {
+   "start": 61.9,
+   "end": 62.08,
+   "word": " written",
+   "prob": 0.998
+  },
+  {
+   "start": 62.08,
+   "end": 62.32,
+   "word": " to",
+   "prob": 0.997
+  },
+  {
+   "start": 62.32,
+   "end": 62.48,
+   "word": " the",
+   "prob": 0.999
+  },
+  {
+   "start": 62.48,
+   "end": 62.72,
+   "word": " audit",
+   "prob": 0.736
+  },
+  {
+   "start": 62.72,
+   "end": 63.06,
+   "word": " log.",
+   "prob": 0.999
+  },
+  {
+   "start": 64.06,
+   "end": 64.06,
+   "word": " Privacy",
+   "prob": 0.987
+  },
+  {
+   "start": 64.06,
+   "end": 64.38,
+   "word": " and",
+   "prob": 0.936
+  },
+  {
+   "start": 64.38,
+   "end": 64.7,
+   "word": " settings",
+   "prob": 0.718
+  },
+  {
+   "start": 64.7,
+   "end": 65.08,
+   "word": " holds",
+   "prob": 0.931
+  },
+  {
+   "start": 65.08,
+   "end": 65.32,
+   "word": " the",
+   "prob": 0.996
+  },
+  {
+   "start": 65.32,
+   "end": 65.76,
+   "word": " academic",
+   "prob": 0.991
+  },
+  {
+   "start": 65.76,
+   "end": 66.3,
+   "word": " terms,",
+   "prob": 0.998
+  },
+  {
+   "start": 66.68,
+   "end": 66.78,
+   "word": " the",
+   "prob": 0.995
+  },
+  {
+   "start": 66.78,
+   "end": 67.08,
+   "word": " consent",
+   "prob": 0.987
+  },
+  {
+   "start": 67.08,
+   "end": 67.52,
+   "word": " switches",
+   "prob": 0.993
+  },
+  {
+   "start": 67.52,
+   "end": 68.04,
+   "word": " and",
+   "prob": 0.429
+  },
+  {
+   "start": 68.04,
+   "end": 68.18,
+   "word": " the",
+   "prob": 0.995
+  },
+  {
+   "start": 68.18,
+   "end": 68.52,
+   "word": " retention",
+   "prob": 0.991
+  },
+  {
+   "start": 68.52,
+   "end": 68.94,
+   "word": " rule.",
+   "prob": 0.996
+  },
+  {
+   "start": 69.54,
+   "end": 69.68,
+   "word": " In",
+   "prob": 0.997
+  },
+  {
+   "start": 69.68,
+   "end": 69.8,
+   "word": " the",
+   "prob": 0.999
+  },
+  {
+   "start": 69.8,
+   "end": 70.08,
+   "word": " audit",
+   "prob": 0.983
+  },
+  {
+   "start": 70.08,
+   "end": 70.44,
+   "word": " log,",
+   "prob": 0.998
+  },
+  {
+   "start": 70.74,
+   "end": 70.88,
+   "word": " she",
+   "prob": 0.997
+  },
+  {
+   "start": 70.88,
+   "end": 71.24,
+   "word": " filters",
+   "prob": 0.999
+  },
+  {
+   "start": 71.24,
+   "end": 71.52,
+   "word": " the",
+   "prob": 0.995
+  },
+  {
+   "start": 71.52,
+   "end": 71.86,
+   "word": " selected",
+   "prob": 1.0
+  },
+  {
+   "start": 71.86,
+   "end": 72.34,
+   "word": " term,",
+   "prob": 0.999
+  },
+  {
+   "start": 72.66,
+   "end": 73.0,
+   "word": " opens",
+   "prob": 0.996
+  },
+  {
+   "start": 73.0,
+   "end": 73.3,
+   "word": " one",
+   "prob": 0.975
+  },
+  {
+   "start": 73.3,
+   "end": 73.62,
+   "word": " event",
+   "prob": 0.995
+  },
+  {
+   "start": 73.62,
+   "end": 74.06,
+   "word": " and",
+   "prob": 0.702
+  },
+  {
+   "start": 74.06,
+   "end": 74.54,
+   "word": " exports",
+   "prob": 0.998
+  },
+  {
+   "start": 74.54,
+   "end": 74.82,
+   "word": " the",
+   "prob": 0.999
+  },
+  {
+   "start": 74.82,
+   "end": 75.08,
+   "word": " list",
+   "prob": 0.999
+  },
+  {
+   "start": 75.08,
+   "end": 75.4,
+   "word": " as",
+   "prob": 0.997
+  },
+  {
+   "start": 75.4,
+   "end": 76.02,
+   "word": " CSV.",
+   "prob": 0.677
+  },
+  {
+   "start": 77.04,
+   "end": 77.2,
+   "word": " With",
+   "prob": 0.997
+  },
+  {
+   "start": 77.2,
+   "end": 77.36,
+   "word": " the",
+   "prob": 0.999
+  },
+  {
+   "start": 77.36,
+   "end": 77.58,
+   "word": " term",
+   "prob": 0.997
+  },
+  {
+   "start": 77.58,
+   "end": 77.86,
+   "word": " ready,",
+   "prob": 0.994
+  },
+  {
+   "start": 78.22,
+   "end": 78.4,
+   "word": " the",
+   "prob": 0.998
+  },
+  {
+   "start": 78.4,
+   "end": 78.62,
+   "word": " work",
+   "prob": 0.998
+  },
+  {
+   "start": 78.62,
+   "end": 78.96,
+   "word": " moves",
+   "prob": 0.993
+  },
+  {
+   "start": 78.96,
+   "end": 79.26,
+   "word": " to",
+   "prob": 0.999
+  },
+  {
+   "start": 79.26,
+   "end": 79.38,
+   "word": " the",
+   "prob": 0.999
+  },
+  {
+   "start": 79.38,
+   "end": 79.78,
+   "word": " instructor.",
+   "prob": 0.937
+  },
+  {
+   "start": 80.5,
+   "end": 81.18,
+   "word": " Chapter",
+   "prob": 0.586
+  },
+  {
+   "start": 81.18,
+   "end": 81.66,
+   "word": " 2.",
+   "prob": 0.76
+  },
+  {
+   "start": 81.98,
+   "end": 82.2,
+   "word": " The",
+   "prob": 0.95
+  },
+  {
+   "start": 82.2,
+   "end": 82.58,
+   "word": " instructor",
+   "prob": 0.178
+  },
+  {
+   "start": 82.58,
+   "end": 83.04,
+   "word": " builds",
+   "prob": 0.958
+  },
+  {
+   "start": 83.04,
+   "end": 83.26,
+   "word": " the",
+   "prob": 0.996
+  },
+  {
+   "start": 83.26,
+   "end": 83.54,
+   "word": " work.",
+   "prob": 0.985
+  },
+  {
+   "start": 84.44,
+   "end": 84.56,
+   "word": " Dr.",
+   "prob": 0.869
+  },
+  {
+   "start": 84.76,
+   "end": 85.02,
+   "word": " Navarro",
+   "prob": 0.956
+  },
+  {
+   "start": 85.02,
+   "end": 85.52,
+   "word": " opens",
+   "prob": 0.94
+  },
+  {
+   "start": 85.52,
+   "end": 86.32,
+   "word": " LIT",
+   "prob": 0.784
+  },
+  {
+   "start": 86.32,
+   "end": 86.86,
+   "word": " 201.",
+   "prob": 0.675
+  },
+  {
+   "start": 87.88,
+   "end": 88.1,
+   "word": " Posts,",
+   "prob": 0.963
+  },
+  {
+   "start": 88.64,
+   "end": 88.8,
+   "word": " assignments",
+   "prob": 0.904
+  },
+  {
+   "start": 88.8,
+   "end": 89.24,
+   "word": " and",
+   "prob": 0.421
+  },
+  {
+   "start": 89.24,
+   "end": 89.66,
+   "word": " members",
+   "prob": 0.93
+  },
+  {
+   "start": 89.66,
+   "end": 90.04,
+   "word": " sit",
+   "prob": 0.992
+  },
+  {
+   "start": 90.04,
+   "end": 90.24,
+   "word": " on",
+   "prob": 0.998
+  },
+  {
+   "start": 90.24,
+   "end": 90.52,
+   "word": " one",
+   "prob": 0.977
+  },
+  {
+   "start": 90.52,
+   "end": 90.8,
+   "word": " course",
+   "prob": 0.985
+  },
+  {
+   "start": 90.8,
+   "end": 91.18,
+   "word": " page,",
+   "prob": 0.994
+  },
+  {
+   "start": 91.54,
+   "end": 91.66,
+   "word": " and",
+   "prob": 0.985
+  },
+  {
+   "start": 91.66,
+   "end": 92.16,
+   "word": " assignments",
+   "prob": 0.968
+  },
+  {
+   "start": 92.16,
+   "end": 92.5,
+   "word": " group",
+   "prob": 0.995
+  },
+  {
+   "start": 92.5,
+   "end": 92.9,
+   "word": " into",
+   "prob": 0.986
+  },
+  {
+   "start": 92.9,
+   "end": 93.36,
+   "word": " upcoming",
+   "prob": 0.694
+  },
+  {
+   "start": 93.36,
+   "end": 93.8,
+   "word": " and",
+   "prob": 0.992
+  },
+  {
+   "start": 93.8,
+   "end": 94.12,
+   "word": " past",
+   "prob": 0.979
+  },
+  {
+   "start": 94.12,
+   "end": 94.44,
+   "word": " due.",
+   "prob": 0.991
+  },
+  {
+   "start": 95.18,
+   "end": 95.44,
+   "word": " Now",
+   "prob": 0.993
+  },
+  {
+   "start": 95.44,
+   "end": 95.7,
+   "word": " he",
+   "prob": 0.746
+  },
+  {
+   "start": 95.7,
+   "end": 96.04,
+   "word": " creates",
+   "prob": 0.998
+  },
+  {
+   "start": 96.04,
+   "end": 96.22,
+   "word": " an",
+   "prob": 0.997
+  },
+  {
+   "start": 96.22,
+   "end": 96.6,
+   "word": " assignment.",
+   "prob": 0.994
+  },
+  {
+   "start": 97.26,
+   "end": 97.38,
+   "word": " He",
+   "prob": 0.994
+  },
+  {
+   "start": 97.38,
+   "end": 97.66,
+   "word": " enters",
+   "prob": 0.998
+  },
+  {
+   "start": 97.66,
+   "end": 97.88,
+   "word": " the",
+   "prob": 0.998
+  },
+  {
+   "start": 97.88,
+   "end": 98.12,
+   "word": " title",
+   "prob": 0.94
+  },
+  {
+   "start": 98.12,
+   "end": 98.42,
+   "word": " and",
+   "prob": 0.993
+  },
+  {
+   "start": 98.42,
+   "end": 98.98,
+   "word": " instructions,",
+   "prob": 0.989
+  },
+  {
+   "start": 99.56,
+   "end": 99.68,
+   "word": " picks",
+   "prob": 0.983
+  },
+  {
+   "start": 99.68,
+   "end": 100.28,
+   "word": " essay",
+   "prob": 0.811
+  },
+  {
+   "start": 100.28,
+   "end": 100.72,
+   "word": " and",
+   "prob": 0.942
+  },
+  {
+   "start": 100.72,
+   "end": 100.86,
+   "word": " the",
+   "prob": 0.994
+  },
+  {
+   "start": 100.86,
+   "end": 101.04,
+   "word": " due",
+   "prob": 0.998
+  },
+  {
+   "start": 101.04,
+   "end": 101.32,
+   "word": " date.",
+   "prob": 0.994
+  },
+  {
+   "start": 101.82,
+   "end": 101.98,
+   "word": " In",
+   "prob": 0.996
+  },
+  {
+   "start": 101.98,
+   "end": 102.12,
+   "word": " the",
+   "prob": 0.998
+  },
+  {
+   "start": 102.12,
+   "end": 102.36,
+   "word": " courses",
+   "prob": 0.956
+  },
+  {
+   "start": 102.36,
+   "end": 102.8,
+   "word": " list,",
+   "prob": 0.995
+  },
+  {
+   "start": 103.06,
+   "end": 103.22,
+   "word": " he",
+   "prob": 0.996
+  },
+  {
+   "start": 103.22,
+   "end": 103.5,
+   "word": " ticks",
+   "prob": 0.938
+  },
+  {
+   "start": 103.5,
+   "end": 104.22,
+   "word": " LIT",
+   "prob": 0.981
+  },
+  {
+   "start": 104.22,
+   "end": 104.72,
+   "word": " 201",
+   "prob": 0.997
+  },
+  {
+   "start": 104.72,
+   "end": 105.44,
+   "word": " and",
+   "prob": 0.965
+  },
+  {
+   "start": 105.44,
+   "end": 106.14,
+   "word": " LIT",
+   "prob": 0.996
+  },
+  {
+   "start": 106.14,
+   "end": 106.46,
+   "word": " 305.",
+   "prob": 0.993
+  },
+  {
+   "start": 107.42,
+   "end": 107.78,
+   "word": " In",
+   "prob": 0.648
+  },
+  {
+   "start": 107.78,
+   "end": 108.22,
+   "word": " sections,",
+   "prob": 0.784
+  },
+  {
+   "start": 108.68,
+   "end": 108.76,
+   "word": " he",
+   "prob": 0.995
+  },
+  {
+   "start": 108.76,
+   "end": 109.02,
+   "word": " ticks",
+   "prob": 0.86
+  },
+  {
+   "start": 109.02,
+   "end": 109.46,
+   "word": " Section",
+   "prob": 0.733
+  },
+  {
+   "start": 109.46,
+   "end": 109.98,
+   "word": " A",
+   "prob": 0.96
+  },
+  {
+   "start": 109.98,
+   "end": 110.4,
+   "word": " and",
+   "prob": 0.983
+  },
+  {
+   "start": 110.4,
+   "end": 110.76,
+   "word": " Section",
+   "prob": 0.991
+  },
+  {
+   "start": 110.76,
+   "end": 111.12,
+   "word": " B.",
+   "prob": 0.999
+  },
+  {
+   "start": 111.7,
+   "end": 111.92,
+   "word": " One",
+   "prob": 0.896
+  },
+  {
+   "start": 111.92,
+   "end": 112.26,
+   "word": " assignment,",
+   "prob": 0.902
+  },
+  {
+   "start": 112.72,
+   "end": 112.96,
+   "word": " two",
+   "prob": 0.984
+  },
+  {
+   "start": 112.96,
+   "end": 113.42,
+   "word": " courses,",
+   "prob": 0.997
+  },
+  {
+   "start": 113.76,
+   "end": 113.96,
+   "word": " two",
+   "prob": 0.997
+  },
+  {
+   "start": 113.96,
+   "end": 114.46,
+   "word": " sections,",
+   "prob": 0.998
+  },
+  {
+   "start": 114.8,
+   "end": 115.12,
+   "word": " one",
+   "prob": 0.991
+  },
+  {
+   "start": 115.12,
+   "end": 115.66,
+   "word": " combined",
+   "prob": 0.997
+  },
+  {
+   "start": 115.66,
+   "end": 116.12,
+   "word": " roster.",
+   "prob": 0.998
+  },
+  {
+   "start": 117.12,
+   "end": 117.26,
+   "word": " In",
+   "prob": 0.991
+  },
+  {
+   "start": 117.26,
+   "end": 117.66,
+   "word": " integrity",
+   "prob": 0.22
+  },
+  {
+   "start": 117.66,
+   "end": 118.26,
+   "word": " review,",
+   "prob": 0.998
+  },
+  {
+   "start": 118.72,
+   "end": 118.82,
+   "word": " case",
+   "prob": 0.114
+  },
+  {
+   "start": 118.82,
+   "end": 119.44,
+   "word": " IN",
+   "prob": 0.84
+  },
+  {
+   "start": 119.44,
+   "end": 120.8,
+   "word": "-2041",
+   "prob": 0.949
+  },
+  {
+   "start": 120.8,
+   "end": 121.44,
+   "word": " shows",
+   "prob": 0.983
+  },
+  {
+   "start": 121.44,
+   "end": 121.68,
+   "word": " an",
+   "prob": 0.998
+  },
+  {
+   "start": 121.68,
+   "end": 122.12,
+   "word": " advisory",
+   "prob": 0.963
+  },
+  {
+   "start": 122.12,
+   "end": 122.54,
+   "word": " score",
+   "prob": 0.999
+  },
+  {
+   "start": 122.54,
+   "end": 122.72,
+   "word": " of",
+   "prob": 0.999
+  },
+  {
+   "start": 122.72,
+   "end": 123.28,
+   "word": " 42",
+   "prob": 0.987
+  },
+  {
+   "start": 123.28,
+   "end": 123.9,
+   "word": " in",
+   "prob": 0.869
+  },
+  {
+   "start": 123.9,
+   "end": 124.02,
+   "word": " the",
+   "prob": 0.995
+  },
+  {
+   "start": 124.02,
+   "end": 124.36,
+   "word": " review",
+   "prob": 0.946
+  },
+  {
+   "start": 124.36,
+   "end": 124.78,
+   "word": " suggested",
+   "prob": 0.835
+  },
+  {
+   "start": 124.78,
+   "end": 125.28,
+   "word": " band.",
+   "prob": 0.862
+  },
+  {
+   "start": 125.86,
+   "end": 126.06,
+   "word": " He",
+   "prob": 0.998
+  },
+  {
+   "start": 126.06,
+   "end": 126.34,
+   "word": " reads",
+   "prob": 0.997
+  },
+  {
+   "start": 126.34,
+   "end": 126.56,
+   "word": " the",
+   "prob": 0.996
+  },
+  {
+   "start": 126.56,
+   "end": 126.86,
+   "word": " plain",
+   "prob": 0.556
+  },
+  {
+   "start": 126.86,
+   "end": 127.28,
+   "word": " reasons,",
+   "prob": 0.996
+  },
+  {
+   "start": 127.68,
+   "end": 127.78,
+   "word": " the",
+   "prob": 0.999
+  },
+  {
+   "start": 127.78,
+   "end": 128.12,
+   "word": " drafting",
+   "prob": 0.999
+  },
+  {
+   "start": 128.12,
+   "end": 128.54,
+   "word": " events",
+   "prob": 0.996
+  },
+  {
+   "start": 128.54,
+   "end": 128.96,
+   "word": " and",
+   "prob": 0.222
+  },
+  {
+   "start": 128.96,
+   "end": 129.12,
+   "word": " the",
+   "prob": 0.998
+  },
+  {
+   "start": 129.12,
+   "end": 129.54,
+   "word": " student's",
+   "prob": 0.827
+  },
+  {
+   "start": 129.54,
+   "end": 129.98,
+   "word": " context.",
+   "prob": 0.996
+  },
+  {
+   "start": 130.58,
+   "end": 130.84,
+   "word": " This",
+   "prob": 0.996
+  },
+  {
+   "start": 130.84,
+   "end": 131.12,
+   "word": " is",
+   "prob": 0.999
+  },
+  {
+   "start": 131.12,
+   "end": 131.72,
+   "word": " advisory",
+   "prob": 0.992
+  },
+  {
+   "start": 131.72,
+   "end": 132.26,
+   "word": " evidence,",
+   "prob": 0.998
+  },
+  {
+   "start": 132.54,
+   "end": 132.84,
+   "word": " never",
+   "prob": 0.998
+  },
+  {
+   "start": 132.84,
+   "end": 133.02,
+   "word": " a",
+   "prob": 0.999
+  },
+  {
+   "start": 133.02,
+   "end": 133.3,
+   "word": " verdict.",
+   "prob": 0.999
+  },
+  {
+   "start": 133.86,
+   "end": 134.06,
+   "word": " He",
+   "prob": 0.998
+  },
+  {
+   "start": 134.06,
+   "end": 134.4,
+   "word": " records",
+   "prob": 0.998
+  },
+  {
+   "start": 134.4,
+   "end": 134.64,
+   "word": " a",
+   "prob": 0.999
+  },
+  {
+   "start": 134.64,
+   "end": 134.88,
+   "word": " clear",
+   "prob": 0.999
+  },
+  {
+   "start": 134.88,
+   "end": 135.3,
+   "word": " decision",
+   "prob": 0.999
+  },
+  {
+   "start": 135.3,
+   "end": 135.56,
+   "word": " with",
+   "prob": 0.998
+  },
+  {
+   "start": 135.56,
+   "end": 135.7,
+   "word": " a",
+   "prob": 0.999
+  },
+  {
+   "start": 135.7,
+   "end": 135.92,
+   "word": " short",
+   "prob": 0.999
+  },
+  {
+   "start": 135.92,
+   "end": 136.24,
+   "word": " note.",
+   "prob": 0.999
+  },
+  {
+   "start": 136.46,
+   "end": 136.86,
+   "word": " The",
+   "prob": 0.343
+  },
+  {
+   "start": 136.86,
+   "end": 137.1,
+   "word": " state",
+   "prob": 0.821
+  },
+  {
+   "start": 137.1,
+   "end": 137.6,
+   "word": " changes,",
+   "prob": 0.998
+  },
+  {
+   "start": 138.0,
+   "end": 138.1,
+   "word": " the",
+   "prob": 0.992
+  },
+  {
+   "start": 138.1,
+   "end": 138.4,
+   "word": " student",
+   "prob": 0.997
+  },
+  {
+   "start": 138.4,
+   "end": 138.62,
+   "word": " will",
+   "prob": 0.996
+  },
+  {
+   "start": 138.62,
+   "end": 138.82,
+   "word": " see",
+   "prob": 0.998
+  },
+  {
+   "start": 138.82,
+   "end": 138.96,
+   "word": " the",
+   "prob": 0.998
+  },
+  {
+   "start": 138.96,
+   "end": 139.22,
+   "word": " note,",
+   "prob": 0.991
+  },
+  {
+   "start": 139.54,
+   "end": 139.64,
+   "word": " and",
+   "prob": 0.991
+  },
+  {
+   "start": 139.64,
+   "end": 139.8,
+   "word": " an",
+   "prob": 0.993
+  },
+  {
+   "start": 139.8,
+   "end": 140.1,
+   "word": " audit",
+   "prob": 0.985
+  },
+  {
+   "start": 140.1,
+   "end": 140.4,
+   "word": " event",
+   "prob": 0.997
+  },
+  {
+   "start": 140.4,
+   "end": 140.64,
+   "word": " is",
+   "prob": 0.998
+  },
+  {
+   "start": 140.64,
+   "end": 141.06,
+   "word": " saved.",
+   "prob": 0.999
+  },
+  {
+   "start": 141.98,
+   "end": 142.08,
+   "word": " In",
+   "prob": 0.959
+  },
+  {
+   "start": 142.08,
+   "end": 142.4,
+   "word": " coding",
+   "prob": 0.772
+  },
+  {
+   "start": 142.4,
+   "end": 142.96,
+   "word": " sessions,",
+   "prob": 0.996
+  },
+  {
+   "start": 143.4,
+   "end": 143.56,
+   "word": " Dr.",
+   "prob": 0.961
+  },
+  {
+   "start": 143.7,
+   "end": 143.98,
+   "word": " Navarro",
+   "prob": 0.965
+  },
+  {
+   "start": 143.98,
+   "end": 144.3,
+   "word": " starts",
+   "prob": 0.997
+  },
+  {
+   "start": 144.3,
+   "end": 144.5,
+   "word": " a",
+   "prob": 0.989
+  },
+  {
+   "start": 144.5,
+   "end": 144.86,
+   "word": " recording",
+   "prob": 0.999
+  },
+  {
+   "start": 144.86,
+   "end": 145.1,
+   "word": " with",
+   "prob": 0.996
+  },
+  {
+   "start": 145.1,
+   "end": 145.24,
+   "word": " a",
+   "prob": 0.989
+  },
+  {
+   "start": 145.24,
+   "end": 145.56,
+   "word": " title,",
+   "prob": 0.994
+  },
+  {
+   "start": 146.04,
+   "end": 146.2,
+   "word": " course",
+   "prob": 0.995
+  },
+  {
+   "start": 146.2,
+   "end": 146.6,
+   "word": " and",
+   "prob": 0.209
+  },
+  {
+   "start": 146.6,
+   "end": 147.0,
+   "word": " language.",
+   "prob": 0.999
+  },
+  {
+   "start": 147.62,
+   "end": 147.74,
+   "word": " He",
+   "prob": 0.996
+  },
+  {
+   "start": 147.74,
+   "end": 148.08,
+   "word": " captures",
+   "prob": 1.0
+  },
+  {
+   "start": 148.08,
+   "end": 148.28,
+   "word": " a",
+   "prob": 0.998
+  },
+  {
+   "start": 148.28,
+   "end": 148.7,
+   "word": " checkpoint,",
+   "prob": 0.965
+  },
+  {
+   "start": 149.04,
+   "end": 149.34,
+   "word": " adds",
+   "prob": 0.996
+  },
+  {
+   "start": 149.34,
+   "end": 149.64,
+   "word": " another,",
+   "prob": 0.997
+  },
+  {
+   "start": 150.1,
+   "end": 150.24,
+   "word": " then",
+   "prob": 0.991
+  },
+  {
+   "start": 150.24,
+   "end": 150.6,
+   "word": " saves",
+   "prob": 0.999
+  },
+  {
+   "start": 150.6,
+   "end": 150.84,
+   "word": " the",
+   "prob": 0.999
+  },
+  {
+   "start": 150.84,
+   "end": 151.14,
+   "word": " session",
+   "prob": 0.999
+  },
+  {
+   "start": 151.14,
+   "end": 151.36,
+   "word": " for",
+   "prob": 0.998
+  },
+  {
+   "start": 151.36,
+   "end": 151.5,
+   "word": " his",
+   "prob": 0.999
+  },
+  {
+   "start": 151.5,
+   "end": 151.92,
+   "word": " students.",
+   "prob": 0.997
+  },
+  {
+   "start": 152.82,
+   "end": 153.0,
+   "word": " Reports",
+   "prob": 0.989
+  },
+  {
+   "start": 153.0,
+   "end": 153.32,
+   "word": " show",
+   "prob": 0.995
+  },
+  {
+   "start": 153.32,
+   "end": 153.5,
+   "word": " the",
+   "prob": 0.999
+  },
+  {
+   "start": 153.5,
+   "end": 153.74,
+   "word": " term",
+   "prob": 0.997
+  },
+  {
+   "start": 153.74,
+   "end": 153.88,
+   "word": " at",
+   "prob": 0.997
+  },
+  {
+   "start": 153.88,
+   "end": 154.0,
+   "word": " a",
+   "prob": 0.995
+  },
+  {
+   "start": 154.0,
+   "end": 154.36,
+   "word": " glance,",
+   "prob": 0.999
+  },
+  {
+   "start": 154.66,
+   "end": 154.86,
+   "word": " with",
+   "prob": 0.999
+  },
+  {
+   "start": 154.86,
+   "end": 155.04,
+   "word": " a",
+   "prob": 0.998
+  },
+  {
+   "start": 155.04,
+   "end": 155.32,
+   "word": " summary",
+   "prob": 0.999
+  },
+  {
+   "start": 155.32,
+   "end": 155.62,
+   "word": " for",
+   "prob": 0.996
+  },
+  {
+   "start": 155.62,
+   "end": 155.98,
+   "word": " every",
+   "prob": 0.999
+  },
+  {
+   "start": 155.98,
+   "end": 156.52,
+   "word": " assignment.",
+   "prob": 0.998
+  },
+  {
+   "start": 157.3,
+   "end": 157.64,
+   "word": " Export",
+   "prob": 0.981
+  },
+  {
+   "start": 157.64,
+   "end": 158.14,
+   "word": " CSV",
+   "prob": 0.673
+  },
+  {
+   "start": 158.14,
+   "end": 158.66,
+   "word": " sends",
+   "prob": 0.988
+  },
+  {
+   "start": 158.66,
+   "end": 158.94,
+   "word": " the",
+   "prob": 0.999
+  },
+  {
+   "start": 158.94,
+   "end": 159.22,
+   "word": " same",
+   "prob": 1.0
+  },
+  {
+   "start": 159.22,
+   "end": 159.54,
+   "word": " numbers",
+   "prob": 0.998
+  },
+  {
+   "start": 159.54,
+   "end": 159.78,
+   "word": " to",
+   "prob": 0.999
+  },
+  {
+   "start": 159.78,
+   "end": 159.92,
+   "word": " a",
+   "prob": 0.998
+  },
+  {
+   "start": 159.92,
+   "end": 160.3,
+   "word": " spreadsheet.",
+   "prob": 0.994
+  },
+  {
+   "start": 160.94,
+   "end": 161.06,
+   "word": " The",
+   "prob": 0.998
+  },
+  {
+   "start": 161.06,
+   "end": 161.44,
+   "word": " assignment",
+   "prob": 0.994
+  },
+  {
+   "start": 161.44,
+   "end": 161.8,
+   "word": " and",
+   "prob": 0.995
+  },
+  {
+   "start": 161.8,
+   "end": 161.94,
+   "word": " the",
+   "prob": 0.988
+  },
+  {
+   "start": 161.94,
+   "end": 162.26,
+   "word": " session",
+   "prob": 0.999
+  },
+  {
+   "start": 162.26,
+   "end": 162.58,
+   "word": " reach",
+   "prob": 0.991
+  },
+  {
+   "start": 162.58,
+   "end": 163.26,
+   "word": " Ariana's",
+   "prob": 0.946
+  },
+  {
+   "start": 163.26,
+   "end": 163.56,
+   "word": " phone.",
+   "prob": 0.989
+  },
+  {
+   "start": 164.52,
+   "end": 164.86,
+   "word": " Chapter",
+   "prob": 0.812
+  },
+  {
+   "start": 164.86,
+   "end": 165.32,
+   "word": " 3",
+   "prob": 0.746
+  },
+  {
+   "start": 165.32,
+   "end": 165.94,
+   "word": " The",
+   "prob": 0.529
+  },
+  {
+   "start": 165.94,
+   "end": 166.28,
+   "word": " student",
+   "prob": 0.47
+  },
+  {
+   "start": 166.28,
+   "end": 166.62,
+   "word": " learns",
+   "prob": 0.995
+  },
+  {
+   "start": 166.62,
+   "end": 166.98,
+   "word": " by",
+   "prob": 0.996
+  },
+  {
+   "start": 166.98,
+   "end": 167.38,
+   "word": " doing.",
+   "prob": 0.989
+  },
+  {
+   "start": 168.26,
+   "end": 168.56,
+   "word": " Ariana",
+   "prob": 0.829
+  },
+  {
+   "start": 168.56,
+   "end": 169.02,
+   "word": " opens",
+   "prob": 0.981
+  },
+  {
+   "start": 169.02,
+   "end": 169.44,
+   "word": " My",
+   "prob": 0.578
+  },
+  {
+   "start": 169.44,
+   "end": 170.06,
+   "word": " Assignments.",
+   "prob": 0.909
+  },
+  {
+   "start": 170.48,
+   "end": 170.94,
+   "word": " Upcoming,",
+   "prob": 0.987
+  },
+  {
+   "start": 171.4,
+   "end": 171.5,
+   "word": " past",
+   "prob": 0.277
+  },
+  {
+   "start": 171.5,
+   "end": 171.78,
+   "word": " due",
+   "prob": 0.976
+  },
+  {
+   "start": 171.78,
+   "end": 172.1,
+   "word": " and",
+   "prob": 0.489
+  },
+  {
+   "start": 172.1,
+   "end": 172.56,
+   "word": " completed",
+   "prob": 0.989
+  },
+  {
+   "start": 172.56,
+   "end": 173.06,
+   "word": " tabs",
+   "prob": 0.993
+  },
+  {
+   "start": 173.06,
+   "end": 173.42,
+   "word": " sort",
+   "prob": 0.912
+  },
+  {
+   "start": 173.42,
+   "end": 173.62,
+   "word": " her",
+   "prob": 0.999
+  },
+  {
+   "start": 173.62,
+   "end": 173.94,
+   "word": " work,",
+   "prob": 0.998
+  },
+  {
+   "start": 174.26,
+   "end": 174.42,
+   "word": " and",
+   "prob": 0.996
+  },
+  {
+   "start": 174.42,
+   "end": 174.66,
+   "word": " each",
+   "prob": 0.999
+  },
+  {
+   "start": 174.66,
+   "end": 175.12,
+   "word": " assignment",
+   "prob": 0.99
+  },
+  {
+   "start": 175.12,
+   "end": 175.52,
+   "word": " opens",
+   "prob": 0.995
+  },
+  {
+   "start": 175.52,
+   "end": 175.76,
+   "word": " the",
+   "prob": 0.998
+  },
+  {
+   "start": 175.76,
+   "end": 176.02,
+   "word": " right",
+   "prob": 0.988
+  },
+  {
+   "start": 176.02,
+   "end": 176.52,
+   "word": " workspace",
+   "prob": 0.946
+  },
+  {
+   "start": 176.52,
+   "end": 176.78,
+   "word": " for",
+   "prob": 0.999
+  },
+  {
+   "start": 176.78,
+   "end": 176.96,
+   "word": " its",
+   "prob": 0.962
+  },
+  {
+   "start": 176.96,
+   "end": 177.26,
+   "word": " type.",
+   "prob": 0.998
+  },
+  {
+   "start": 177.92,
+   "end": 178.04,
+   "word": " She",
+   "prob": 0.995
+  },
+  {
+   "start": 178.04,
+   "end": 178.38,
+   "word": " opens",
+   "prob": 0.999
+  },
+  {
+   "start": 178.38,
+   "end": 178.68,
+   "word": " the",
+   "prob": 0.982
+  },
+  {
+   "start": 178.68,
+   "end": 178.92,
+   "word": " shared",
+   "prob": 0.694
+  },
+  {
+   "start": 178.92,
+   "end": 179.44,
+   "word": " reflection.",
+   "prob": 0.986
+  },
+  {
+   "start": 180.06,
+   "end": 180.28,
+   "word": " In",
+   "prob": 0.996
+  },
+  {
+   "start": 180.28,
+   "end": 180.44,
+   "word": " the",
+   "prob": 0.999
+  },
+  {
+   "start": 180.44,
+   "end": 180.72,
+   "word": " essay",
+   "prob": 0.754
+  },
+  {
+   "start": 180.72,
+   "end": 181.26,
+   "word": " workspace,",
+   "prob": 0.993
+  },
+  {
+   "start": 181.66,
+   "end": 181.76,
+   "word": " the",
+   "prob": 0.998
+  },
+  {
+   "start": 181.76,
+   "end": 182.16,
+   "word": " toolbar,",
+   "prob": 0.881
+  },
+  {
+   "start": 182.52,
+   "end": 182.74,
+   "word": " word",
+   "prob": 0.989
+  },
+  {
+   "start": 182.74,
+   "end": 182.98,
+   "word": " count",
+   "prob": 0.979
+  },
+  {
+   "start": 182.98,
+   "end": 183.3,
+   "word": " and",
+   "prob": 0.475
+  },
+  {
+   "start": 183.3,
+   "end": 183.64,
+   "word": " draft",
+   "prob": 0.984
+  },
+  {
+   "start": 183.64,
+   "end": 184.1,
+   "word": " savings",
+   "prob": 0.887
+  },
+  {
+   "start": 184.1,
+   "end": 184.38,
+   "word": " sit",
+   "prob": 0.995
+  },
+  {
+   "start": 184.38,
+   "end": 184.64,
+   "word": " around",
+   "prob": 0.998
+  },
+  {
+   "start": 184.64,
+   "end": 184.9,
+   "word": " her",
+   "prob": 0.999
+  },
+  {
+   "start": 184.9,
+   "end": 185.2,
+   "word": " writing.",
+   "prob": 1.0
+  },
+  {
+   "start": 185.82,
+   "end": 186.16,
+   "word": " Beside",
+   "prob": 0.99
+  },
+  {
+   "start": 186.16,
+   "end": 186.36,
+   "word": " it,",
+   "prob": 0.998
+  },
+  {
+   "start": 186.58,
+   "end": 186.68,
+   "word": " the",
+   "prob": 0.998
+  },
+  {
+   "start": 186.68,
+   "end": 187.1,
+   "word": " advisory",
+   "prob": 0.975
+  },
+  {
+   "start": 187.1,
+   "end": 187.54,
+   "word": " signal",
+   "prob": 0.995
+  },
+  {
+   "start": 187.54,
+   "end": 188.04,
+   "word": " updates",
+   "prob": 0.998
+  },
+  {
+   "start": 188.04,
+   "end": 188.28,
+   "word": " as",
+   "prob": 0.997
+  },
+  {
+   "start": 188.28,
+   "end": 188.44,
+   "word": " she",
+   "prob": 0.999
+  },
+  {
+   "start": 188.44,
+   "end": 188.72,
+   "word": " types.",
+   "prob": 0.997
+  },
+  {
+   "start": 189.26,
+   "end": 189.4,
+   "word": " A",
+   "prob": 0.996
+  },
+  {
+   "start": 189.4,
+   "end": 189.74,
+   "word": " score,",
+   "prob": 0.998
+  },
+  {
+   "start": 190.12,
+   "end": 190.22,
+   "word": " a",
+   "prob": 0.997
+  },
+  {
+   "start": 190.22,
+   "end": 190.56,
+   "word": " band",
+   "prob": 0.989
+  },
+  {
+   "start": 190.56,
+   "end": 190.9,
+   "word": " and",
+   "prob": 0.646
+  },
+  {
+   "start": 190.9,
+   "end": 191.24,
+   "word": " plain",
+   "prob": 0.927
+  },
+  {
+   "start": 191.24,
+   "end": 191.72,
+   "word": " reasons",
+   "prob": 0.994
+  },
+  {
+   "start": 191.72,
+   "end": 192.24,
+   "word": " explain",
+   "prob": 0.984
+  },
+  {
+   "start": 192.24,
+   "end": 192.52,
+   "word": " what",
+   "prob": 0.999
+  },
+  {
+   "start": 192.52,
+   "end": 192.96,
+   "word": " changed.",
+   "prob": 0.997
+  },
+  {
+   "start": 192.96,
+   "end": 193.56,
+   "word": " It",
+   "prob": 0.412
+  },
+  {
+   "start": 193.56,
+   "end": 193.98,
+   "word": " never",
+   "prob": 0.98
+  },
+  {
+   "start": 193.98,
+   "end": 194.3,
+   "word": " blocks",
+   "prob": 0.991
+  },
+  {
+   "start": 194.3,
+   "end": 194.68,
+   "word": " her.",
+   "prob": 0.996
+  },
+  {
+   "start": 195.3,
+   "end": 195.3,
+   "word": " She",
+   "prob": 0.956
+  },
+  {
+   "start": 195.3,
+   "end": 195.54,
+   "word": " says",
+   "prob": 0.997
+  },
+  {
+   "start": 195.54,
+   "end": 195.74,
+   "word": " what",
+   "prob": 0.996
+  },
+  {
+   "start": 195.74,
+   "end": 195.94,
+   "word": " she",
+   "prob": 0.998
+  },
+  {
+   "start": 195.94,
+   "end": 196.22,
+   "word": " means",
+   "prob": 0.998
+  },
+  {
+   "start": 196.22,
+   "end": 196.44,
+   "word": " in",
+   "prob": 0.995
+  },
+  {
+   "start": 196.44,
+   "end": 196.58,
+   "word": " her",
+   "prob": 0.999
+  },
+  {
+   "start": 196.58,
+   "end": 196.88,
+   "word": " own",
+   "prob": 0.999
+  },
+  {
+   "start": 196.88,
+   "end": 197.38,
+   "word": " words,",
+   "prob": 0.998
+  },
+  {
+   "start": 197.62,
+   "end": 197.88,
+   "word": " then",
+   "prob": 0.992
+  },
+  {
+   "start": 197.88,
+   "end": 198.42,
+   "word": " submits.",
+   "prob": 0.994
+  },
+  {
+   "start": 199.08,
+   "end": 199.2,
+   "word": " When",
+   "prob": 0.995
+  },
+  {
+   "start": 199.2,
+   "end": 199.34,
+   "word": " an",
+   "prob": 0.996
+  },
+  {
+   "start": 199.34,
+   "end": 199.72,
+   "word": " instructor",
+   "prob": 0.989
+  },
+  {
+   "start": 199.72,
+   "end": 200.14,
+   "word": " asks",
+   "prob": 0.992
+  },
+  {
+   "start": 200.14,
+   "end": 200.46,
+   "word": " for",
+   "prob": 0.998
+  },
+  {
+   "start": 200.46,
+   "end": 200.98,
+   "word": " context,",
+   "prob": 0.989
+  },
+  {
+   "start": 201.32,
+   "end": 201.54,
+   "word": " she",
+   "prob": 0.985
+  },
+  {
+   "start": 201.54,
+   "end": 201.9,
+   "word": " adds",
+   "prob": 0.997
+  },
+  {
+   "start": 201.9,
+   "end": 202.4,
+   "word": " context",
+   "prob": 0.996
+  },
+  {
+   "start": 202.4,
+   "end": 202.66,
+   "word": " in",
+   "prob": 0.997
+  },
+  {
+   "start": 202.66,
+   "end": 202.8,
+   "word": " her",
+   "prob": 0.998
+  },
+  {
+   "start": 202.8,
+   "end": 203.02,
+   "word": " own",
+   "prob": 0.998
+  },
+  {
+   "start": 203.02,
+   "end": 203.5,
+   "word": " words,",
+   "prob": 0.999
+  },
+  {
+   "start": 203.74,
+   "end": 203.92,
+   "word": " and",
+   "prob": 0.997
+  },
+  {
+   "start": 203.92,
+   "end": 204.06,
+   "word": " her",
+   "prob": 0.998
+  },
+  {
+   "start": 204.06,
+   "end": 204.4,
+   "word": " answer",
+   "prob": 0.984
+  },
+  {
+   "start": 204.4,
+   "end": 204.76,
+   "word": " stays",
+   "prob": 0.997
+  },
+  {
+   "start": 204.76,
+   "end": 205.0,
+   "word": " on",
+   "prob": 0.999
+  },
+  {
+   "start": 205.0,
+   "end": 205.1,
+   "word": " the",
+   "prob": 0.997
+  },
+  {
+   "start": 205.1,
+   "end": 205.42,
+   "word": " record.",
+   "prob": 0.998
+  },
+  {
+   "start": 206.46,
+   "end": 206.46,
+   "word": " Next,",
+   "prob": 0.962
+  },
+  {
+   "start": 206.82,
+   "end": 206.92,
+   "word": " the",
+   "prob": 0.995
+  },
+  {
+   "start": 206.92,
+   "end": 207.32,
+   "word": " Python",
+   "prob": 0.931
+  },
+  {
+   "start": 207.32,
+   "end": 207.68,
+   "word": " coding",
+   "prob": 0.721
+  },
+  {
+   "start": 207.68,
+   "end": 208.12,
+   "word": " task.",
+   "prob": 0.995
+  },
+  {
+   "start": 208.64,
+   "end": 208.84,
+   "word": " In",
+   "prob": 0.997
+  },
+  {
+   "start": 208.84,
+   "end": 208.98,
+   "word": " the",
+   "prob": 0.998
+  },
+  {
+   "start": 208.98,
+   "end": 209.2,
+   "word": " coding",
+   "prob": 0.59
+  },
+  {
+   "start": 209.2,
+   "end": 209.56,
+   "word": " lab,",
+   "prob": 0.996
+  },
+  {
+   "start": 209.78,
+   "end": 209.96,
+   "word": " she",
+   "prob": 0.997
+  },
+  {
+   "start": 209.96,
+   "end": 210.18,
+   "word": " picks",
+   "prob": 0.999
+  },
+  {
+   "start": 210.18,
+   "end": 210.38,
+   "word": " the",
+   "prob": 0.998
+  },
+  {
+   "start": 210.38,
+   "end": 210.8,
+   "word": " project,",
+   "prob": 0.998
+  },
+  {
+   "start": 211.12,
+   "end": 211.34,
+   "word": " edits",
+   "prob": 0.993
+  },
+  {
+   "start": 211.34,
+   "end": 211.58,
+   "word": " the",
+   "prob": 0.999
+  },
+  {
+   "start": 211.58,
+   "end": 211.92,
+   "word": " code,",
+   "prob": 0.999
+  },
+  {
+   "start": 212.1,
+   "end": 212.26,
+   "word": " and",
+   "prob": 0.999
+  },
+  {
+   "start": 212.26,
+   "end": 212.48,
+   "word": " runs",
+   "prob": 0.998
+  },
+  {
+   "start": 212.48,
+   "end": 212.8,
+   "word": " it.",
+   "prob": 0.999
+  },
+  {
+   "start": 213.6,
+   "end": 213.6,
+   "word": " Output",
+   "prob": 0.978
+  },
+  {
+   "start": 213.6,
+   "end": 213.96,
+   "word": " appears",
+   "prob": 0.998
+  },
+  {
+   "start": 213.96,
+   "end": 214.16,
+   "word": " in",
+   "prob": 0.991
+  },
+  {
+   "start": 214.16,
+   "end": 214.34,
+   "word": " the",
+   "prob": 0.999
+  },
+  {
+   "start": 214.34,
+   "end": 214.72,
+   "word": " console,",
+   "prob": 0.955
+  },
+  {
+   "start": 215.06,
+   "end": 215.22,
+   "word": " and",
+   "prob": 0.998
+  },
+  {
+   "start": 215.22,
+   "end": 215.4,
+   "word": " the",
+   "prob": 0.998
+  },
+  {
+   "start": 215.4,
+   "end": 215.7,
+   "word": " project",
+   "prob": 0.429
+  },
+  {
+   "start": 215.7,
+   "end": 216.06,
+   "word": " files",
+   "prob": 0.887
+  },
+  {
+   "start": 216.06,
+   "end": 216.4,
+   "word": " tab",
+   "prob": 0.998
+  },
+  {
+   "start": 216.4,
+   "end": 216.72,
+   "word": " shows",
+   "prob": 0.996
+  },
+  {
+   "start": 216.72,
+   "end": 217.18,
+   "word": " every",
+   "prob": 0.998
+  },
+  {
+   "start": 217.18,
+   "end": 217.62,
+   "word": " file.",
+   "prob": 0.999
+  },
+  {
+   "start": 217.62,
+   "end": 218.44,
+   "word": " After",
+   "prob": 0.223
+  },
+  {
+   "start": 218.44,
+   "end": 218.84,
+   "word": " class,",
+   "prob": 0.985
+  },
+  {
+   "start": 219.28,
+   "end": 219.3,
+   "word": " she",
+   "prob": 0.989
+  },
+  {
+   "start": 219.3,
+   "end": 219.62,
+   "word": " opens",
+   "prob": 0.996
+  },
+  {
+   "start": 219.62,
+   "end": 219.86,
+   "word": " the",
+   "prob": 0.996
+  },
+  {
+   "start": 219.86,
+   "end": 220.22,
+   "word": " replay",
+   "prob": 0.467
+  },
+  {
+   "start": 220.22,
+   "end": 220.72,
+   "word": " library",
+   "prob": 0.997
+  },
+  {
+   "start": 220.72,
+   "end": 221.04,
+   "word": " and",
+   "prob": 0.939
+  },
+  {
+   "start": 221.04,
+   "end": 221.3,
+   "word": " plays",
+   "prob": 0.99
+  },
+  {
+   "start": 221.3,
+   "end": 221.52,
+   "word": " the",
+   "prob": 0.997
+  },
+  {
+   "start": 221.52,
+   "end": 222.16,
+   "word": " instructor's",
+   "prob": 0.956
+  },
+  {
+   "start": 222.16,
+   "end": 222.44,
+   "word": " Python",
+   "prob": 0.582
+  },
+  {
+   "start": 222.44,
+   "end": 222.94,
+   "word": " session.",
+   "prob": 0.982
+  },
+  {
+   "start": 223.54,
+   "end": 223.68,
+   "word": " His",
+   "prob": 0.992
+  },
+  {
+   "start": 223.68,
+   "end": 224.0,
+   "word": " code",
+   "prob": 0.997
+  },
+  {
+   "start": 224.0,
+   "end": 224.36,
+   "word": " types",
+   "prob": 0.995
+  },
+  {
+   "start": 224.36,
+   "end": 224.64,
+   "word": " out",
+   "prob": 0.997
+  },
+  {
+   "start": 224.64,
+   "end": 224.9,
+   "word": " line",
+   "prob": 0.976
+  },
+  {
+   "start": 224.9,
+   "end": 225.12,
+   "word": " by",
+   "prob": 0.928
+  },
+  {
+   "start": 225.12,
+   "end": 225.54,
+   "word": " line.",
+   "prob": 0.999
+  },
+  {
+   "start": 226.02,
+   "end": 226.18,
+   "word": " She",
+   "prob": 0.996
+  },
+  {
+   "start": 226.18,
+   "end": 226.54,
+   "word": " pauses,",
+   "prob": 0.999
+  },
+  {
+   "start": 227.22,
+   "end": 227.34,
+   "word": " scrubs",
+   "prob": 0.986
+  },
+  {
+   "start": 227.34,
+   "end": 227.56,
+   "word": " the",
+   "prob": 0.998
+  },
+  {
+   "start": 227.56,
+   "end": 227.94,
+   "word": " slider,",
+   "prob": 0.998
+  },
+  {
+   "start": 228.32,
+   "end": 228.52,
+   "word": " jumps",
+   "prob": 0.998
+  },
+  {
+   "start": 228.52,
+   "end": 228.76,
+   "word": " to",
+   "prob": 0.999
+  },
+  {
+   "start": 228.76,
+   "end": 228.9,
+   "word": " a",
+   "prob": 0.997
+  },
+  {
+   "start": 228.9,
+   "end": 229.2,
+   "word": " section",
+   "prob": 0.996
+  },
+  {
+   "start": 229.2,
+   "end": 229.56,
+   "word": " marker,",
+   "prob": 0.997
+  },
+  {
+   "start": 229.76,
+   "end": 230.02,
+   "word": " and",
+   "prob": 0.999
+  },
+  {
+   "start": 230.02,
+   "end": 230.38,
+   "word": " copies",
+   "prob": 0.998
+  },
+  {
+   "start": 230.38,
+   "end": 230.6,
+   "word": " his",
+   "prob": 0.998
+  },
+  {
+   "start": 230.6,
+   "end": 230.98,
+   "word": " code",
+   "prob": 0.998
+  },
+  {
+   "start": 230.98,
+   "end": 231.26,
+   "word": " into",
+   "prob": 0.994
+  },
+  {
+   "start": 231.26,
+   "end": 231.52,
+   "word": " her",
+   "prob": 0.998
+  },
+  {
+   "start": 231.52,
+   "end": 231.8,
+   "word": " own",
+   "prob": 0.999
+  },
+  {
+   "start": 231.8,
+   "end": 232.22,
+   "word": " editor.",
+   "prob": 0.994
+  },
+  {
+   "start": 232.84,
+   "end": 233.04,
+   "word": " My",
+   "prob": 0.982
+  },
+  {
+   "start": 233.04,
+   "end": 233.38,
+   "word": " activity",
+   "prob": 0.97
+  },
+  {
+   "start": 233.38,
+   "end": 233.82,
+   "word": " shows",
+   "prob": 0.996
+  },
+  {
+   "start": 233.82,
+   "end": 234.36,
+   "word": " Ariana",
+   "prob": 0.836
+  },
+  {
+   "start": 234.36,
+   "end": 234.56,
+   "word": " her",
+   "prob": 0.99
+  },
+  {
+   "start": 234.56,
+   "end": 234.88,
+   "word": " own",
+   "prob": 0.999
+  },
+  {
+   "start": 234.88,
+   "end": 235.38,
+   "word": " progress",
+   "prob": 0.999
+  },
+  {
+   "start": 235.38,
+   "end": 235.68,
+   "word": " and",
+   "prob": 0.942
+  },
+  {
+   "start": 235.68,
+   "end": 236.0,
+   "word": " recent",
+   "prob": 0.999
+  },
+  {
+   "start": 236.0,
+   "end": 236.46,
+   "word": " events",
+   "prob": 0.998
+  },
+  {
+   "start": 236.46,
+   "end": 236.96,
+   "word": " in",
+   "prob": 0.74
+  },
+  {
+   "start": 236.96,
+   "end": 237.34,
+   "word": " one",
+   "prob": 0.989
+  },
+  {
+   "start": 237.34,
+   "end": 237.74,
+   "word": " calm",
+   "prob": 0.994
+  },
+  {
+   "start": 237.74,
+   "end": 238.2,
+   "word": " view.",
+   "prob": 0.999
+  },
+  {
+   "start": 238.66,
+   "end": 238.9,
+   "word": " One",
+   "prob": 0.932
+  },
+  {
+   "start": 238.9,
+   "end": 239.36,
+   "word": " assignment,",
+   "prob": 0.991
+  },
+  {
+   "start": 239.76,
+   "end": 240.02,
+   "word": " three",
+   "prob": 0.991
+  },
+  {
+   "start": 240.02,
+   "end": 240.6,
+   "word": " roles,",
+   "prob": 0.727
+  },
+  {
+   "start": 241.16,
+   "end": 241.38,
+   "word": " signals",
+   "prob": 0.995
+  },
+  {
+   "start": 241.38,
+   "end": 241.68,
+   "word": " that",
+   "prob": 0.998
+  },
+  {
+   "start": 241.68,
+   "end": 242.12,
+   "word": " advise,",
+   "prob": 0.953
+  },
+  {
+   "start": 242.42,
+   "end": 242.78,
+   "word": " people",
+   "prob": 0.998
+  },
+  {
+   "start": 242.78,
+   "end": 242.96,
+   "word": " who",
+   "prob": 0.997
+  },
+  {
+   "start": 242.96,
+   "end": 243.44,
+   "word": " decide,",
+   "prob": 0.998
+  },
+  {
+   "start": 243.76,
+   "end": 243.92,
+   "word": " and",
+   "prob": 0.999
+  },
+  {
+   "start": 243.92,
+   "end": 244.06,
+   "word": " a",
+   "prob": 0.999
+  },
+  {
+   "start": 244.06,
+   "end": 244.36,
+   "word": " record",
+   "prob": 0.999
+  },
+  {
+   "start": 244.36,
+   "end": 244.6,
+   "word": " that",
+   "prob": 0.999
+  },
+  {
+   "start": 244.6,
+   "end": 244.96,
+   "word": " stays",
+   "prob": 0.997
+  },
+  {
+   "start": 244.96,
+   "end": 245.46,
+   "word": " clear.",
+   "prob": 0.999
+  },
+  {
+   "start": 245.46,
+   "end": 246.86,
+   "word": " Provenance,",
+   "prob": 0.704
+  },
+  {
+   "start": 247.06,
+   "end": 247.52,
+   "word": " advisory",
+   "prob": 0.58
+  },
+  {
+   "start": 247.52,
+   "end": 248.1,
+   "word": " signals,",
+   "prob": 0.997
+  },
+  {
+   "start": 248.64,
+   "end": 248.8,
+   "word": " human",
+   "prob": 0.972
+  },
+  {
+   "start": 248.8,
+   "end": 249.36,
+   "word": " decisions.",
+   "prob": 0.996
+  }
+ ]
+}

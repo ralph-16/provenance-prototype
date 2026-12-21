@@ -1,0 +1,110 @@
+--- file specs ---
+PASS output_promo.mp4 exists
+PASS output_promo.mp4 video h264 yuv420p 1920x1080 (got h264 yuv420p 1920x1080 tv)
+PASS output_promo.mp4 30 fps (got 30/1/30/1)
+PASS output_promo.mp4 audio aac 48k stereo (got aac 48000 2)
+PASS output_promo.mp4 audio bitrate ~192k (got 195308)
+PASS output_promo.mp4 duration 59.967s vs expected 59.96s
+PASS output_promo.mp4 faststart (moov before mdat)
+PASS output_promo.mp4 integrated loudness -16.1 LUFS (target -16 ±0.5)
+PASS output_promo.mp4 true peak -2.0 dBFS (<= -1.5)
+PASS output_promo.mp4 no black segments (found 0)
+PASS output_promo.mp4 video 59.97s - recorded voice 56.96s = 3.01s, target 3.5s (±0.5)
+PASS output_promo.mp4 muxed audio track length 59.96s matches video 59.97s
+PASS output_walkthrough.mp4 exists
+PASS output_walkthrough.mp4 video h264 yuv420p 1920x1080 (got h264 yuv420p 1920x1080 tv)
+PASS output_walkthrough.mp4 30 fps (got 30/1/30/1)
+PASS output_walkthrough.mp4 audio aac 48k stereo (got aac 48000 2)
+PASS output_walkthrough.mp4 audio bitrate ~192k (got 197336)
+PASS output_walkthrough.mp4 duration 253.340s vs expected 253.34s
+PASS output_walkthrough.mp4 faststart (moov before mdat)
+PASS output_walkthrough.mp4 integrated loudness -16.1 LUFS (target -16 ±0.5)
+PASS output_walkthrough.mp4 true peak -2.0 dBFS (<= -1.5)
+PASS output_walkthrough.mp4 no black segments (found 0)
+PASS output_walkthrough.mp4 video 253.33s - recorded voice 249.84s = 3.49s, target 3.5s (±0.5)
+PASS output_walkthrough.mp4 muxed audio track length 253.34s matches video 253.33s
+PASS output.mp4 exists
+PASS output.mp4 video h264 yuv420p 1920x1080 (got h264 yuv420p 1920x1080 tv)
+PASS output.mp4 30 fps (got 30/1/30/1)
+PASS output.mp4 audio aac 48k stereo (got aac 48000 2)
+PASS output.mp4 audio bitrate ~192k (got 196453)
+PASS output.mp4 duration 315.300s vs expected 315.30s
+PASS output.mp4 faststart (moov before mdat)
+PASS output.mp4 integrated loudness -16.1 LUFS (target -16 ±0.5)
+PASS output.mp4 true peak -1.8 dBFS (<= -1.5)
+PASS output.mp4 no black segments (found 0)
+--- scene stills ---
+PASS still P01 at 2.98s
+PASS still P02 at 9.10s
+PASS still P03 at 15.14s
+PASS still P04 at 22.33s
+PASS still P05 at 28.52s
+PASS still P06 at 32.98s
+PASS still P07 at 38.36s
+PASS still P08 at 43.61s
+PASS still P09 at 48.12s
+PASS still P10 at 52.04s
+PASS still P11 at 56.91s
+PASS still W01 at 5.71s
+PASS still W02 at 23.62s
+PASS still W03 at 37.70s
+PASS still W04 at 46.77s
+PASS still W05 at 59.26s
+PASS still W06 at 71.05s
+PASS still W07 at 79.34s
+PASS still W08 at 83.06s
+PASS still W09 at 90.40s
+PASS still W10 at 106.72s
+PASS still W11 at 126.10s
+PASS still W12 at 138.55s
+PASS still W13 at 147.94s
+PASS still W14 at 157.50s
+PASS still W15 at 163.33s
+PASS still W16 at 166.93s
+PASS still W17 at 173.70s
+PASS still W18 at 187.29s
+PASS still W19 at 201.47s
+PASS still W20 at 212.78s
+PASS still W21 at 226.07s
+PASS still W22 at 236.48s
+PASS still W23 at 246.38s
+PASS still TITLE card from output.mp4
+--- brand / role / privacy checks ---
+PASS promo: role shown Administrator
+PASS promo: role shown Student
+PASS promo: role shown Instructor
+PASS promo: no forbidden string "demo1234" in spec
+PASS promo: no forbidden string "@provenance.demo" in spec
+PASS promo: no forbidden string "provenance.demo" in spec
+PASS promo: no forbidden string "apps.apple" in spec
+PASS promo: no forbidden string "play.google" in spec
+PASS promo: no forbidden string "App Store" in spec
+PASS promo: no forbidden string "Google Play" in spec
+PASS promo: no forbidden string "http" in spec
+PASS promo: no forbidden string "www." in spec
+PASS promo: no forbidden string "forty-two" in spec
+PASS promo: no forbidden string " 42 " in spec
+PASS promo: no forbidden string "42/100" in spec
+PASS promo: no forbidden string "rating" in spec
+PASS promo: no forbidden string "stars" in spec
+promo: scenes 11, sfx 42, captures used 17
+PASS walkthrough: role shown Administrator
+PASS walkthrough: role shown Student
+PASS walkthrough: role shown Instructor
+PASS walkthrough: no forbidden string "demo1234" in spec
+PASS walkthrough: no forbidden string "@provenance.demo" in spec
+PASS walkthrough: no forbidden string "provenance.demo" in spec
+PASS walkthrough: no forbidden string "apps.apple" in spec
+PASS walkthrough: no forbidden string "play.google" in spec
+PASS walkthrough: no forbidden string "App Store" in spec
+PASS walkthrough: no forbidden string "Google Play" in spec
+PASS walkthrough: no forbidden string "http" in spec
+PASS walkthrough: no forbidden string "www." in spec
+PASS walkthrough: no forbidden string "forty-two" in spec
+PASS walkthrough: no forbidden string " 42 " in spec
+PASS walkthrough: no forbidden string "42/100" in spec
+PASS walkthrough: no forbidden string "rating" in spec
+PASS walkthrough: no forbidden string "stars" in spec
+walkthrough: scenes 23, sfx 134, captures used 54
+
+OVERALL: PASS

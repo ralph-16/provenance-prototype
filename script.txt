@@ -1,0 +1,79 @@
+PROVENANCE — VIDEO VOICE-OVER SCRIPT
+
+System name: Provenance (say: PROV-uh-nuhns)
+Pace: Promo about 165 words per minute. Walkthrough about 150 words per minute.
+Leave 1.5 seconds of silence between scenes.
+Record each video as one continuous take.
+Expected files: promo.(mp3|wav|m4a) and walkthrough.(mp3|wav|m4a).
+
+VIDEO 1: PROMO
+
+What if integrity tools helped writers grow, instead of suspecting them?
+
+Signals without context accuse. People need context, not verdicts.
+
+Provenance. Advisory signals. Human decisions. Built for higher education.
+
+One workspace, three roles. Administrators oversee. Instructors teach and review. Students write, code and practise.
+
+One assignment. Choose every course and section it belongs to.
+
+Write with a live advisory signal. It suggests. It never decides.
+
+Code in HTML, CSS, JavaScript, Python or Java. Then run it.
+
+Watch the instructor's code type out. Pause, scrub, and copy a line.
+
+Every signal shows its reasons. A person makes the call.
+
+Reports for instructors. An audit trail for the institution.
+
+Provenance. Advisory signals. Human decisions.
+
+VIDEO 2: WALKTHROUGH
+
+This is Provenance, a learning and academic-integrity workspace. One assignment passes through three roles, and every role sees a different, focused view.
+
+Here is the whole system at a glance. Administrators set the term, the roster and privacy rules. Instructors create assignments and record coding sessions. Students write, code and replay lessons. Submissions and explanations return to the instructor. Decisions and events flow to the audit trail. Every arrow is a real feature you will see in this tour.
+
+Chapter one. The Administrator sets the stage.
+
+Maya opens the Overview. She sees active users, course sections, open review cases and submissions. The charts show advisory signal bands and review states for the selected term, and the review queue sits right below.
+
+In Users and roles, she adds a new account, checks its details and saves. The user table updates at once, and every change is written to the audit log.
+
+Privacy and settings holds the academic terms, the consent switches and the retention rule. In the Audit log, she filters the selected term, opens one event and exports the list as CSV.
+
+With the term ready, the work moves to the Instructor.
+
+Chapter two. The Instructor builds the work.
+
+Dr. Navarro opens LIT 201. Posts, Assignments and Members sit on one course page, and assignments group into Upcoming and Past due.
+
+Now he creates an assignment. He enters the title and instructions, picks Essay and the due date. In the Courses list he ticks LIT 201 and LIT 305. In Sections he ticks Section A and Section B. One assignment, two courses, two sections, one combined roster.
+
+In Integrity review, case IN-2041 shows an advisory score of forty-two, in the Review suggested band. He reads the plain reasons, the drafting events and the student's context. This is advisory evidence, never a verdict.
+
+He records a clear decision with a short note. The state changes, the student will see the note, and an audit event is saved.
+
+In Coding sessions, Dr. Navarro starts a recording with a title, course and language. He captures a checkpoint, adds another, then saves the session for his students.
+
+Reports show the term at a glance, with a summary for every assignment. Export CSV sends the same numbers to a spreadsheet.
+
+The assignment and the session reach Ariana's phone.
+
+Chapter three. The Student learns by doing.
+
+Ariana opens My assignments. Upcoming, Past due and Completed tabs sort her work, and each assignment opens the right workspace for its type.
+
+She opens the shared reflection. In the Essay workspace, the toolbar, word count and draft saving sit around her writing. Beside it, the advisory signal updates as she types. A score, a band and plain reasons explain what changed. It never blocks her.
+
+She says what she means in her own words, then submits. When an instructor asks for context, she adds context in her own words, and her answer stays on the record.
+
+Next, the Python coding task. In the Coding lab she picks the project, edits the code and runs it. Output appears in the console, and the project files tab shows every file.
+
+After class, she opens the Replay library and plays the instructor's Python session. His code types out line by line. She pauses, scrubs the slider, jumps to a section marker and copies his code into her own editor.
+
+My activity shows Ariana her own progress and recent events, in one calm view.
+
+One assignment. Three roles. Signals that advise, people who decide, and a record that stays clear. Provenance. Advisory signals. Human decisions.
